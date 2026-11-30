@@ -23,26 +23,12 @@ import json, os, sys, re, argparse, difflib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from review_apply import detect_style, serialize, atomic_write   # noqa: E402  (stdout UTF-8 설정도 여기서 한다)
-from en_align import align, norm_words, TITLE                    # noqa: E402
+from en_align import align, is_full_en, is_same_verse_ko, norm_ko, TITLE   # noqa: E402
 BIBLE = os.path.join(ROOT, 'bible')
 REV = os.path.join(ROOT, 'tools', '_review'); os.makedirs(REV, exist_ok=True)
 BOOKS = json.load(open(os.path.join(BIBLE, 'books.json'), encoding='utf-8'))
 
-FULL_EN = 0.85        # 영어가 절 길이의 이만큼 이상이면 '전문'
-KO_RATIO = 0.6        # ko 와 kr 이 이만큼 비슷하고
-KO_LEN = (0.7, 1.4)   # 길이도 비슷하면 '전문의 다른 표현'
-
 def norm(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
-def norm_ko(s): return re.sub(r'[^가-힣]', '', s or '')
-
-def is_full_en(note, verse, score):
-    a, b = norm_words(note.get('en', '')), norm_words(verse)
-    return bool(b) and score >= 0.6 and len(a) / len(b) >= FULL_EN
-
-def is_same_verse_ko(ko, kr):
-    a, b = norm_ko(ko), norm_ko(kr)
-    if not (a and b) or not KO_LEN[0] <= len(a) / len(b) <= KO_LEN[1]: return False
-    return difflib.SequenceMatcher(None, a, b).ratio() >= KO_RATIO
 
 def sync_chapter(book, en, kr, kv):
     """en 의 ko 를 제자리에서 고치고 [(노트 번호, 결과, 절)] 을 돌려준다. ko 가 이미 같은 노트는 넣지 않는다."""

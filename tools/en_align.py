@@ -5,9 +5,12 @@ bible.html 의 enVerseLabels() 와 같은 규칙이다. **한쪽을 고치면 �
   - 노트의 영어 어구와 KJV 절의 단어쌍 일치도를 재고, 노트 순서를 거스르지 않으면서 합이 가장 큰 배치를 고른다.
   - 노트 수와 절 수가 같아도 밀린 장이 있어(시 11·28·88·90, 욥 16, 사 16, 겔 32) 개수로 판단하지 않는다.
 """
-import re
+import difflib, re
 
 TITLE = 'title'
+FULL_EN = 0.85        # 영어가 절 길이의 이만큼 이상이면 '전문'
+KO_RATIO = 0.6        # ko 와 kr 이 이만큼 비슷하고
+KO_LEN = (0.7, 1.4)   # 길이도 비슷하면 '전문의 다른 표현'
 
 
 def norm_words(s):
@@ -65,3 +68,21 @@ def align(book, notes, verses):
         else:
             out.append((None, sc[i][p]))
     return out
+
+
+def norm_ko(s):
+    return re.sub(r'[^가-힣]', '', s or '')
+
+
+def is_full_en(note, verse, score):
+    """노트의 영어가 그 절의 (거의) 전문인가."""
+    a, b = norm_words(note.get('en', '')), norm_words(verse)
+    return bool(b) and score >= 0.6 and len(a) / len(b) >= FULL_EN
+
+
+def is_same_verse_ko(ko, kr):
+    """ko 가 kr 절 전문의 다른 표현인가(절 일부만 옮긴 것이 아니라)."""
+    a, b = norm_ko(ko), norm_ko(kr)
+    if not (a and b) or not KO_LEN[0] <= len(a) / len(b) <= KO_LEN[1]:
+        return False
+    return difflib.SequenceMatcher(None, a, b).ratio() >= KO_RATIO
