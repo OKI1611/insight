@@ -38,6 +38,7 @@
       + '.qBell{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:999px;background:none;color:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}'
       + '.qBell:hover{background:rgba(127,127,127,.14)}'
       + '#biblyLangSlot+.qBell{color:#fff}'   // 웹 상단 남색 띠
+      + '@media(max-width:430px){#biblyLangBtn:not(#_) .lt{display:none!important}#biblyLangSlot+.qBell{margin-left:-4px}}'   // 좁은 휴대폰: 종이 붙어 언어 단추가 왼쪽으로 잘리던 것
       + '.qBell svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
       + 'html.app .qBell,.hd2 .qBell{width:44px;height:44px;margin-left:0;color:#111827}'
       + 'html.app .qBell svg{width:25px;height:25px;stroke-width:1.8}'
