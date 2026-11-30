@@ -322,20 +322,32 @@
       terms.forEach(([t,c])=>{ try{ const re=new RegExp('\\b('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i'); s=s.replace(re,'<u style="text-decoration:none;border-bottom:1.5px solid '+c+'">$1</u>'); }catch(_){} });
       return s;
     }
-    /* 영어 표현 노트의 절 번호 — 노트 수가 절 수와 같으면 순번 그대로,
-       다르면(시편 표제·한 절을 여러 노트로 나눈 장 등 62장) 노트의 영어 어구를 KJV 본문에서 찾아 절 번호를 붙인다. */
+    /* 영어 표현 노트의 절 번호 — 순번이 아니라 노트의 영어 어구를 KJV 본문과 대조해 붙인다.
+       노트 수와 절 수가 같아도 밀린 장(시 11·28·88·90, 욥 16, 사 16, 겔 32)이 있어 개수로 판단하지 않는다.
+       노트 순서는 절 순서를 거스르지 않으므로, 앞뒤 순서를 지키면서 일치도 합이 가장 큰 배치를 고른다.
+       시편 첫 노트가 본문에 없으면 '표제', 맞는 절을 못 찾으면 '·'. */
     function enVerseLabels(){
-      const verses=(BOOK&&BOOK[CH])||[];
-      if(!verses.length || ENNOTES.length===verses.length) return ENNOTES.map((_,i)=>String(i+1));
+      const verses=(BOOK&&BOOK[CH])||[], N=ENNOTES.length, M=verses.length;
+      if(!M) return ENNOTES.map((_,i)=>String(i+1));
       const nz=s=>(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-      const kv=verses.map(nz); let prev=0;
-      return ENNOTES.map((e,vi)=>{
-        const fr=(e.en||'').split(/\.\.\.|…/).map(nz).sort((a,b)=>b.length-a.length)[0]||'';
-        let j=-1;
-        if(fr){ for(let n=0;n<kv.length;n++){ const i=(prev+n)%kv.length; if(kv[i].includes(fr)){ j=i; break; } } }
-        if(j<0) return (CUR.file==='Psalms' && vi===0) ? '표제' : '·';
-        prev=j; return String(j+1);
+      const pairs=s=>{ const w=s.split(' '); return w.length<2 ? w : w.slice(1).map((x,i)=>w[i]+' '+x); };
+      const kv=verses.map(nz), kp=kv.map(s=>new Set([...s.split(' '),...pairs(s)]));
+      const sc=ENNOTES.map(e=>{
+        const fr=(e.en||'').split(/\.\.\.|…/).map(nz).filter(Boolean), ps=fr.flatMap(pairs);
+        return kp.map((set,j)=>!ps.length ? 0 : fr.every(f=>kv[j].includes(f)) ? 1 : 0.9*ps.filter(p=>set.has(p)).length/ps.length);
       });
+      const title=CUR.file==='Psalms' && Math.max(...sc[0])<0.5;
+      const best=[], from=[];
+      for(let i=0;i<N;i++){
+        best[i]=[]; from[i]=[]; let m=-Infinity, mj=0;
+        for(let j=0;j<M;j++){
+          if(i===0) m=0; else if(best[i-1][j]>=m){ m=best[i-1][j]; mj=j; }
+          best[i][j]=m+(i===0&&title?0:sc[i][j])+(N===M&&i===j?0.05:0); from[i][j]=mj;
+        }
+      }
+      const pos=[]; let j=best[N-1].reduce((b,x,k)=>x>best[N-1][b]?k:b,0);
+      for(let i=N-1;i>=0;i--){ pos[i]=j; j=from[i][j]; }
+      return pos.map((p,i)=> i===0&&title ? '표제' : (sc[i][p]>=0.4 || (N===M&&p===i)) ? String(p+1) : '·');
     }
     function renderEn(){
       const box=$('enList'); if(!box) return;
