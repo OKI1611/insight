@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261130a"></script>
-  <script src="/section-sidenav.js?v=20261109a"></script>
+  <script src="/site-header.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261202a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>저자의 책 — 오광일 출간 도서 · BIBLY 바이블 인사이트</title>
-  <meta name="description" content="오광일 저자의 출간 도서 — 『천년왕국을 아십니까』, 신간 『결말을 아는 사람』, 『킹제임스 성경 정본역 : 헤리티지 에디션 한영대역』, 『그 나라에서 만나요』, 『마귀는 거짓말을 하지 않는다』, 『가이사의 교회, 하나님의 교회』, 『가면의 시대』, 『교회를 떠나고서야, 예수를 만났다』, 『엄마 향기』. 책 소개와 구매 안내." />
+  <meta name="description" content="오광일 저자의 출간 도서 — 『천년왕국을 아십니까』, 신간 『라스트 세븐』·『새겨진 이름』·『THE MARK 더 마크』, 『결말을 아는 사람』, 『킹제임스 성경 정본역 : 헤리티지 에디션 한영대역』, 『그 나라에서 만나요』, 『마귀는 거짓말을 하지 않는다』, 『가이사의 교회, 하나님의 교회』, 『가면의 시대』, 『교회를 떠나고서야, 예수를 만났다』, 『엄마 향기』. 책 소개와 구매 안내." />
   <meta name="theme-color" content="#213a6b" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=8" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIBLY 바이블 인사이트" />
   <meta property="og:title" content="저자의 책 — 오광일 출간 도서" />
-  <meta property="og:description" content="강의로 다 담지 못한 이야기를 책으로 만나세요. 『천년왕국을 아십니까』 · 신간 『결말을 아는 사람』 · 『킹제임스 성경 정본역 한영대역』 · 『그 나라에서 만나요』 · 『마귀는 거짓말을 하지 않는다』 · 『가이사의 교회, 하나님의 교회』 · 『가면의 시대』 · 『교회를 떠나고서야, 예수를 만났다』 · 『엄마 향기』" />
+  <meta property="og:description" content="강의로 다 담지 못한 이야기를 책으로 만나세요. 『천년왕국을 아십니까』 · 신간 『라스트 세븐』 · 『새겨진 이름』 · 『THE MARK 더 마크』 · 『결말을 아는 사람』 · 『킹제임스 성경 정본역 한영대역』 · 『그 나라에서 만나요』 · 『마귀는 거짓말을 하지 않는다』 · 『가이사의 교회, 하나님의 교회』 · 『가면의 시대』 · 『교회를 떠나고서야, 예수를 만났다』 · 『엄마 향기』" />
   <meta property="og:url" content="https://biblynote.com/books" />
   <meta property="og:image" content="https://biblynote.com/images/og-cover.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -77,8 +77,12 @@
     .shelfSub{font-size:11px;color:#3a425488;margin-top:.2rem;line-height:1.4}
     .shelfBook:hover .shelfCap{color:#00704a}
     @media (max-width:400px){ .shelfSub{display:none} }
-    /* 좁은 화면 — 아홉 권을 한 줄에 욱여넣지 않고 선반째 옆으로 민다(제목 잘림·가로 넘침 방지) */
-    .shelfHint{display:none}
+    /* 열두 권 — 한 줄에 욱여넣으면 표지가 36px까지 줄어든다. 모든 화면에서 선반째 옆으로 민다 */
+    .shelfScroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 2px 10px;scrollbar-width:thin}
+    .shelfInner{width:max-content}
+    .shelf{justify-content:flex-start;gap:24px}
+    .shelfBook{flex:0 0 104px;width:104px}
+    .shelfHint{display:block;font-size:11.5px;color:#3a425477;margin-top:.35rem}
     @media (max-width:640px){
       .shelfScroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -1.25rem;padding:12px 1.25rem 6px;scrollbar-width:none}
       .shelfScroll::-webkit-scrollbar{display:none}
@@ -104,8 +108,9 @@
         옳은 말을 하고도 잘려 나간 자리에서 쓴 기록, 무너진 자리에서 다시 시작한 신앙의 고백,
         한 어머니의 삶을 아들의 눈으로 담아낸 이야기, 성경이 약속한 1,000년의 나라를 완주하는 지도,
         그 나라에 관한 100가지 질문에 성경으로 답한 문답집,
-        마지막 때의 순서를 일곱 걸음으로 간추린 손안의 지도,
-        그리고 공인본문을 저본으로 66권 전권을 새로 옮긴 한영대역 성경 — 아홉 권의 책으로 만나실 수 있습니다.
+        마지막 때의 순서를 일곱 걸음으로 간추린 손안의 지도, 자녀와 함께 읽는 마지막 일곱 장면의 그림 이야기,
+        AI 시대의 뉴스를 요한계시록 본문으로 읽어 낸 시사서, 이름이 지워진 자리에서 다시 쓴 신앙 회고록,
+        그리고 공인본문을 저본으로 66권 전권을 새로 옮긴 한영대역 성경 — 열두 권의 책으로 만나실 수 있습니다.
       </p>
 
       <!-- 책 가판대 — 표지를 눌러 각 책 소개로 이동. 새 책은 맨 앞에 두고 shelfNew 배지를 단다 -->
@@ -116,8 +121,19 @@
             <span class="shelfNew">대표작</span>
             <img src="images/books/millennium.jpg" alt="천년왕국을 아십니까 표지" />
           </a>
-          <a href="#ending" class="shelfBook" aria-label="결말을 아는 사람 소개 보기">
+          <a href="#lastseven" class="shelfBook" aria-label="라스트 세븐 소개 보기">
             <span class="shelfNew">신간</span>
+            <img src="images/books/lastseven.jpg" alt="라스트 세븐 표지" />
+          </a>
+          <a href="#engraved" class="shelfBook" aria-label="새겨진 이름 소개 보기">
+            <span class="shelfNew">신간</span>
+            <img src="images/books/engraved.jpg" alt="새겨진 이름 표지" />
+          </a>
+          <a href="#mark" class="shelfBook" aria-label="THE MARK 더 마크 소개 보기">
+            <span class="shelfNew">신간</span>
+            <img src="images/books/mark.jpg" alt="THE MARK 더 마크 표지" />
+          </a>
+          <a href="#ending" class="shelfBook" aria-label="결말을 아는 사람 소개 보기">
             <img src="images/books/ending.jpg" alt="결말을 아는 사람 표지" />
           </a>
           <a href="#kjv" class="shelfBook" aria-label="킹제임스 성경 정본역 한영대역 소개 보기">
@@ -149,6 +165,18 @@
           <a href="#millennium" class="shelfBook">
             <p class="shelfCap">천년왕국을<br/>아십니까</p>
             <p class="shelfSub">성경이 약속한 1,000년의 진짜 나라</p>
+          </a>
+          <a href="#lastseven" class="shelfBook">
+            <p class="shelfCap">라스트 세븐</p>
+            <p class="shelfSub">일곱 장면만 알면, 성경의 결말이 보인다</p>
+          </a>
+          <a href="#engraved" class="shelfBook">
+            <p class="shelfCap">새겨진 이름</p>
+            <p class="shelfSub">사람은 지웠고, 하나님은 새기셨다</p>
+          </a>
+          <a href="#mark" class="shelfBook">
+            <p class="shelfCap">THE MARK<br/>더 마크</p>
+            <p class="shelfSub">사고팔 수 없는 날은 어떻게 오는가</p>
           </a>
           <a href="#ending" class="shelfBook">
             <p class="shelfCap">결말을<br/>아는 사람</p>
@@ -184,7 +212,7 @@
           </a>
         </div>
         </div></div>
-        <p class="shelfHint">옆으로 밀면 아홉 권을 모두 볼 수 있습니다 →</p>
+        <p class="shelfHint">옆으로 넘기면 열두 권을 모두 볼 수 있습니다 →</p>
       </div>
     </div>
   </section>
@@ -306,7 +334,258 @@
 
     <div class="h-px bg-ink/8"></div>
 
-    <!-- ⓪ 결말을 아는 사람 (신간 · 미니북) -->
+    <!-- ⓐ 라스트 세븐 (신간 · 2026-12-01 · 부크크 단독, 서점 입점 준비 중) -->
+    <article id="lastseven" class="scroll-mt-24">
+      <div class="grid md:grid-cols-[220px_1fr] gap-7 md:gap-9">
+        <div>
+          <img src="images/books/lastseven.jpg" alt="라스트 세븐 표지"
+               class="w-[180px] md:w-full mx-auto rounded-xl shadow-card"/>
+          <div class="mt-5 text-xs">
+            <div class="metaRow"><b>지은이</b><span>오광일</span></div>
+            <div class="metaRow"><b>분야</b><span>기독교 (종말론 · 가정)</span></div>
+            <div class="metaRow"><b>구성</b><span>일곱 장면 · A5 232쪽 · 풀컬러</span></div>
+            <div class="metaRow"><b>펴낸곳</b><span>부크크</span></div>
+            <div class="metaRow"><b>출간</b><span>2026년 12월 1일</span></div>
+            <div class="metaRow"><b>정가</b><span>19,800원</span></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-flex text-[12.5px] font-bold text-white bg-[#00704a] rounded-full px-2.5 py-1 mb-3 mr-1.5">신간</span><span class="inline-flex text-[12.5px] font-bold text-amber-700 bg-amber-50 rounded-full px-2.5 py-1 mb-3">종말론 · 자녀와 함께 읽기</span>
+          <h2 class="text-xl md:text-2xl font-bold leading-snug">라스트 세븐</h2>
+          <p class="text-neutral-900/55 text-sm mt-2">일곱 장면만 알면, 성경의 결말이 보인다</p>
+
+          <div class="quote">
+            결말이 공개된 책은<br/>
+            세상에 단 한 권,<br/>
+            성경입니다.
+          </div>
+
+          <div class="text-[14px] text-neutral-900/75 leading-[1.95] space-y-3 mt-5">
+            <p>전쟁과 재난의 소식 앞에서 우리는 자꾸 이야기의 <b>중간</b>에 갇힙니다. 이 책은 성경의 마지막 장면들을 먼저 펼칩니다. <b>휴거, 하늘의 7년, 땅의 7년, 재림, 천년왕국, 크고 흰 보좌, 새 하늘 새 땅</b> — 어렵게만 느껴지던 하나님의 마지막 계획을 일곱 장면의 그림과 이야기로 따라가다 보면, 책을 덮을 때 한 폭의 파노라마가 머릿속에 남습니다.</p>
+            <p>두 딸의 아버지인 저자가 <b>자녀와 함께 읽을 수 있도록</b> 썼습니다. 장면마다 이야기, 말씀, 한눈에 보는 도표, 흔한 오해, 오늘 내게 주는 뜻을 차례로 담았고, <b>「자녀와 함께 읽는 상자」</b>에는 아이의 물음에 답하는 말을 실었습니다. 성경 구절에는 영어 KJV를 나란히 두었고, QR 코드로 <b>천년왕국 스토리 강의 영상</b>을 바로 볼 수 있습니다.</p>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-white px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이 책의 세 가지 약속</p>
+            <div class="text-[13px] text-neutral-900/70 leading-[1.9] space-y-2">
+              <p>· <b>풀컬러 그림과 도표</b>로, 처음 읽는 사람도 끝까지 따라옵니다.</p>
+              <p>· 날짜 계산도, 인물 지목도, 공포 마케팅도 <b>없습니다</b>.</p>
+              <p>· 장면별 <b>세 줄 정리와 나눔 질문</b>으로 7주 소그룹 교재로 바로 쓸 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-sand/40 px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이런 분께 권합니다</p>
+            <ul class="text-[13px] text-neutral-900/70 leading-relaxed space-y-1">
+              <li>· 뉴스가 두렵고, 성경의 큰 그림을 한 번에 보고 싶은 분</li>
+              <li>· 자녀에게 마지막 때를 겁주지 않고 차근차근 들려주고 싶은 부모</li>
+              <li>· 7주 동안 함께 읽을 소그룹·가정 예배 교재를 찾는 분</li>
+              <li>· 『결말을 아는 사람』의 일곱 걸음을 그림과 이야기로 더 깊이 걷고 싶은 분</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-gold/25 bg-gold/5 px-5 py-4">
+            <p class="text-[14px] font-bold text-gold text-center leading-relaxed">끝을 아는 사람은 다르게 삽니다.</p>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">차례 — 일곱 장면</p>
+            <div class="rounded-2xl border border-ink/10 bg-white px-5 py-4 text-[13px] text-neutral-900/70 leading-[1.9]">
+              <p class="text-neutral-900/50">머리말 두 딸에게 들려주고 싶은 이야기 · 여는 글 끝을 아는 사람은 다르게 산다 · 이 책 사용법 · 한눈에 보는 일곱 장면 · 출발 — 왜 이 순서인가</p>
+              <p class="mt-2"><b class="text-neutral-900/80">일곱 장면</b> — 1 휴거 / 2 하늘의 7년 / 3 땅의 7년 / 4 재림 / 5 천년왕국 / 6 크고 흰 보좌 / 7 새 하늘 새 땅</p>
+              <p class="mt-2 text-neutral-900/50">닫는 글 일곱 장면을 아는 사람의 오늘 · 부록(이루어진 예언 · 7주 읽기표 · 낱말 풀이 · 암송 말씀) · 자주 묻는 질문 스무 가지</p>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">구매하기</p>
+            <p class="storeLbl">📘 종이책</p>
+            <div class="storeRow flex flex-wrap gap-2.5">
+              <a href="https://bookk.co.kr/bookStore/6b0afd87f9e9bc5d63380263" target="_blank" rel="noopener"
+                 class="buyBtn buyPrimary">부크크에서 구매하기</a>
+            </div>
+            <p class="text-[12.5px] text-neutral-900/45 mt-3">교보문고·영풍문고·알라딘·YES24 입점 준비 중입니다. 지금은 부크크에서 바로 주문하실 수 있고, 서점에 입점되는 대로 이곳에 판매처를 더하겠습니다.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="h-px bg-ink/8"></div>
+
+    <!-- ⓑ 새겨진 이름 (신간 · 2026-11-25 · 부크크 단독, 서점 입점 준비 중) -->
+    <article id="engraved" class="scroll-mt-24">
+      <div class="grid md:grid-cols-[220px_1fr] gap-7 md:gap-9">
+        <div>
+          <img src="images/books/engraved.jpg" alt="새겨진 이름 표지"
+               class="w-[180px] md:w-full mx-auto rounded-xl shadow-card"/>
+          <div class="mt-5 text-xs">
+            <div class="metaRow"><b>지은이</b><span>오광일</span></div>
+            <div class="metaRow"><b>분야</b><span>기독교 에세이 (신앙 회고록)</span></div>
+            <div class="metaRow"><b>구성</b><span>6부 25장 · 46판 310쪽 · 흑백</span></div>
+            <div class="metaRow"><b>펴낸곳</b><span>부크크</span></div>
+            <div class="metaRow"><b>출간</b><span>2026년 11월 25일</span></div>
+            <div class="metaRow"><b>정가</b><span>22,000원</span></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-flex text-[12.5px] font-bold text-white bg-[#00704a] rounded-full px-2.5 py-1 mb-3 mr-1.5">신간</span><span class="inline-flex text-[12.5px] font-bold text-amber-700 bg-amber-50 rounded-full px-2.5 py-1 mb-3">신앙 회고록 · A Memoir of Faith</span>
+          <h2 class="text-xl md:text-2xl font-bold leading-snug">새겨진 이름</h2>
+          <p class="text-neutral-900/55 text-sm mt-2">사람은 지웠고, 하나님은 새기셨다</p>
+
+          <div class="quote">
+            사람들이 이름을 지우던 그 시간에,<br/>
+            하나님은 그 이름을<br/>
+            손바닥에 새기고 계셨습니다.
+            <span class="block text-[12px] text-neutral-900/45 mt-1">— 이사야 49:16</span>
+          </div>
+
+          <div class="text-[14px] text-neutral-900/75 leading-[1.95] space-y-3 mt-5">
+            <p>세 살에 아버지를 잃은 아이가 있었습니다. 공동묘지를 넘어 새벽기도에 가던 그 아이는 자라서 한 교회를 <b>열다섯 해 동안</b> 섬겼고, 옳다고 믿는 말을 한 대가로 그 교회의 명부에서 <b>이름이 지워졌습니다</b>. 기도는 말이 되지 못하고 눈물이 되었습니다. 추천해 줄 사람도, 불러 줄 교회도 없었습니다. 그런데 바로 그 광야에서, 수십 년 전 텅 빈 시골 예배당에서 한 아이가 드린 기도가 응답되기 시작했습니다.</p>
+            <p>이 책은 <b>구덩이에 던져진 요셉과 굴에 숨은 다윗의 길</b> 위에서 다시 읽는 한 사람의 신앙 고백입니다. 아버지 없이 자란 유년, 청춘을 바친 교회, 지워진 이름, 기둥 뒤에 숨어 드린 예배, 집 한켠의 책상에서 다시 시작한 말씀 사역, 그리고 딸들에게 쓰는 편지까지 — 저자는 자기 삶의 가장 어두운 대목을 숨기지 않고 적어 내려가며, 그 모든 자리에 <b>먼저 와 계셨던 하나님</b>을 증언합니다.</p>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-sand/40 px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이런 분께 건넵니다</p>
+            <ul class="text-[13px] text-neutral-900/70 leading-relaxed space-y-1">
+              <li>· 교회에서 상처받고 떠난 분</li>
+              <li>· 옳은 말을 하고도 억울함을 안고 사는 분</li>
+              <li>· 기도가 되지 못하고 눈물만 나는 분</li>
+              <li>· 주님 다시 오실 날을 소망하며 거룩하게 살고 싶은 분</li>
+            </ul>
+            <p class="text-[12px] text-neutral-900/50 mt-2.5 leading-relaxed">부록의 <b>함께 읽는 여섯 번의 나눔</b>과 <b>성구 찾아보기</b>는 소그룹에서 그대로 쓸 수 있습니다.</p>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-gold/25 bg-gold/5 px-5 py-4">
+            <p class="text-[14px] font-bold text-gold text-center leading-relaxed">사람은 지웠고, 하나님은 새기셨다.</p>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">차례</p>
+            <div class="rounded-2xl border border-ink/10 bg-white px-5 py-4 text-[13px] text-neutral-900/70 leading-[1.9]">
+              <p class="text-neutral-900/50">프롤로그 차 안에서</p>
+              <p class="mt-2"><b class="text-neutral-900/80">제1부 구덩이</b> — 세 살, 아버지가 없는 집 / 공동묘지를 넘어 새벽기도에 / 교회가 처음 사람을 배신한 날 / 질문을 막은 믿음</p>
+              <p><b class="text-neutral-900/80">제2부 사울의 궁정</b> — 접어 둔 부르심 / 떠나고, 또 떠나고 / 마룻바닥에서 걸음마를 배운 아이들 / 할아버지의 유언장</p>
+              <p><b class="text-neutral-900/80">제3부 아둘람 굴</b> — 강단에 들어선 다른 것 / 번역본이 출교 사유가 되는가 / 모르는 사람처럼 / 칼을 들지 않은 이유 / 주여, 하고 나면 눈물만</p>
+              <p><b class="text-neutral-900/80">제4부 광야의 학교</b> — 추천해 줄 사람도, 불러 줄 교회도 없이 / 너는 천년왕국을 선포하라 / 위는 재킷, 아래는 잠옷 바지 / 한 절도 빼지 않고 / 말씀으로 일하시는 성령 / 이해와 용서는 다릅니다</p>
+              <p><b class="text-neutral-900/80">제5부 헤브론의 아침</b> — 아둘람에 모여든 사람들 / 내가 꿈꾸는 교회 / 딸들에게</p>
+              <p><b class="text-neutral-900/80">제6부 마라나타</b> — 깨어 있는 사람은 무엇이 다른가 / 말씀대로 믿는 사람의 일곱 가지 태도 / 곳간을 채우는 사람들</p>
+              <p class="mt-2 text-neutral-900/50">에필로그 지금 광야에 있는 당신에게 · 감사의 말 · 부록(함께 읽는 여섯 번의 나눔 · 다윗과 요셉의 길 · 성구 찾아보기 · 참고문헌)</p>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">구매하기</p>
+            <p class="storeLbl">📘 종이책</p>
+            <div class="storeRow flex flex-wrap gap-2.5">
+              <a href="https://bookk.co.kr/bookStore/6aff13e7cf78f35f4f473aa1" target="_blank" rel="noopener"
+                 class="buyBtn buyPrimary">부크크에서 구매하기</a>
+            </div>
+            <p class="text-[12.5px] text-neutral-900/45 mt-3">교보문고·영풍문고·알라딘·YES24 입점 준비 중입니다. 지금은 부크크에서 바로 주문하실 수 있고, 서점에 입점되는 대로 이곳에 판매처를 더하겠습니다.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="h-px bg-ink/8"></div>
+
+    <!-- ⓒ THE MARK 더 마크 (신간 · 2026-11-23 · 부크크 단독, 서점 입점 준비 중) -->
+    <article id="mark" class="scroll-mt-24">
+      <div class="grid md:grid-cols-[220px_1fr] gap-7 md:gap-9">
+        <div>
+          <img src="images/books/mark.jpg" alt="THE MARK 더 마크 표지"
+               class="w-[180px] md:w-full mx-auto rounded-xl shadow-card"/>
+          <div class="mt-5 text-xs">
+            <div class="metaRow"><b>지은이</b><span>오광일</span></div>
+            <div class="metaRow"><b>분야</b><span>기독교 (종말론 · 시사)</span></div>
+            <div class="metaRow"><b>구성</b><span>5부 18장 · A5 256쪽 · 풀컬러</span></div>
+            <div class="metaRow"><b>펴낸곳</b><span>부크크</span></div>
+            <div class="metaRow"><b>출간</b><span>2026년 11월 23일</span></div>
+            <div class="metaRow"><b>정가</b><span>21,500원</span></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-flex text-[12.5px] font-bold text-white bg-[#00704a] rounded-full px-2.5 py-1 mb-3 mr-1.5">신간</span><span class="inline-flex text-[12.5px] font-bold text-amber-700 bg-amber-50 rounded-full px-2.5 py-1 mb-3">종말론 · AI 시대와 요한계시록 13장</span>
+          <h2 class="text-xl md:text-2xl font-bold leading-snug">THE MARK 더 마크</h2>
+          <p class="text-neutral-900/55 text-sm mt-2">사고팔 수 없는 날은 어떻게 오는가</p>
+
+          <div class="quote">
+            당신의 카드와 휴대전화와 얼굴은<br/>
+            이미 하나의 번호로 묶여 있다.<br/>
+            성경은 이천 년 전에 적어 두었다.<br/>
+            표가 없으면 사고팔 수 없는 날이 온다.
+          </div>
+
+          <div class="text-[14px] text-neutral-900/75 leading-[1.95] space-y-3 mt-5">
+            <p>안경처럼 생긴 컴퓨터를 쓰고 시험장에 들어가는 수험생이 나오고, 손에 심은 칩이 기차표를 대신하고, 얼굴과 지문이 신분증 노릇을 하는 시대가 되었습니다. 현금은 사라지고 있고, 진짜 영상과 가짜 영상은 눈으로 가릴 수 없게 되었습니다.</p>
+            <p>이 책은 지금 벌어지고 있는 일을 <b>확인된 사실</b>로 먼저 정리하고, 앞으로 10년의 <b>전망</b>을 살핀 뒤, <b>요한계시록 13장과 다니엘서, 에스겔 38–39장</b>이 그리는 마지막 때의 모습을 본문 그대로 따라갑니다. 숫자 카드와 연표, 도표와 사진을 곁들여 <b>시사지처럼 읽히는 전면 컬러판</b>입니다.</p>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-white px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이 책이 답하는 여섯 가지 물음</p>
+            <div class="text-[13px] text-neutral-900/70 leading-[1.9] space-y-2">
+              <p>· 지금 내가 쓰는 칩과 생체 인증은 <b>짐승의 표</b>인가</p>
+              <p>· AI는 정말 10년 안에 사람을 넘어서는가</p>
+              <p>· 적그리스도는 어떤 방식으로 세상의 환영을 받게 되는가</p>
+              <p>· 이스라엘은 지금 무엇을 준비하고 있는가</p>
+              <p>· <b>곡과 마곡 전쟁</b>은 실제로 일어나는가</p>
+              <p>· 그날이 가깝다면 오늘 나는 무엇을 해야 하는가</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-white px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이 책이 하지 않는 세 가지</p>
+            <div class="text-[13px] text-neutral-900/70 leading-[1.9] space-y-2">
+              <p><b>· 날짜를 계산하지 않습니다.</b></p>
+              <p><b>· 사람을 지목하지 않습니다.</b></p>
+              <p><b>· 두려움을 팔지 않습니다.</b> 실은 숫자와 사건에는 모두 출처를 달았고, 확인된 사실과 전문가의 전망과 성경 해석을 구분해 적었습니다.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-ink/10 bg-sand/40 px-5 py-4">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-2">이런 분께 권합니다</p>
+            <ul class="text-[13px] text-neutral-900/70 leading-relaxed space-y-1">
+              <li>· 종말 이야기가 무섭기만 했던 분</li>
+              <li>· AI 시대의 뉴스를 성경으로 읽어 보고 싶은 분</li>
+              <li>· 자녀와 교회에 무엇을 말해 주어야 할지 고민하는 부모와 교사</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-gold/25 bg-gold/5 px-5 py-4">
+            <p class="text-[14px] font-bold text-gold text-center leading-relaxed">소문이 아니라 확인된 사실로, 추측이 아니라 본문으로.</p>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">차례</p>
+            <div class="rounded-2xl border border-ink/10 bg-white px-5 py-4 text-[13px] text-neutral-900/70 leading-[1.9]">
+              <p class="text-neutral-900/50">프롤로그 회개하라, 하늘의 왕국이 가까이 왔다</p>
+              <p class="mt-2"><b class="text-neutral-900/80">PART 1 무서운 속도</b> — 시험장에 들어온 AI / 특이점이라는 단어 / 몸 안으로 들어오는 기계 / 신처럼 되려는 꿈</p>
+              <p><b class="text-neutral-900/80">PART 2 10년 뒤의 세계</b> — 일자리와 돈 / 보는 눈, 세는 손 / 진짜와 가짜의 붕괴 / 세계는 하나로 묶이는가</p>
+              <p><b class="text-neutral-900/80">PART 3 성경은 무엇을 말했는가</b> — 한눈에 보는 시간표 / 불법의 사람 / 표 없이는 사고팔 수 없다 / 지금 내 카드와 칩은 표인가</p>
+              <p><b class="text-neutral-900/80">PART 4 이스라엘이라는 시계</b> — 마른 뼈가 일어났다 / 그들은 무엇을 준비하는가 / 곡과 마곡, 실제로 일어나는가 / 그 전쟁은 어떻게 전개되는가</p>
+              <p><b class="text-neutral-900/80">PART 5 남은 시간을 어떻게 살 것인가</b> — 두려움에서 분별로 / 과도기를 사는 일곱 가지 지혜</p>
+              <p class="mt-2 text-neutral-900/50">에필로그 마라나타 · 부록 다시 펴 볼 세 가지</p>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-[13px] font-bold text-neutral-900/80 mb-3">구매하기</p>
+            <p class="storeLbl">📘 종이책</p>
+            <div class="storeRow flex flex-wrap gap-2.5">
+              <a href="https://bookk.co.kr/bookStore/6b0155619ac313960b32adf7" target="_blank" rel="noopener"
+                 class="buyBtn buyPrimary">부크크에서 구매하기</a>
+            </div>
+            <p class="text-[12.5px] text-neutral-900/45 mt-3">교보문고·영풍문고·알라딘·YES24 입점 준비 중입니다. 지금은 부크크에서 바로 주문하실 수 있고, 서점에 입점되는 대로 이곳에 판매처를 더하겠습니다.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="h-px bg-ink/8"></div>
+
+    <!-- ⓪ 결말을 아는 사람 (미니북) -->
     <article id="ending" class="scroll-mt-24">
       <div class="grid md:grid-cols-[220px_1fr] gap-7 md:gap-9">
         <div>

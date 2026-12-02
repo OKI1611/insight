@@ -36,7 +36,10 @@
     { label:'저자의 책', href:'books.html', children:[
       { label:'저자의 책 전체', href:'books.html' },
       { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
-      { label:'결말을 아는 사람 (신간)', href:'books.html#ending' },
+      { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
+      { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
+      { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
+      { label:'결말을 아는 사람', href:'books.html#ending' },
       { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' },
       { label:'그 나라에서 만나요', href:'books.html#seeyou' },
       { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' },
