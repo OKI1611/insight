@@ -55,7 +55,7 @@
       + '#qBellPanel .qi:hover{background:#f6f8fb}'
       + '#qBellPanel .qi.nw{background:#fff8f7}'
       + '#qBellPanel .qt{font-size:15px;font-weight:700;line-height:1.45;color:#111827;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
-      + '#qBellPanel .qt i{font-style:normal;display:inline-block;min-width:17px;height:17px;margin-right:6px;border-radius:999px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;line-height:17px;text-align:center;vertical-align:2px}'
+      + '#qBellPanel .qt i{font-style:normal;display:inline-block;min-width:17px;height:17px;margin-right:6px;border-radius:999px;background:#e5322d;color:#fff;font-size:12px;font-weight:800;line-height:17px;text-align:center;vertical-align:2px}'
       + '#qBellPanel .qm{margin-top:4px;font-size:12.5px;color:#4b5563;font-weight:600}'
       + '#qBellPanel .qm em{font-style:normal;color:#0b7d53;font-weight:800}'
       + '#qBellPanel .qe{padding:28px 16px;text-align:center;color:#4b5563;font-size:14px}'

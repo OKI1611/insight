@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강의 요청·건의 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="듣고 싶은 강의를 신청하고, 사이트·강의에 대한 건의·피드백을 남겨주세요." />
@@ -332,23 +332,23 @@
 
     function statusBadge(s){
       const map = { '접수':'bg-ink/8 text-neutral-900/55', '검토중':'bg-blue-100 text-blue-700', '제작확정':'bg-amber-100 text-amber-700', '완료':'bg-green-100 text-green-700' };
-      return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${map[s]||map['접수']}">${esc(s||'접수')}</span>`;
+      return `<span class="text-[12px] font-bold px-2 py-0.5 rounded-full ${map[s]||map['접수']}">${esc(s||'접수')}</span>`;
     }
     function cardHTML(r){
       const votes = VOTES[r.id] || 0, voted = MYVOTES.has(r.id);
       const typeBadge = r.type === 'feedback'
-        ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold/15 text-gold">건의</span>'
-        : '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold text-white">강의 요청</span>';
+        ? '<span class="text-[12px] font-bold px-2 py-0.5 rounded-full bg-gold/15 text-gold">건의</span>'
+        : '<span class="text-[12px] font-bold px-2 py-0.5 rounded-full bg-gold text-white">강의 요청</span>';
       const canDelete = currentUser && (isAdmin || currentUser.id === r.author_id);
       let adminCtl = '';
       if(isAdmin){
         adminCtl = `<div class="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-ink/6">
-          <span class="text-[11px] text-neutral-900/40 mr-1">상태변경:</span>
-          ${STATUSES.map(s => `<button onclick="setStatus('${r.id}','${s}')" class="text-[11px] px-2 py-1 rounded-full border ${ (r.status||'접수')===s ? 'border-gold text-gold font-semibold' : 'border-ink/15 text-neutral-900/50 hover:bg-ink/5' }">${s}</button>`).join('')}
-          <button onclick="replyTo('${r.id}')" class="text-[11px] px-2 py-1 rounded-full border border-ink/15 text-neutral-900/50 hover:bg-ink/5 ml-1">답변</button>
+          <span class="text-[12px] text-neutral-900/40 mr-1">상태변경:</span>
+          ${STATUSES.map(s => `<button onclick="setStatus('${r.id}','${s}')" class="text-[12px] px-2 py-1 rounded-full border ${ (r.status||'접수')===s ? 'border-gold text-gold font-semibold' : 'border-ink/15 text-neutral-900/50 hover:bg-ink/5' }">${s}</button>`).join('')}
+          <button onclick="replyTo('${r.id}')" class="text-[12px] px-2 py-1 rounded-full border border-ink/15 text-neutral-900/50 hover:bg-ink/5 ml-1">답변</button>
         </div>`;
       }
-      const reply = r.admin_reply ? `<div class="mt-3 bg-gold/[0.07] border border-gold/25 rounded-xl p-3 text-sm"><p class="text-[11px] font-bold text-gold mb-1">강사 답변</p><p class="text-neutral-900/80 leading-relaxed whitespace-pre-wrap">${esc(r.admin_reply)}</p></div>` : '';
+      const reply = r.admin_reply ? `<div class="mt-3 bg-gold/[0.07] border border-gold/25 rounded-xl p-3 text-sm"><p class="text-[12px] font-bold text-gold mb-1">강사 답변</p><p class="text-neutral-900/80 leading-relaxed whitespace-pre-wrap">${esc(r.admin_reply)}</p></div>` : '';
       return `<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
         <div class="flex gap-4">
           <button onclick="toggleVote('${r.id}')" class="shrink-0 flex flex-col items-center justify-center w-14 rounded-xl border ${ voted ? 'border-gold bg-gold/10 text-gold' : 'border-ink/12 text-neutral-900/50 hover:bg-ink/5' } py-2 transition" title="추천">
@@ -417,6 +417,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

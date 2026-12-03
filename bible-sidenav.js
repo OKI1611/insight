@@ -5,7 +5,6 @@
   if(window.__biblySideNav) return; window.__biblySideNav = true;
   var ITEMS = [
     { l:'성경 읽기',        h:'bible.html',      i:'' },
-    { l:'매일 말씀과 함께', h:'daily.html',      i:'' },
     { l:'성경암송 365',     h:'memorize.html',   i:'' },
     { l:'성경 통독표',      h:'bible-plan.html', i:'' },
     { l:'주제별 성경',      h:'themes.html',     i:'' },
@@ -32,7 +31,7 @@
       + '#bibleSideNav a.on{background:#00704a}#bibleSideNav a.on .lbl{color:#fff;font-weight:700}'
       + '#bibleSideNav a:not(.on) .lbl{color:rgba(33,58,107,.82);font-weight:600}'
       + '#bibleSideNav a:not(.on):hover{background:rgba(0,112,74,.1)}'
-      + '#bibleSideNav .foot{margin-top:auto;padding:10px 8px 4px;font-size:10.5px;color:rgba(33,58,107,.35);line-height:1.5}'
+      + '#bibleSideNav .foot{margin-top:auto;padding:10px 8px 4px;font-size:12px;color:rgba(33,58,107,.35);line-height:1.5}'
       + '@media(min-width:1024px){body{padding-left:' + W + 'px}#bibleSideNav{display:flex}}';
     document.head.appendChild(st);
 

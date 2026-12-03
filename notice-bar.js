@@ -23,7 +23,7 @@
       '@keyframes nbPing{0%{box-shadow:0 0 0 0 rgba(224,68,44,.55)}70%{box-shadow:0 0 0 7px rgba(224,68,44,0)}100%{box-shadow:0 0 0 0 rgba(224,68,44,0)}}' +
       '#biblyNoticeBar .nbTitle{font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;}' +
       '#biblyNoticeBar .nbTitle:hover{text-decoration:underline;text-underline-offset:3px;}' +
-      '#biblyNoticeBar .nbNew{flex-shrink:0;background:#ffd76a;color:#5a4000;font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:999px;animation:nbGlow 1.6s ease-in-out infinite;}' +
+      '#biblyNoticeBar .nbNew{flex-shrink:0;background:#ffd76a;color:#5a4000;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;animation:nbGlow 1.6s ease-in-out infinite;}' +
       '@keyframes nbGlow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,215,106,.0)}50%{transform:scale(1.1);box-shadow:0 0 14px 3px rgba(255,215,106,.6)}}' +
       '#biblyNoticeBar .nbMore{flex-shrink:0;font-size:13.5px;font-weight:800;color:#0a3d2b;background:#d9f2e6;padding:6px 14px;border-radius:999px;transition:opacity .15s;}' +
       '#biblyNoticeBar .nbMore:hover{opacity:.85;}' +

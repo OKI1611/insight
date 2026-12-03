@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1기 창립멤버 모집 · 20% 평생할인 — 바이블 인사이트</title>
   <meta name="description" content="BIBLY 1기 창립 멤버를 모십니다. 1년간 전 강의·전 책자 무료, 평생 남는 창립 멤버 번호와 뱃지. 곁의 한 사람에게 말씀을 전하는 함께 세우는 멤버십." />
@@ -301,7 +301,7 @@
       const nm = (name||'').trim();
       const noBadge = memberNo!=null
         ? `<div class="inline-flex flex-col items-center bg-ink text-paper rounded-2xl px-8 py-5 mt-6">
-             <span class="text-[11px] font-bold tracking-[0.25em] text-gold">FOUNDING MEMBER</span>
+             <span class="text-[12px] font-bold tracking-[0.25em] text-gold">FOUNDING MEMBER</span>
              <span class="text-4xl md:text-5xl font-bold mt-1.5">#${String(memberNo).padStart(3,'0')}</span>
              <span class="text-[12px] text-paper/60 mt-1.5">평생 남는 1기 창립 멤버 번호입니다</span>
            </div>`
@@ -437,6 +437,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/access.js?v=1"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

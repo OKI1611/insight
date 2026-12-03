@@ -118,9 +118,11 @@
       var w = document.createElement('div'); w.id = 'biblyFab';
       w.innerHTML =
         '<div style="position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60" class="flex items-center gap-0.5 bg-white/95 backdrop-blur border border-ink/10 rounded-full shadow-lg px-1.5 py-1">'
-        + '<span style="font-size:11px" class="text-neutral-900/45 px-1 select-none">글자</span>'
-        + '<button onclick="__biblyFont(-1)" aria-label="글자 작게" class="rounded-full hover:bg-ink/5 text-neutral-900/60" style="width:44px;height:44px;font-size:15px">가&minus;</button>'
-        + '<button onclick="__biblyFont(1)" aria-label="글자 크게" class="rounded-full hover:bg-ink/5 text-neutral-900 font-bold" style="width:44px;height:44px;font-size:20px">가&#43;</button>'
+        // 휴대폰에선 「가±」 동그라미 하나로 접어 두고, 누르면 가−/가+ 가 펼쳐진다(2026-12-03 — 떠 있는 상자가 본문을 가린다는 점검)
+        + '<button id="biblyFontTog" onclick="__biblyFontTog(true)" aria-label="글자 크기 조절 열기" class="rounded-full text-neutral-900 font-bold" style="display:none;width:44px;height:44px;font-size:17px;line-height:1">가<span style="font-size:13px">±</span></button>'
+        + '<span style="font-size:12px" class="bfx text-neutral-900/45 px-1 select-none">글자</span>'
+        + '<button onclick="__biblyFont(-1)" aria-label="글자 작게" class="bfx rounded-full hover:bg-ink/5 text-neutral-900/60" style="width:44px;height:44px;font-size:15px">가&minus;</button>'
+        + '<button onclick="__biblyFont(1)" aria-label="글자 크게" class="bfx rounded-full hover:bg-ink/5 text-neutral-900 font-bold" style="width:44px;height:44px;font-size:20px">가&#43;</button>'
         + '</div>'
         + '<div style="position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60" class="flex flex-col items-end gap-2.5">'
         + '<button id="installBtn" onclick="__biblyOpenInstall()" aria-label="앱 설치" class="inline-flex items-center gap-1.5 bg-ink text-white font-bold rounded-full shadow-xl hover:bg-navy transition" style="display:none;padding:11px 18px;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9.2 11.2 12 14l2.8-2.8"/><path d="M10 18.5h4"/></svg>앱 설치</button>'
@@ -131,6 +133,27 @@
         + '</button>'
         + '</div>';
       document.body.appendChild(w);
+
+      // 휴대폰(768px 미만): 글자 상자는 접어 두고, 누르면 펼쳐졌다가 6초 동안 손대지 않으면 다시 접힌다
+      (function(){
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        var open = false, timer = null;
+        function paint(){
+          var narrow = !!(mq && mq.matches);
+          var tog = document.getElementById('biblyFontTog');
+          var xs = w.querySelectorAll('.bfx');
+          var showFull = !narrow || open;
+          if(tog) tog.style.display = showFull ? 'none' : 'inline-flex';
+          for(var i = 0; i < xs.length; i++) xs[i].style.display = showFull ? '' : 'none';
+          if(tog){ tog.style.alignItems = 'center'; tog.style.justifyContent = 'center'; }
+        }
+        function arm(){ clearTimeout(timer); if(open) timer = setTimeout(function(){ open = false; paint(); }, 6000); }
+        window.__biblyFontTog = function(v){ open = !!v; paint(); arm(); };
+        var box = w.firstElementChild;
+        if(box) box.addEventListener('click', function(){ if(open) arm(); });
+        if(mq){ if(mq.addEventListener) mq.addEventListener('change', paint); else if(mq.addListener) mq.addListener(paint); }
+        paint();
+      })();
 
       // ===== PWA 앱 설치 (모든 페이지 공통) =====
       if(!document.getElementById('installModal')){
@@ -169,7 +192,18 @@
         // 아이폰은 사파리에서만 '홈 화면에 추가'가 있다. 카카오톡·네이버 등 앱 내 브라우저와 크롬은 불가.
         var biIOSNotSafari = biIOS && (/crios|fxios|edgios|opios/i.test(biUA) || /kakaotalk|naver|instagram|fban|fbav|line\//i.test(biUA) || !/safari/i.test(biUA));
         var biAndroid = /android/i.test(navigator.userAgent);
-        var __biReveal = function(){ if(biStandalone) return; var b = document.getElementById('installBtn'); if(b) b.style.display = 'inline-flex'; };
+        // 휴대폰(768px 미만)에선 「앱 설치」를 처음 방문한 날(첫 세션)엔 모든 화면에, 그 뒤로는 홈 화면에서만 띄운다.
+        // 떠 있는 단추 셋(글자·앱 설치·질문)이 본문을 가린다는 점검 반영(2026-12-03). PC 는 그대로.
+        var biPhoneQuiet = (function(){
+          try{
+            if(!(window.matchMedia && matchMedia('(max-width: 767px)').matches)) return false;
+            if(sessionStorage.getItem('bibly_inst_sess') === '1') return false;   // 첫 세션은 계속 보임
+            if(!localStorage.getItem('bibly_inst_seen')){ localStorage.setItem('bibly_inst_seen', '1'); sessionStorage.setItem('bibly_inst_sess', '1'); return false; }
+            var p = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
+            return !(p === '' || p === '/index');
+          }catch(e){ return false; }
+        })();
+        var __biReveal = function(){ if(biStandalone || biPhoneQuiet) return; var b = document.getElementById('installBtn'); if(b) b.style.display = 'inline-flex'; };
         window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); biDP = e; __biReveal(); });
         // 앱으로 실행 중(standalone)만 아니면 항상 '앱 설치' 버튼 노출
         // (UA 감지에 의존하지 않음 — 일부 모바일 환경에서 버튼이 안 뜨던 문제 해결)

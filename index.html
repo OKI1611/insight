@@ -5,10 +5,10 @@
   <meta name="google-site-verification" content="ePoQhpRI_U9FHknceSegrMcQqU0yJ_MZCevD-10C4AM" />
   <meta name="naver-site-verification" content="154ec5de3c19670f42623f5224d43fa2b4a030d6" />
   <script src="/app-mode.js?v=20261107a"></script>
-  <script src="/i18n.js?v=20261202a"></script>
-  <script src="/qna-notify.js?v=20261130a" defer></script>
+  <script src="/i18n.js?v=20261203a"></script>
+  <script src="/qna-notify.js?v=20261203a" defer></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/notice-bar.js?v=3" defer></script>
+  <script src="/notice-bar.js?v=4" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>오광일의 인사이트 브리핑 공식 강의 · 바이블 인사이트</title>
   <link rel="manifest" href="/manifest.json" />
@@ -123,11 +123,11 @@
     .fwHeroRow.slow{animation-duration:62s}
     .fwHeroMask:hover .fwHeroRow{animation-play-state:paused}
     .fwName{display:inline-flex;align-items:center;gap:7px;padding:0 16px;white-space:nowrap;border-left:1px solid rgba(33,58,107,.10)}
-    .fwName .n{font-size:10px;color:#00704a;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+    .fwName .n{font-size:12px;color:#00704a;letter-spacing:.04em;font-variant-numeric:tabular-nums}
     .fwName .v{font-size:13.5px;color:#213a6b;font-weight:600;letter-spacing:-.01em}
     /* 1·2·3위 메달 */
     .medal{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
-           font-size:10.5px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
+           font-size:12px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;
            box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(21,32,58,.18)}
     .m1{background:linear-gradient(150deg,#e6cd6b,#c9a227 48%,#a37f16)}
     .m2{background:linear-gradient(150deg,#cfd6df,#9aa5b4 48%,#7c8899)}
@@ -141,7 +141,7 @@
     /* 창립 멤버 금뱃지 — 전원 동일 등급 */
     .fwBadge{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:17px;padding:0 6px;
              border-radius:9px;background:linear-gradient(150deg,#efd98a,#c9a227 50%,#a37f16);
-             color:#3a2c06;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+             color:#3a2c06;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;
              box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(21,32,58,.16)}
     @media (prefers-reduced-motion: reduce){
       .fwHeroRow{animation:none}
@@ -1244,7 +1244,6 @@
       ]},
       { label:'성경', href:'bible.html', children:[
         { label:'성경 읽기', href:'bible.html' },
-        { label:'매일 말씀과 함께', href:'daily.html' },
         { label:'말씀묵상 노트', href:'meditation.html' },
         { label:'성경암송 365', href:'memorize.html' },
         { label:'성경 통독표 (1년 1독)', href:'bible-plan.html' },
@@ -1319,7 +1318,7 @@
         const href=_hrefI(m.href), kids=m.children||[];
         const gold = (m.label||'').indexOf('아카데미')>=0;
         const goldCls = gold ? ' text-gold' : '';
-        const label = m.label + (gold ? ' <span style="font-size:9px;background:#00704a;color:#fff;border-radius:4px;padding:2px 5px;vertical-align:2px;font-weight:700">NEW</span>' : '');
+        const label = m.label + (gold ? ' <span style="font-size:12px;background:#00704a;color:#fff;border-radius:4px;padding:2px 5px;vertical-align:2px;font-weight:700">NEW</span>' : '');
         if(!kids.length) return `<a href="${href}" class="biblyTop transition whitespace-nowrap${goldCls}">${label}</a>`;
         const caret='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ml-0.5 opacity-60"><path d="M6 9l6 6 6-6"/></svg>';
         // 3단(단계 › 과목)까지 그린다 — 하위 페이지 헤더와 동일
@@ -2092,7 +2091,7 @@
   </script>
 
   <script src="/access.js?v=1"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
   <script src="/cms.js"></script>
   <script>
     // 후원 등 앵커로 들어왔을 때 콘텐츠 로드 후 확실히 스크롤
@@ -2264,20 +2263,20 @@
       }
       // 순위 변동 배지 — 상승 ▲ / 하락 ▼ / 신규 NEW / 연속 유지
       function moveBadge(x){
-        if(x.isNew) return '<span style="font-size:10.5px;font-weight:800;color:#fff;background:#00704a;border-radius:9999px;padding:1px 6px;margin-left:6px">NEW</span>';
+        if(x.isNew) return '<span style="font-size:12px;font-weight:800;color:#fff;background:#00704a;border-radius:9999px;padding:1px 6px;margin-left:6px">NEW</span>';
         if(typeof x.delta!=='number' || x.delta===0) return '';
         var up=x.delta>0;
-        return '<span style="font-size:10.5px;font-weight:800;color:'+(up?'#c0392b':'#2c6fbb')+';margin-left:6px">'
+        return '<span style="font-size:12px;font-weight:800;color:'+(up?'#c0392b':'#2c6fbb')+';margin-left:6px">'
              + (up?'▲':'▼') + Math.abs(x.delta) + '</span>';
       }
       var first=m[0];
       var streakTxt = (first.streak && first.streak>1)
-        ? '<p style="font-size:11.5px;color:#8a7350;margin-top:6px">'+first.streak+'일 연속 1위 🔥</p>' : '';
+        ? '<p style="font-size:12px;color:#8a7350;margin-top:6px">'+first.streak+'일 연속 1위 🔥</p>' : '';
       document.getElementById('hofTop').innerHTML =
         '<span class="medal m1" style="width:30px;height:30px;font-size:15px">1</span>'
         + '<p class="font-serifkr mt-3" style="font-size:21px;color:#2c2418;word-break:break-all">'+esc(first.handle)
         + moveBadge(first)+'</p>'
-        + (first.score ? '<p style="font-size:11.5px;color:#8a7350;margin-top:4px">'+first.score+'점 · 댓글 '+(first.comments||0)+' · 좋아요 '+(first.likes||0)+'</p>' : '')
+        + (first.score ? '<p style="font-size:12px;color:#8a7350;margin-top:4px">'+first.score+'점 · 댓글 '+(first.comments||0)+' · 좋아요 '+(first.likes||0)+'</p>' : '')
         + streakTxt;
       // 히어로 상단 띠에도 순위를 흘려보냄
       var barRow=document.getElementById('hofBarRow');
@@ -2298,7 +2297,7 @@
         return '<li class="flex items-center gap-3 px-4 py-2.5'+(last?'':' border-b')+'" style="border-color:rgba(90,70,40,.14)">'
           + mark
           + '<span class="flex-1 min-w-0" style="font-size:13.5px;color:#2c2418;word-break:break-all">'+esc(x.handle)+moveBadge(x)+'</span>'
-          + (x.score ? '<span class="shrink-0" style="font-size:11px;color:#a08a63;font-variant-numeric:tabular-nums">'+x.score+'점</span>' : '')
+          + (x.score ? '<span class="shrink-0" style="font-size:12px;color:#a08a63;font-variant-numeric:tabular-nums">'+x.score+'점</span>' : '')
           + '</li>';
       }).join('');
     }).catch(function(){ board.style.display='none'; });

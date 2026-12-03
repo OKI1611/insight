@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경 권별 Q&A · 각 권의 궁금증 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -73,11 +73,11 @@
     <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center mb-4">
       <button id="bookBtn" type="button" onclick="openBookPicker()" class="group flex items-center justify-between gap-2 w-full sm:w-64 border border-ink/15 rounded-xl pl-4 pr-3.5 py-2.5 text-sm font-bold text-neutral-900 bg-white outline-none hover:border-gold focus:border-gold transition cursor-pointer">
         <span class="flex items-center gap-2 min-w-0"><svg class="shrink-0 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="bookBtnLabel" class="truncate">전체 성경</span></span>
-        <span class="text-neutral-900/35 text-[10px] group-hover:text-gold transition">펼치기 ▾</span>
+        <span class="text-neutral-900/35 text-[12px] group-hover:text-gold transition">펼치기 ▾</span>
       </button>
       <div class="relative">
         <select id="topicSel" onchange="onTopic()" class="appearance-none w-full sm:w-auto border border-ink/15 rounded-xl pl-4 pr-9 py-2.5 text-sm text-neutral-900/80 bg-white outline-none focus:border-gold cursor-pointer"><option value="">전체 주제</option></select>
-        <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-900/40 text-[10px]">▼</span>
+        <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-900/40 text-[12px]">▼</span>
       </div>
       <span id="listCount" class="text-[13px] text-neutral-500 sm:ml-auto self-center"></span>
     </div>
@@ -104,7 +104,7 @@
       <div id="otGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 mb-4"></div>
       <p class="text-xs font-bold text-neutral-900/45 mb-2">신약 <span class="font-normal">(New Testament · 27권)</span></p>
       <div id="ntGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5"></div>
-      <p class="text-[11.5px] text-neutral-900/40 mt-4 text-center">숫자는 그 권에 등록된 질문 수입니다. 회색은 아직 준비 중이에요.</p>
+      <p class="text-[12px] text-neutral-900/40 mt-4 text-center">숫자는 그 권에 등록된 질문 수입니다. 회색은 아직 준비 중이에요.</p>
     </div>
   </div>
 
@@ -127,7 +127,7 @@
         <div><label class="text-xs font-bold text-neutral-900/55">한마디 답 *</label>
           <textarea id="fDef" rows="2" maxlength="400" class="w-full border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gold mt-1 resize-none"></textarea></div>
         <div><label class="text-xs font-bold text-neutral-900/55">자세한 답변</label>
-          <p class="text-[11px] text-neutral-900/40 mb-1">문단은 빈 줄로 나눕니다. 소제목은 <b>소제목 | 내용</b> 형식.</p>
+          <p class="text-[12px] text-neutral-900/40 mb-1">문단은 빈 줄로 나눕니다. 소제목은 <b>소제목 | 내용</b> 형식.</p>
           <textarea id="fDeep" rows="7" class="w-full border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-gold mt-1 resize-y"></textarea></div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="text-xs font-bold text-neutral-900/55">관련 성구</label>
@@ -205,7 +205,7 @@
     function bookCell(b){
       var n=BC[b]||0, on=(SEL===b);
       if(!n) return `<span class="rounded-lg border border-ink/8 bg-neutral-50 px-2 py-2 text-[12.5px] text-neutral-900/30 text-center cursor-default select-none">${esc(b)}</span>`;
-      return `<button type="button" onclick="chooseBook('${esc(b)}')" class="bookcell rounded-lg border px-2 py-2 text-[12.5px] font-semibold text-center transition ${on?'bg-gold text-white border-gold':'border-ink/12 text-neutral-900 hover:border-gold hover:bg-gold/8'}"><span class="block truncate">${esc(b)}</span><span class="block text-[10.5px] font-normal ${on?'text-white/80':'text-gold'}">${n}</span></button>`;
+      return `<button type="button" onclick="chooseBook('${esc(b)}')" class="bookcell rounded-lg border px-2 py-2 text-[12.5px] font-semibold text-center transition ${on?'bg-gold text-white border-gold':'border-ink/12 text-neutral-900 hover:border-gold hover:bg-gold/8'}"><span class="block truncate">${esc(b)}</span><span class="block text-[12px] font-normal ${on?'text-white/80':'text-gold'}">${n}</span></button>`;
     }
     function buildFilters(){
       BC={}; VERSE.forEach(e=>{ BC[e.book]=(BC[e.book]||0)+1; });
@@ -266,13 +266,13 @@
           return `<div>${s.h?`<h4 class="font-bold text-neutral-900 text-[14px] mb-1">${esc(s.h)}</h4>`:''}<p class="text-[13.5px] text-neutral-900/80">${esc(s.p||'')}</p></div>`;
         }).join('')+'</div>';
       }
-      var scr=(e.scriptures||[]).map(s=>`<button type="button" class="scrchip inline-block bg-sand/70 hover:bg-gold/15 text-neutral-900/70 text-[11px] px-2 py-0.5 rounded mr-1 mb-1 transition" onclick="showScr(event,'${esc(s).replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('');
+      var scr=(e.scriptures||[]).map(s=>`<button type="button" class="scrchip inline-block bg-sand/70 hover:bg-gold/15 text-neutral-900/70 text-[12px] px-2 py-0.5 rounded mr-1 mb-1 transition" onclick="showScr(event,'${esc(s).replace(/'/g,"\\'")}')">${esc(s)}</button>`).join('');
       var rel=(e.related||[]).map(r=>`<button onclick="searchFor('${esc(r).replace(/'/g,"\\'")}')" class="text-gold/90 text-xs hover:underline mr-2.5">${esc(r)}</button>`).join('');
       return `<details class="qrow">
         <summary class="cursor-pointer select-none flex items-center gap-3 py-3.5 hover:bg-sand/20 rounded-lg px-2 -mx-2 transition">
           <span class="text-[13px] font-semibold text-neutral-900/35 shrink-0 w-7 text-right" style="font-variant-numeric:tabular-nums">${num||''}</span>
           <span class="qtitle flex-1 min-w-0 font-semibold text-[15px] text-neutral-900 leading-snug transition">${hl(e.term||'',q)}</span>
-          ${(showBadge&&e.book)?`<span class="shrink-0 text-[11px] font-semibold text-gold bg-gold/10 border border-gold/20 px-2 py-0.5 rounded-full whitespace-nowrap">${esc(e.book)}</span>`:''}
+          ${(showBadge&&e.book)?`<span class="shrink-0 text-[12px] font-semibold text-gold bg-gold/10 border border-gold/20 px-2 py-0.5 rounded-full whitespace-nowrap">${esc(e.book)}</span>`:''}
           <span class="qcaret text-neutral-900/25 shrink-0 text-xs transition">▼</span>
         </summary>
         <div class="qbody pl-10 pr-1 pb-5 pt-1">
@@ -280,7 +280,7 @@
           ${deepInner}
           ${scr?`<div class="mt-3.5">${scr}</div>`:''}
           <div class="flex items-center flex-wrap gap-x-1 gap-y-1 mt-2.5 text-xs">${rel}</div>
-          ${(e._admin&&isAdmin())?`<div class="mt-2.5 flex gap-1.5"><button onclick="event.preventDefault();editQa('${e.id}')" class="text-[11px] text-gold border border-gold/30 rounded-full px-2.5 py-0.5 hover:bg-gold/10">수정</button><button onclick="event.preventDefault();deleteQa('${e.id}')" class="text-[11px] text-rose-500 border border-rose-200 rounded-full px-2.5 py-0.5 hover:bg-rose-50">삭제</button></div>`:''}
+          ${(e._admin&&isAdmin())?`<div class="mt-2.5 flex gap-1.5"><button onclick="event.preventDefault();editQa('${e.id}')" class="text-[12px] text-gold border border-gold/30 rounded-full px-2.5 py-0.5 hover:bg-gold/10">수정</button><button onclick="event.preventDefault();deleteQa('${e.id}')" class="text-[12px] text-rose-500 border border-rose-200 rounded-full px-2.5 py-0.5 hover:bg-rose-50">삭제</button></div>`:''}
         </div>
       </details>`;
     }
@@ -330,7 +330,7 @@
       +'#scrBubble{position:absolute;z-index:130;background:#fff;border:1px solid rgba(33,58,107,.12);border-radius:14px;box-shadow:0 14px 40px -10px rgba(21,32,58,.32);max-width:92vw}'
       +'#scrBubble .bh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;border-bottom:1px solid rgba(33,58,107,.07)}'
       +'#scrBubble .bh b{color:#00704a;font-size:12.5px}#scrBubble .bh button{border:0;background:transparent;color:rgba(33,58,107,.4);cursor:pointer;font-size:13px}'
-      +'#scrBubble .bbody{padding:11px 14px 13px;max-height:48vh;overflow:auto}#scrBubble .bbody p{color:rgba(33,58,107,.88);line-height:1.78;font-size:13px;margin-bottom:5px}#scrBubble .bbody p b{color:#00704a;font-weight:700;margin-right:3px;font-size:11px}'
+      +'#scrBubble .bbody{padding:11px 14px 13px;max-height:48vh;overflow:auto}#scrBubble .bbody p{color:rgba(33,58,107,.88);line-height:1.78;font-size:13px;margin-bottom:5px}#scrBubble .bbody p b{color:#00704a;font-weight:700;margin-right:3px;font-size:12px}'
       +'#scrBubble .blink{display:inline-block;margin-top:6px;color:#00704a;font-weight:600;font-size:12.5px;text-decoration:none}';
       document.head.appendChild(st); })();
     var chCache={};
@@ -347,6 +347,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

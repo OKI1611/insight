@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
   <script src="/note-render.js?v=20261026a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,22 +48,22 @@
     /* 책 표지 */
     .cover{position:relative;aspect-ratio:3/4;border-radius:3px 8px 8px 3px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:15px 13px 13px 19px;color:#fff;box-shadow:0 10px 26px -10px rgba(21,32,58,.55)}
     .cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.20)}
-    .cover .cbrand{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.03em;color:#eef2f7}
+    .cover .cbrand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.03em;color:#eef2f7}
     .cover .cbrand .cchip{background:#fff;border-radius:5px;padding:3px 5px;display:inline-flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}
     .cover .cbrand .cchip img{height:15px;width:auto;display:block}
     .cover .ctitle{font-family:'Pretendard',system-ui,sans-serif;font-weight:800;font-size:16.5px;line-height:1.34;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.22)}
     .cover .crule{width:30px;height:3px;background:rgba(255,255,255,.85);border-radius:2px;margin:0 0 8px}
-    .cover .cmeta{font-size:10.5px;opacity:.82}
-    .cover .cov-lvl{background:rgba(255,255,255,.22);color:#fff;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;align-self:flex-start}
+    .cover .cmeta{font-size:12px;opacity:.82}
+    .cover .cov-lvl{background:rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;align-self:flex-start}
     /* 주제(테마)별 섹션 헤더 */
     .theme-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
     .theme-bar{width:5px;height:36px;border-radius:3px;background:var(--a,#00704a);flex:none}
     .theme-name{font-family:'Pretendard',system-ui,sans-serif;font-weight:800;font-size:18px;color:#1a1f2e;line-height:1.2;letter-spacing:-.015em}
-    .theme-sub{font-size:11.5px;color:#9aa2b1;margin-top:2px}
+    .theme-sub{font-size:12px;color:#9aa2b1;margin-top:2px}
     /* 책자 본문(뷰어/인쇄) — 줄간격 넉넉히, 강의 필기·참고용 */
     .book{font-family:'Noto Serif KR',Pretendard,serif;color:#1c2b46;line-height:1.75}
     .book .lesson{page-break-before:always}
-    .book .ch-label{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:#00704a;margin:0 0 5px}
+    .book .ch-label{font-size:12px;font-weight:800;letter-spacing:.18em;color:#00704a;margin:0 0 5px}
     .book h2.bk-title{font-size:20px;font-weight:700;color:#171717;border-bottom:2px solid #00704a;padding-bottom:9px;margin:0 0 16px;line-height:1.45}
     .book h3.bk-h{font-size:15px;font-weight:700;color:#171717;margin:22px 0 8px}
     .book p.bk-p{font-size:13.5px;line-height:2.05;margin:9px 0;color:#2a3a55}
@@ -78,7 +78,7 @@
     /* 목차(책 틀) */
     .book .toc-list{list-style:none;margin:6px 0 0;padding:0}
     .book .toc-row{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dotted #d6ddea}
-    .book .toc-no{flex-shrink:0;font-size:11.5px;font-weight:800;color:#00704a;letter-spacing:.04em;min-width:42px}
+    .book .toc-no{flex-shrink:0;font-size:12px;font-weight:800;color:#00704a;letter-spacing:.04em;min-width:42px}
     .book .toc-t{flex:1;font-size:13.5px;color:#2a3a55;line-height:1.55}
     .book a.toc-t{text-decoration:none;cursor:pointer;transition:color .15s}.book a.toc-t:hover{color:#00704a}
     .lesson-check{width:14px;height:14px;accent-color:#00704a;cursor:pointer;flex-shrink:0;margin:0}
@@ -136,7 +136,7 @@
         <a href="orders.html" class="text-neutral-900/70 text-sm font-semibold px-2 py-2 hover:text-gold sm:hidden">주문내역</a>
         <button onclick="showView('cart')" aria-label="장바구니" class="relative inline-flex items-center gap-1.5 bg-gold text-white text-sm font-bold pl-3.5 pr-4 py-2 rounded-full hover:opacity-90 transition">
           <span>장바구니</span>
-          <span id="cartCount" class="bg-white/20 text-white text-[11px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
+          <span id="cartCount" class="bg-white/20 text-white text-[12px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
@@ -163,17 +163,17 @@
     <section class="max-w-5xl mx-auto px-5 pt-12">
       <div class="grid md:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-6 flex flex-col">
-          <span class="self-start text-[11px] font-bold text-neutral-900/50 bg-ink/[0.06] px-2.5 py-1 rounded-full">무료</span>
+          <span class="self-start text-[12px] font-bold text-neutral-900/50 bg-ink/[0.06] px-2.5 py-1 rounded-full">무료</span>
           <h3 class="font-bold text-lg mt-3">강의별 PDF 요약본</h3>
           <p class="text-neutral-900/60 text-sm mt-1.5 leading-relaxed flex-1">각 강의 페이지의 <b class="text-neutral-900">‘PDF 요약본 보기’</b>로 그 강의의 핵심 요약을 <b class="text-neutral-900">무료로</b> 보고 저장할 수 있어요. 가볍게 복습할 때 좋아요.</p>
           <a href="curriculum.html" class="inline-flex items-center gap-1 text-gold font-semibold text-sm mt-4 hover:underline">강의 보러 가기 →</a>
         </div>
         <div class="bg-white rounded-2xl border border-gold/30 ring-1 ring-gold/10 shadow-soft p-6 flex flex-col">
-          <span class="self-start text-[11px] font-bold text-gold bg-gold/10 px-2.5 py-1 rounded-full">유료</span>
+          <span class="self-start text-[12px] font-bold text-gold bg-gold/10 px-2.5 py-1 rounded-full">유료</span>
           <h3 class="font-bold text-lg mt-3">과정 합본 책자 (PDF 교재)</h3>
           <p class="text-neutral-900/60 text-sm mt-1.5 leading-relaxed flex-1">한 과정의 <b class="text-neutral-900">전 강의 요약노트 + 필기 공간</b>을 한 권으로 엮은 소장용 교재. 낱권 구매 또는 <b class="text-neutral-900">전체 이용권</b>으로 만나보세요.</p>
           <!-- 서비스 제공기간 고지 — 전자결제 심사 필수 항목 -->
-          <p class="text-neutral-900/45 text-[11.5px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 결제 확인 즉시 PDF 제공(다운로드본은 영구 소장) · 온라인 열람은 <b class="text-neutral-900/65">12개월(1년)</b></p>
+          <p class="text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 결제 확인 즉시 PDF 제공(다운로드본은 영구 소장) · 온라인 열람은 <b class="text-neutral-900/65">12개월(1년)</b></p>
           <button onclick="scrollToBooks()" class="self-start inline-flex items-center gap-1 text-gold font-semibold text-sm mt-4 hover:underline">책자 둘러보기 ↓</button>
         </div>
       </div>
@@ -184,15 +184,15 @@
       <div class="rounded-3xl border border-ink/10 bg-gradient-to-b from-sand/50 to-white shadow-soft overflow-hidden">
         <div class="px-6 md:px-10 py-10">
           <div class="text-center max-w-xl mx-auto">
-            <span class="inline-flex items-center gap-1.5 bg-gold text-white text-[11px] font-bold tracking-[0.2em] px-3.5 py-1.5 rounded-full">BIBLY PASS</span>
+            <span class="inline-flex items-center gap-1.5 bg-gold text-white text-[12px] font-bold tracking-[0.2em] px-3.5 py-1.5 rounded-full">BIBLY PASS</span>
             <h2 class="text-2xl md:text-[30px] font-bold mt-4 leading-tight">한 번 끊고, <span class="text-gold">전부 누리세요</span></h2>
             <p class="text-neutral-900/60 text-sm md:text-[15px] mt-3 leading-relaxed">지금 있는 <b class="text-neutral-900">모든 책자</b>는 물론, 이용 기간 중 새로 나오는 책자까지 — 이용권 하나로 무제한 열람·PDF 저장.</p>
           </div>
           <div id="passSavings" class="max-w-md mx-auto mt-6"></div>
           <div id="passCards" class="grid sm:grid-cols-2 gap-4 mt-5 max-w-2xl mx-auto"></div>
-          <p class="text-center text-neutral-900/40 text-[11px] mt-5">결제(입금·송금) 확인 후 <b class="text-neutral-900/55">로그인 계정 기준</b>으로 즉시 이용권이 부여됩니다.</p>
+          <p class="text-center text-neutral-900/40 text-[12px] mt-5">결제(입금·송금) 확인 후 <b class="text-neutral-900/55">로그인 계정 기준</b>으로 즉시 이용권이 부여됩니다.</p>
           <!-- 서비스 제공기간 고지 — 전자결제 심사 필수 항목 -->
-          <p class="text-center text-neutral-900/45 text-[11.5px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 이용권 부여일로부터 <b class="text-neutral-900/65">12개월(1년)</b> · 기간 중 열람·PDF 다운로드 무제한</p>
+          <p class="text-center text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 이용권 부여일로부터 <b class="text-neutral-900/65">12개월(1년)</b> · 기간 중 열람·PDF 다운로드 무제한</p>
         </div>
       </div>
     </section>
@@ -248,7 +248,7 @@
             <p class="text-xs font-bold text-neutral-900/55 mb-1.5">상품 형태</p>
             <div class="grid grid-cols-2 gap-2">
               <label class="flex items-center gap-2 border border-ink/15 rounded-xl px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5"><input type="radio" name="oformat" value="PDF" checked onchange="toggleAddr()"/> PDF (이메일 발송)</label>
-              <label class="flex items-center gap-2 border border-ink/10 rounded-xl px-3 py-2.5 text-sm cursor-not-allowed bg-ink/[0.03] text-neutral-900/35 app-hide"><input type="radio" name="oformat" value="실물제본" disabled onchange="toggleAddr()"/> 실물 제본 <span class="text-[11px] font-semibold">(준비중)</span></label>
+              <label class="flex items-center gap-2 border border-ink/10 rounded-xl px-3 py-2.5 text-sm cursor-not-allowed bg-ink/[0.03] text-neutral-900/35 app-hide"><input type="radio" name="oformat" value="실물제본" disabled onchange="toggleAddr()"/> 실물 제본 <span class="text-[12px] font-semibold">(준비중)</span></label>
             </div>
             <input id="bAddr" type="text" maxlength="120" placeholder="배송지 주소 (실물 제본 선택 시)" class="hidden w-full border border-ink/15 rounded-xl px-4 py-3 text-sm outline-none focus:border-gold mt-2" />
             <p id="addrNote" class="hidden text-xs text-neutral-900/45 mt-1.5 app-hide">실물 제본·배송은 현재 준비 중입니다. 지금은 PDF로 발송해 드려요.</p>
@@ -258,7 +258,7 @@
           <div>
             <p class="text-xs font-bold text-neutral-900/55 mb-1.5">결제 수단</p>
             <div class="space-y-2" id="payMethods">
-              <label class="flex items-center gap-2 border border-ink/15 rounded-xl px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5"><input type="radio" name="opay" value="카드결제" checked/> <span class="flex-1">신용·체크카드 <span class="text-gold font-semibold">즉시 이용권 부여</span></span> <span class="text-[10.5px] font-bold text-white bg-gold px-2 py-0.5 rounded-full">추천</span></label>
+              <label class="flex items-center gap-2 border border-ink/15 rounded-xl px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5"><input type="radio" name="opay" value="카드결제" checked/> <span class="flex-1">신용·체크카드 <span class="text-gold font-semibold">즉시 이용권 부여</span></span> <span class="text-[12px] font-bold text-white bg-gold px-2 py-0.5 rounded-full">추천</span></label>
               <label class="flex items-center gap-2 border border-ink/15 rounded-xl px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5"><input type="radio" name="opay" value="무통장입금"/> 무통장입금 (계좌이체)</label>
               <label class="flex items-center gap-2 border border-ink/15 rounded-xl px-3 py-2.5 text-sm cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/5"><input type="radio" name="opay" value="카카오페이"/> 카카오페이 송금</label>
             </div>
@@ -473,7 +473,7 @@
           </div>
         </a>
         <p class="font-bold text-[13px] leading-snug mt-3 line-clamp-2 text-neutral-900">${esc(t.name)}</p>
-        <p class="text-[11px] text-neutral-400 mt-0.5">약 ${pages}쪽 · 전 ${n}강</p>
+        <p class="text-[12px] text-neutral-400 mt-0.5">약 ${pages}쪽 · 전 ${n}강</p>
         ${owned
           ? `<p class="text-[12px] font-bold text-gold mt-2">✓ ${OWNED.pass?'이용권으로 열람 가능':'구매한 책자'}</p>
              <a href="booklet.html?track=${encodeURIComponent(t.name)}" class="mt-1.5 h-11 inline-flex items-center justify-center rounded-xl bg-ink text-white text-[13.5px] font-bold hover:opacity-90 transition">바로 보기</a>`
@@ -508,7 +508,7 @@
       const cheapest=PASSES.length?Math.min(...PASSES.map(p=>p.price)):0;
       const sv=$('passSavings');
       if(sv){ sv.innerHTML=(indiv>cheapest&&cheapest>0)
-        ? `<div class="bg-white border border-gold/30 rounded-2xl px-5 py-3.5 text-center shadow-soft"><span class="text-neutral-900/60 text-[13px]">개별로 다 사면 <s class="text-neutral-900/40">${won(indiv)}</s> → <b class="text-gold">이용권 ${won(cheapest)}부터</b></span><span class="block text-[11px] text-neutral-900/45 mt-0.5">최대 <b class="text-neutral-900/70">${won(indiv-cheapest)}</b> 더 저렴하게, 게다가 새 책자까지 무제한</span></div>`
+        ? `<div class="bg-white border border-gold/30 rounded-2xl px-5 py-3.5 text-center shadow-soft"><span class="text-neutral-900/60 text-[13px]">개별로 다 사면 <s class="text-neutral-900/40">${won(indiv)}</s> → <b class="text-gold">이용권 ${won(cheapest)}부터</b></span><span class="block text-[12px] text-neutral-900/45 mt-0.5">최대 <b class="text-neutral-900/70">${won(indiv-cheapest)}</b> 더 저렴하게, 게다가 새 책자까지 무제한</span></div>`
         : ''; }
       const pc=$('passCards'); if(!pc) return;
       pc.innerHTML=PASSES.map((p,idx)=>{
@@ -516,12 +516,12 @@
         const monthly=/1년|연/.test(p.term||'')?Math.round(p.price/12):null;
         const bullets=['모든 책자 무제한 열람·PDF 저장','1년 내내 자유롭게','기간 중 추가되는 책자도 포함'];
         const badge=best
-          ? '<span class="absolute -top-2.5 left-5 bg-gold text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">가장 인기</span>'
+          ? '<span class="absolute -top-2.5 left-5 bg-gold text-white text-[12px] font-bold px-2.5 py-1 rounded-full shadow">가장 인기</span>'
           : '';
         return `<div class="pass-card relative bg-white rounded-2xl border ${best?'border-gold/50 ring-1 ring-gold/15':'border-ink/12'} shadow-soft p-5 pt-6 flex flex-col text-left cursor-pointer">
           ${badge}
           <p class="font-bold text-[15px]">${esc(p.name)}</p>
-          <div class="mt-2 mb-1 flex items-end gap-1.5"><span class="text-2xl font-bold text-neutral-900">${won(p.price)}</span>${monthly?`<span class="text-[11px] text-neutral-900/45 mb-1">월 ${won(monthly)}꼴</span>`:''}</div>
+          <div class="mt-2 mb-1 flex items-end gap-1.5"><span class="text-2xl font-bold text-neutral-900">${won(p.price)}</span>${monthly?`<span class="text-[12px] text-neutral-900/45 mb-1">월 ${won(monthly)}꼴</span>`:''}</div>
           <ul class="text-xs text-neutral-900/65 space-y-1.5 my-3 flex-1">${bullets.map(b=>`<li class="flex gap-1.5"><span class="text-gold shrink-0">✓</span><span>${esc(b)}</span></li>`).join('')}</ul>
           ${OWNED.pass?`<p class="text-[12px] font-bold text-gold mb-2">✓ 이용 중${OWNED.passUntil?' · '+fmtYMD(OWNED.passUntil)+'까지':''} — 지금 구매하면 기간이 새로 1년이 됩니다</p>`:''}
           <button onclick="buyNow('pass','${p.id}')" class="pass-cta w-full h-12 bg-gold text-white font-bold text-[15px] rounded-xl transition">${OWNED.pass?'연장 구매하기':'바로 구매하기'}</button>
@@ -643,11 +643,11 @@
         if(inp.value==='카드결제'){
           inp.disabled=true; inp.checked=false;
           lb.className='flex items-center gap-2 border border-ink/10 bg-neutral-50 rounded-xl px-3 py-2.5 text-sm text-neutral-400 cursor-not-allowed';
-          lb.innerHTML='<input type="radio" name="opay" value="카드결제" disabled/> <span class="flex-1">신용·체크카드</span> <span class="text-[10.5px] font-bold text-neutral-500 bg-white border border-ink/10 px-2 py-0.5 rounded-full">준비 중 · 심사 진행 중</span>';
+          lb.innerHTML='<input type="radio" name="opay" value="카드결제" disabled/> <span class="flex-1">신용·체크카드</span> <span class="text-[12px] font-bold text-neutral-500 bg-white border border-ink/10 px-2 py-0.5 rounded-full">준비 중 · 심사 진행 중</span>';
         }
         if(inp.value==='무통장입금'){
           inp.checked=true;
-          if(!lb.querySelector('.recBadge')) lb.insertAdjacentHTML('beforeend',' <span class="recBadge text-[10.5px] font-bold text-white px-2 py-0.5 rounded-full" style="background:#00704a">추천</span>');
+          if(!lb.querySelector('.recBadge')) lb.insertAdjacentHTML('beforeend',' <span class="recBadge text-[12px] font-bold text-white px-2 py-0.5 rounded-full" style="background:#00704a">추천</span>');
         }
       });
     }
@@ -740,7 +740,7 @@
           <button type="button" onclick="copyBookAcct()" class="shrink-0 text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:opacity-90" style="background:#00704a">계좌번호 복사</button>
         </div>
         <p class="mt-3 pt-3 border-t border-ink/8">입금액 <b class="text-gold">${won(price)}</b> · 입금자명에 <b>주문번호</b> 또는 <b>주문자 이름</b></p>
-        ${alt.length?`<p class="text-[11px] font-bold text-neutral-500 mt-3 mb-2">간편하게 보내기</p><div class="flex flex-wrap gap-2">${alt.join('')}</div>`:''}
+        ${alt.length?`<p class="text-[12px] font-bold text-neutral-500 mt-3 mb-2">간편하게 보내기</p><div class="flex flex-wrap gap-2">${alt.join('')}</div>`:''}
       </div>`;
     }
     function copyBookAcct(){
@@ -761,9 +761,9 @@
         +'<div class="mt-5 text-center">'+payGuide(o.pay,o.price)+'</div>'
         +'<p class="text-neutral-900/55 text-sm mt-5 leading-relaxed">결제(입금·송금)가 확인되면 '+(o.hasPass?'<b class="text-neutral-900">전체 이용권</b>과 함께 ':'')+(o.format==='실물제본'?'주문하신 <b class="text-neutral-900">책자를 제본 후 배송</b>해 드려요.':'<a href="mylearning.html" class="text-gold font-semibold underline">내 구매·자료</a>에서 <b class="text-neutral-900">전체 PDF를 바로 열람·다운로드</b>하실 수 있게 열어드려요. <span class="text-neutral-900/40">(로그인 계정 기준)</span>')+' </p>'
         +'<button onclick="issueReceipt()" class="inline-flex items-center gap-2 border border-ink/15 bg-white text-neutral-800 font-semibold text-sm px-5 py-2.5 rounded-xl hover:border-gold hover:text-gold transition mt-6"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="M6 2h9l3 3v17l-2.5-1.5L13 22l-2.5-1.5L8 22l-2.5-1.5L6 22V2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>영수증 발행</button>'
-        +'<p class="text-neutral-900/40 text-[11px] mt-2">거래 확인용 영수증을 PDF로 저장하거나 인쇄할 수 있어요.</p>'
+        +'<p class="text-neutral-900/40 text-[12px] mt-2">거래 확인용 영수증을 PDF로 저장하거나 인쇄할 수 있어요.</p>'
         +'<a href="orders.html" class="flex items-center justify-center h-12 rounded-xl bg-ink text-white font-bold text-[15px] mt-6 hover:opacity-90">주문·결제 내역 보기</a>'
-        +'<p class="text-neutral-900/45 text-[11.5px] mt-1.5">입금 상태와 영수증은 주문내역에서 언제든 다시 확인할 수 있어요 (로그인 계정 기준).</p>'
+        +'<p class="text-neutral-900/45 text-[12px] mt-1.5">입금 상태와 영수증은 주문내역에서 언제든 다시 확인할 수 있어요 (로그인 계정 기준).</p>'
         +'<div class="flex gap-2 justify-center mt-5"><a href="store-help.html" class="text-gold font-semibold hover:underline text-sm">고객센터 →</a><span class="text-neutral-900/20">·</span><a href="booklet.html" class="text-neutral-900/50 hover:text-gold text-sm">계속 둘러보기</a></div></div>';
       window.scrollTo(0,0);
     }
@@ -783,7 +783,7 @@
       const html=`<div style="max-width:640px;margin:0 auto;font-family:'Pretendard',system-ui,sans-serif;color:#1c2b46;padding:8px 4px">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #213a6b;padding-bottom:16px;margin-bottom:22px">
           <div style="display:flex;align-items:center;gap:10px"><img src="/images/logo-heritage-wide.png?v=3" alt="바이블 인사이트" style="height:38px;width:auto"/></div>
-          <div style="text-align:right"><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:0;color:#213a6b">영 수 증</p><p style="font-size:11px;color:#8a94a8;margin:4px 0 0">RECEIPT · 거래 확인서</p></div>
+          <div style="text-align:right"><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:0;color:#213a6b">영 수 증</p><p style="font-size:12px;color:#8a94a8;margin:4px 0 0">RECEIPT · 거래 확인서</p></div>
         </div>
         <table style="width:100%;font-size:12.5px;line-height:1.7;margin-bottom:18px"><tbody>
           <tr><td style="padding:3px 0;color:#8a94a8;width:120px">발행일시</td><td style="padding:3px 0;color:#2a3a55">${dstr}</td></tr>
@@ -796,9 +796,9 @@
           <tbody>${rows}</tbody>
         </table>
         <div style="display:flex;justify-content:flex-end;margin:14px 0 26px"><div style="min-width:220px"><div style="display:flex;justify-content:space-between;border-top:2px solid #213a6b;padding-top:10px"><span style="font-weight:700;font-size:14px">합계 (VAT 포함)</span><span style="font-weight:800;font-size:18px;color:#00704a">${won(o.price)}</span></div></div></div>
-        <div style="background:#f7f9fc;border-radius:12px;padding:16px 18px;margin-bottom:16px"><p style="font-weight:700;font-size:12px;color:#213a6b;margin:0 0 8px">공급자</p><table style="width:100%;font-size:11.5px;line-height:1.6"><tbody>${bizRows}</tbody></table></div>
-        <p style="text-align:center;color:#9aa6bd;font-size:11px;margin:0">위와 같이 거래되었음을 확인합니다. · BIBLY 바이블 인사이트 · biblynote.com</p>
-        <p style="text-align:center;color:#c2cad7;font-size:10px;margin:6px 0 0">본 영수증은 거래 확인용이며, 세금계산서·현금영수증이 필요하시면 고객센터로 요청해 주세요.</p>
+        <div style="background:#f7f9fc;border-radius:12px;padding:16px 18px;margin-bottom:16px"><p style="font-weight:700;font-size:12px;color:#213a6b;margin:0 0 8px">공급자</p><table style="width:100%;font-size:12px;line-height:1.6"><tbody>${bizRows}</tbody></table></div>
+        <p style="text-align:center;color:#9aa6bd;font-size:12px;margin:0">위와 같이 거래되었음을 확인합니다. · BIBLY 바이블 인사이트 · biblynote.com</p>
+        <p style="text-align:center;color:#c2cad7;font-size:12px;margin:6px 0 0">본 영수증은 거래 확인용이며, 세금계산서·현금영수증이 필요하시면 고객센터로 요청해 주세요.</p>
       </div>`;
       printDoc('영수증 '+(o.no||''), html);
     }
@@ -873,7 +873,7 @@
       window._curLessons=lessons;
       const loadList=unlocked?lessons:lessons.slice(0,1);
       const notes=await Promise.all(loadList.map(async l=>{try{const r=await fetch('content/notes/'+l.id+'.json?t='+Date.now());if(r.ok)return await r.json();}catch(e){}return null;}));
-      let h=`<div class="cover-page" style="text-align:center;padding:42px 0 34px;border-bottom:1px solid #e6e9f0"><img src="/images/logo-heritage-wide.png?v=3" alt="바이블 인사이트" style="height:82px;width:auto;margin:0 auto 16px;display:block"/><p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:11px;margin:0 0 14px">바이블 인사이트 · 강의 노트</p><h1 style="font-size:29px;font-weight:700;color:#171717;line-height:1.4;margin:0 12px">${esc(t.name)}</h1><p style="color:#5a6b88;font-size:13px;margin:16px 0 0">요약노트 + 필기 공간 · 전 ${t.lessons.length}강</p><p style="color:#9aa6bd;font-size:11px;margin:20px 0 0">강의를 들으며 메모하고 참고하세요 · biblynote.com</p>${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:10.5px;margin:18px 0 0;letter-spacing:.02em">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}</div>`;
+      let h=`<div class="cover-page" style="text-align:center;padding:42px 0 34px;border-bottom:1px solid #e6e9f0"><img src="/images/logo-heritage-wide.png?v=3" alt="바이블 인사이트" style="height:82px;width:auto;margin:0 auto 16px;display:block"/><p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:12px;margin:0 0 14px">바이블 인사이트 · 강의 노트</p><h1 style="font-size:29px;font-weight:700;color:#171717;line-height:1.4;margin:0 12px">${esc(t.name)}</h1><p style="color:#5a6b88;font-size:13px;margin:16px 0 0">요약노트 + 필기 공간 · 전 ${t.lessons.length}강</p><p style="color:#9aa6bd;font-size:12px;margin:20px 0 0">강의를 들으며 메모하고 참고하세요 · biblynote.com</p>${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:12px;margin:18px 0 0;letter-spacing:.02em">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}</div>`;
       // 목차 — 구매자에게는 체크박스·클릭·개별PDF 제공
       const tocRows=lessons.map((l,i)=>{
         if(unlocked){
@@ -881,8 +881,8 @@
         }
         return `<li class="toc-row"><span class="toc-no">제${i+1}강</span><span class="toc-t">${esc(cleanTitle(l.title))}</span></li>`;
       }).join('');
-      const allToggle=unlocked?`<button id="btnAllLessons" onclick="toggleAllLessons()" style="font-size:11px;color:#9aa6bd;background:none;border:none;cursor:pointer;margin-left:auto;padding:0">전체 해제</button>`:'';
-      h+=`<section style="padding:24px 2px 8px"><div style="display:flex;align-items:center;gap:6px;margin:0 0 3px"><p style="font-weight:700;color:#171717;font-size:17px;margin:0">목차</p>${allToggle}</div><p style="color:#9aa6bd;font-size:11px;margin:0 0 8px">전 ${lessons.length}강${unlocked?' · 클릭하면 해당 강의로 이동':''}${unlocked?' · 강의별 PDF 저장 가능':''}</p><ul class="toc-list">${tocRows}</ul></section>`;
+      const allToggle=unlocked?`<button id="btnAllLessons" onclick="toggleAllLessons()" style="font-size:12px;color:#9aa6bd;background:none;border:none;cursor:pointer;margin-left:auto;padding:0">전체 해제</button>`:'';
+      h+=`<section style="padding:24px 2px 8px"><div style="display:flex;align-items:center;gap:6px;margin:0 0 3px"><p style="font-weight:700;color:#171717;font-size:17px;margin:0">목차</p>${allToggle}</div><p style="color:#9aa6bd;font-size:12px;margin:0 0 8px">전 ${lessons.length}강${unlocked?' · 클릭하면 해당 강의로 이동':''}${unlocked?' · 강의별 PDF 저장 가능':''}</p><ul class="toc-list">${tocRows}</ul></section>`;
       notes.forEach((n,i)=>{
         const body = n ? noteHTML(n,lessons[i].title,i+1)
           : `<div class="lesson" id="lesson-${i+1}"><p class="ch-label">제${i+1}강</p><h2 class="bk-title">${esc(cleanTitle(lessons[i].title))}</h2><p class="bk-p" style="color:#9aa6bd">이 강의의 요약노트는 준비 중입니다. 아래 공간에 직접 필기해 보세요.</p></div>`;
@@ -910,7 +910,7 @@
       body.book{font-family:'Noto Serif KR',Pretendard,serif;color:#1c2b46;margin:0;line-height:1.78;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .book .cover-page{page-break-after:always;break-after:page}
       .book .lesson{page-break-before:always;break-before:page}
-      .book .ch-label{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:#00704a;margin:0 0 6px}
+      .book .ch-label{font-size:12px;font-weight:800;letter-spacing:.18em;color:#00704a;margin:0 0 6px}
       .book h2.bk-title{font-size:20px;font-weight:700;color:#171717;border-bottom:2px solid #00704a;padding-bottom:9px;margin:0 0 16px;line-height:1.45}
       .book h3.bk-h{font-size:15px;font-weight:700;color:#171717;margin:22px 0 8px}
       .book p.bk-p{font-size:13px;line-height:2.1;margin:10px 0;color:#2a3a55}
@@ -924,10 +924,10 @@
       .book .bk-mis{font-size:12px;line-height:1.85;margin:8px 0;break-inside:avoid}.book .bk-mis .w{color:#b4524a}.book .bk-mis .r{color:#2f7d57}
       .book .toc-list{list-style:none;margin:6px 0 0;padding:0}
       .book .toc-row{display:flex;align-items:baseline;gap:12px;padding:9px 2px;border-bottom:1px dotted #d6ddea}
-      .book .toc-no{flex-shrink:0;font-size:11.5px;font-weight:800;color:#00704a;letter-spacing:.04em;min-width:42px}
+      .book .toc-no{flex-shrink:0;font-size:12px;font-weight:800;color:#00704a;letter-spacing:.04em;min-width:42px}
       .book .toc-t{flex:1;font-size:13px;color:#2a3a55;line-height:1.6}
       .book .note-area{display:block;margin:18px 0 4px;break-inside:avoid}
-      .book .note-h{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#00704a;margin:0 0 12px}
+      .book .note-h{font-size:12px;font-weight:800;letter-spacing:.04em;color:#00704a;margin:0 0 12px}
       .book .nline{height:30px;border-bottom:1px solid #d8dee9}
       h2.bk-title,h3.bk-h,.bk-thesis,.bk-scr,.note-h+.nline{break-inside:avoid}
       /* 소제목이 쪽 맨 아래에 홀로 남지 않게 — 다음 내용과 붙여서 넘긴다 */
@@ -976,11 +976,11 @@
       const trackTitle=($('bvTitle').textContent||'').trim();
       const curL=(window._curLessons||[])[idx-1]; const lTitle=curL?cleanTitle(curL.title):'';
       let html=`<div class="cover-page" style="text-align:center;padding:30px 0 24px;border-bottom:1px solid #e6e9f0">
-        <p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:11px">BIBLY 바이블 인사이트 · 강의 노트</p>
+        <p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:12px">BIBLY 바이블 인사이트 · 강의 노트</p>
         <h1 style="font-size:24px;font-weight:700;color:#171717;margin:10px 0 6px;line-height:1.4">${esc(trackTitle)}</h1>
         <p style="font-size:13px;font-weight:700;color:#5a6b88">제${idx}강</p>
         <p style="font-size:13.5px;color:#2a3a55;margin:6px 0 0">${esc(lTitle)}</p>
-        ${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:10.5px;margin:16px 0 0">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}
+        ${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:12px;margin:16px 0 0">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}
       </div>`;
       html+=lessonEl.outerHTML;
       const nxt=lessonEl.nextElementSibling;
@@ -1004,10 +1004,10 @@
       const trackTitle=($('bvTitle').textContent||'').trim();
       const indices=checks.map(c=>Number(c.dataset.idx));
       let html=`<div class="cover-page" style="text-align:center;padding:42px 0 34px;border-bottom:1px solid #e6e9f0">
-        <p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:11px;margin:0 0 14px">BIBLY 바이블 인사이트 · 강의 노트</p>
+        <p style="color:#00704a;font-weight:700;letter-spacing:.28em;font-size:12px;margin:0 0 14px">BIBLY 바이블 인사이트 · 강의 노트</p>
         <h1 style="font-size:29px;font-weight:700;color:#171717;line-height:1.4;margin:0 12px">${esc(trackTitle)}</h1>
         <p style="color:#5a6b88;font-size:13px;margin:10px 0 0">선택된 강의 모음 · ${indices.length}강</p>
-        ${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:10.5px;margin:18px 0 0">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}
+        ${(CUR_BUYER&&CUR_EMAIL)?`<p style="color:#00704a;font-size:12px;margin:18px 0 0">정품 · <b>${esc(CUR_EMAIL)}</b> 님께 발행 · 무단 복제·배포 금지</p>`:''}
       </div>`;
       indices.forEach(idx=>{
         const el=document.getElementById('lesson-'+idx); if(!el) return;
@@ -1049,6 +1049,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/access.js?v=1"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

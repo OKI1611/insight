@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>칼럼 — BIBLY 바이블 인사이트 (오광일)</title>
   <meta name="description" content="오광일이 전하는 성경과 시대를 읽는 칼럼." />
@@ -67,7 +67,7 @@
       border:1px solid rgba(21,32,58,.12);border-radius:.85rem;background:#f7f9fc;text-decoration:none}
     .colFile:hover{border-color:#00704a;background:#00704a0a}
     .colFile .cfIcon{flex:none;width:40px;height:40px;border-radius:.6rem;display:flex;align-items:center;
-      justify-content:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
+      justify-content:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
     .colFile[data-kind="pdf"] .cfIcon{background:#c0392b}
     .colFile[data-kind="doc"] .cfIcon{background:#1f5fa8}
     .colFile[data-kind="xls"] .cfIcon{background:#1e7145}
@@ -269,7 +269,7 @@
         const d  = new Date(r.date);
         const ds = isNaN(d) ? '' : `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`;
         const badge = r.kind==='blog'
-          ? '<span class="shrink-0 rounded-full bg-gold/10 text-gold text-[11px] font-semibold px-2 py-0.5">블로그</span>' : '';
+          ? '<span class="shrink-0 rounded-full bg-gold/10 text-gold text-[12px] font-semibold px-2 py-0.5">블로그</span>' : '';
         const open = r.kind==='blog'
           ? `window.open('${r.link}','_blank','noopener')` : `openColumn('${r.id}')`;
         return `<div onclick="${open}" class="group flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-3.5 border-b border-ink/8 last:border-0 cursor-pointer hover:bg-sand/50 transition">
@@ -538,6 +538,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

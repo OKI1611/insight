@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/recent-ticker.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/recent-ticker.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경 인증과정·수료증 5급→1급 · 바이블 인사이트 아카데미</title>
   <meta name="description" content="수료증·1:1 질의응답·체계적 커리큘럼으로 끝까지 함께 완주하는 BIBLY 정규 심화 과정. 지금 등록 신청 받습니다." />
@@ -57,7 +57,7 @@
     .pkg-title:hover h3{color:var(--acc,#213a6b)}
     .pkg-title .pkg-more{font-size:15px;color:#c4cad4;transition:color .12s,transform .15s}
     .pkg-card:hover .pkg-more{color:var(--acc,#00704a);transform:translateX(2px)}
-    .pkg-hint{font-size:10.5px;color:#9aa2af;font-weight:600;letter-spacing:.01em}
+    .pkg-hint{font-size:12px;color:#9aa2af;font-weight:600;letter-spacing:.01em}
     .pkg-card:hover .pkg-hint{color:#6b7280}
     /* 급수 소개 모달 */
     #pkgModal{position:fixed;inset:0;z-index:120;display:none}
@@ -469,15 +469,15 @@
           <div class="flex items-end gap-1.5 md:gap-3">
             ${ranks.map((rk,i)=>{
               const accent = rk.color || (i===N-1 ? '#00704a' : '#00704a'), h = 46 + i*24;
-              return `<a href="#packages" title="${rk.name} 패키지 보기" class="flex-1 flex flex-col items-center justify-end text-center hover:opacity-80 transition">
+              return `<a href="#packages" title="${rk.name} 패키지 보기" class="flex-1 min-w-0 flex flex-col items-center justify-end text-center hover:opacity-80 transition">
                 <span class="mb-2">${seal(rk.tier, accent, 30)}</span>
                 <div class="w-full rounded-t-lg flex items-start justify-center pt-1.5" style="height:${h}px;background:linear-gradient(180deg,${accent},${accent}d0)">
                   <span class="text-white text-[12.5px] md:text-sm font-bold">${rk.rank}</span>
                 </div>
                 <div class="w-full border-t-2 pt-1.5" style="border-color:${accent}">
-                  <p class="text-[12.5px] md:text-sm font-bold text-neutral-900 leading-tight">${rk.name}</p>
-                  <p class="text-[8.5px] md:text-[12px] font-bold tracking-wider mt-0.5" style="color:${accent}">${rk.en||''}</p>
-                  <p class="text-[9px] md:text-[12.5px] text-neutral-900/45 mt-0.5">${(rk.tracks||[]).length}과목${COURSE?`<span class="hidden md:inline"> · ${rankStats(rk).lessons}강</span>`:''}</p>
+                  <p class="hidden md:block text-sm font-bold text-neutral-900 leading-tight">${rk.name}</p>
+                  <p class="hidden md:block text-[12px] font-bold tracking-wider mt-0.5" style="color:${accent}">${rk.en||''}</p>
+                  <p class="text-[12px] md:text-[12.5px] text-neutral-900/45 mt-0.5">${(rk.tracks||[]).length}과목${COURSE?`<span class="hidden md:inline"> · ${rankStats(rk).lessons}강</span>`:''}</p>
                 </div>
               </a>`;
             }).join('')}
@@ -693,6 +693,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

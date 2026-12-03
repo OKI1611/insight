@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>매일 말씀과 함께 — 맥체인 데일리 묵상 · BIBLY</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -108,10 +108,10 @@
       <div id="archivePager"></div>
     </div>
 
-    <p class="text-[11px] text-neutral-900/40 text-center mt-8 leading-relaxed">매일 새 묵상이 맥체인 읽기표에 따라 자동으로 발행됩니다. 본문은 킹제임스 성경 정본역·원어 대조를 따릅니다.</p>
+    <p class="text-[12px] text-neutral-900/40 text-center mt-8 leading-relaxed">매일 새 묵상이 맥체인 읽기표에 따라 자동으로 발행됩니다. 본문은 킹제임스 성경 정본역·원어 대조를 따릅니다.</p>
   </main>
 
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
   <script>
   const SUPABASE_URL='https://bmxkndkwefdgsomlznoo.supabase.co';
   const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
@@ -189,7 +189,7 @@
     const secs=(d.sections||[]).map(s=>`<div class="mb-4"><h3 class="font-bold text-neutral-900 text-[15px] mb-1.5 flex items-center gap-1.5">${esc(s.icon||'•')} ${esc(s.h)}</h3><p class="text-[14.5px] text-neutral-900/80">${esc(s.p)}</p></div>`).join('');
     $('dev').innerHTML=`
       <div class="text-center border-b border-ink/8 pb-5 mb-5">
-        <span class="inline-block text-[11px] font-bold text-gold bg-gold/10 px-3 py-1 rounded-full mb-2">${esc(d.ref||'')}</span>
+        <span class="inline-block text-[12px] font-bold text-gold bg-gold/10 px-3 py-1 rounded-full mb-2">${esc(d.ref||'')}</span>
         <h2 class="font-sans text-xl md:text-2xl font-bold leading-snug">${esc(d.title||'')}</h2>
         ${d.verse_kr?`<p class="font-sans text-[16px] text-neutral-900 mt-3 leading-relaxed">"${esc(d.verse_kr)}"</p>`:''}
         ${d.verse_en?`<p class="verse-en text-[13px] text-neutral-900/45 mt-1.5 leading-relaxed">${esc(d.verse_en)}</p>`:''}
@@ -289,9 +289,9 @@
     return `<article class="bg-white rounded-2xl border border-ink/8 shadow-soft p-4">
       <div class="flex items-center gap-2.5 mb-2">
         <div class="w-9 h-9 rounded-full bg-gold/15 text-gold flex items-center justify-center font-bold text-xs shrink-0">${init}</div>
-        <div class="flex-1 min-w-0"><p class="font-bold text-sm text-neutral-900 truncate">${nm}${IS_ADMIN&&!own?' <span class="text-[10px] text-neutral-900/35 font-normal">· 다른 회원</span>':''}</p><p class="text-[11px] text-neutral-900/40">${fdt(p.created_at)}</p></div>
-        ${canEdit?`<button onclick="startEdit('${p.id}')" class="text-[11px] text-neutral-900/40 hover:text-gold">수정</button>
-        <button onclick="deletePost('${p.id}')" class="text-[11px] text-neutral-900/35 hover:text-red-500">삭제</button>`:''}
+        <div class="flex-1 min-w-0"><p class="font-bold text-sm text-neutral-900 truncate">${nm}${IS_ADMIN&&!own?' <span class="text-[12px] text-neutral-900/35 font-normal">· 다른 회원</span>':''}</p><p class="text-[12px] text-neutral-900/40">${fdt(p.created_at)}</p></div>
+        ${canEdit?`<button onclick="startEdit('${p.id}')" class="text-[12px] text-neutral-900/40 hover:text-gold">수정</button>
+        <button onclick="deletePost('${p.id}')" class="text-[12px] text-neutral-900/35 hover:text-red-500">삭제</button>`:''}
       </div>
       ${p.title?`<p class="font-bold text-neutral-900 text-[15px] mb-1">${esc(p.title)}</p>`:''}
       <p class="text-[14px] text-neutral-900/80 leading-relaxed" style="white-space:pre-wrap">${esc(p.content)}</p>
@@ -349,7 +349,7 @@
       <div class="flex items-center gap-2 mb-1.5">
         <input class="de-icon w-12 border border-ink/15 rounded px-2 py-1 text-sm text-center" value="${esc(s.icon||'•')}" title="아이콘/이모지" />
         <input class="de-h flex-1 border border-ink/15 rounded px-2 py-1 text-sm font-semibold" value="${esc(s.h||'')}" placeholder="소제목 (예: 본문 풀이)" />
-        <button type="button" onclick="this.closest('.de-sec').remove()" class="text-[11px] text-neutral-900/35 hover:text-red-500 px-1">삭제</button>
+        <button type="button" onclick="this.closest('.de-sec').remove()" class="text-[12px] text-neutral-900/35 hover:text-red-500 px-1">삭제</button>
       </div>
       <textarea class="de-p w-full border border-ink/15 rounded px-2 py-1.5 text-[14px] leading-relaxed" rows="4" placeholder="단락 내용">${esc(s.p||'')}</textarea>
     </div>`;

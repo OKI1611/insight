@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경 번역 이야기 — 번역 노트 · BIBLY 바이블 인사이트</title>
   <meta name="description" content="「킹제임스 성경 정본역(正本譯)」이 특정 단어와 구절을 왜 그렇게 옮겼는지 — 원어·신학·문맥·한글 문법의 근거를 공개하는 번역 노트." />
@@ -43,7 +43,7 @@
     .doc p{color:#3a4254;line-height:1.95;font-size:.93rem;margin:.55rem 0}
     .doc b{color:#171717}
     .verse{font-family:'Noto Serif KR',serif;background:#00704a08;border-left:3px solid #00704a55;border-radius:0 .5rem .5rem 0;padding:.75rem 1.05rem;margin:.9rem 0;color:#2a3446;font-size:.9rem;line-height:1.9}
-    .tag{display:inline-block;background:#00704a10;color:#00704a;font-weight:700;font-size:.7rem;border-radius:999px;padding:.14rem .55rem}
+    .tag{display:inline-block;background:#00704a10;color:#00704a;font-weight:700;font-size:.75rem;border-radius:999px;padding:.14rem .55rem}
     .chip{border:1px solid #213a6b22;border-radius:999px;padding:.32rem .9rem;font-size:.8rem;font-weight:700;color:#3a4254;background:#fff;cursor:pointer;transition:all .15s}
     .chip:hover{border-color:#00704a66;color:#00704a}
     .chip.on{background:#00704a;border-color:#00704a;color:#fff}
@@ -123,7 +123,7 @@
           <textarea id="edS" rows="2" class="mt-1 w-full border border-ink/12 rounded-lg px-3 py-2 text-sm"></textarea>
         </label>
         <label class="block text-xs font-bold text-neutral-900/60 mb-1">본문</label>
-        <p class="text-[11px] text-neutral-900/45 mb-2">소제목 <b>##&nbsp;</b> · 성경 인용 <b>&gt;&nbsp;</b> · 굵게 <b>**단어**</b> · 빈 줄로 문단 구분</p>
+        <p class="text-[12px] text-neutral-900/45 mb-2">소제목 <b>##&nbsp;</b> · 성경 인용 <b>&gt;&nbsp;</b> · 굵게 <b>**단어**</b> · 빈 줄로 문단 구분</p>
         <textarea id="edB" rows="12" class="w-full border border-ink/12 rounded-lg px-3 py-2 text-sm leading-relaxed font-mono"></textarea>
         <div class="flex flex-wrap items-center gap-2 mt-4">
           <button id="edSave" class="bg-gold text-white font-bold px-5 py-2 rounded-lg text-sm hover:opacity-90">저장</button>
@@ -140,7 +140,7 @@
     <section class="bg-white">
       <div class="max-w-3xl mx-auto px-5 pt-10 md:pt-14 pb-8">
         <a href="translation-notes.html" class="text-xs font-bold text-gold hover:underline">← 번역 이야기 목록</a>
-        <p id="nCat" class="text-gold text-[11px] font-bold tracking-[0.25em] uppercase mt-5 mb-2"></p>
+        <p id="nCat" class="text-gold text-[12px] font-bold tracking-[0.25em] uppercase mt-5 mb-2"></p>
         <h1 id="nTitle" class="text-2xl md:text-[28px] font-bold leading-snug"></h1>
         <p id="nVerse" class="text-neutral-900/55 text-sm mt-3 font-serifkr"></p>
         <div id="nTags" class="flex flex-wrap gap-1.5 mt-4"></div>
@@ -259,10 +259,10 @@
       document.getElementById('cards').innerHTML = BiblyPager.slice(list, NOTE_PAGE).map(function(n){
         return '<a class="noteCard relative" href="translation-notes.html?id='+encodeURIComponent(n.id)+'">'
           + '<div class="flex items-center gap-2 mb-1.5">'
-          + '<span class="shrink-0 w-6 h-6 rounded-full bg-ink/5 text-neutral-900/50 text-[11px] font-bold grid place-items-center">'+numOf[n.id]+'</span>'
+          + '<span class="shrink-0 w-6 h-6 rounded-full bg-ink/5 text-neutral-900/50 text-[12px] font-bold grid place-items-center">'+numOf[n.id]+'</span>'
           + '<span class="tag">'+esc(DATA.cats[n.cat]||n.cat)+'</span>'
-          + '<span class="text-[11px] text-neutral-900/45 font-serifkr">'+hi(n.verse,q)+'</span>'
-          + (IS_ADMIN? '<span class="ml-auto text-[11px] font-bold text-gold border border-gold/40 rounded-md px-2 py-0.5 hover:bg-gold hover:text-white" data-edit="'+esc(n.id)+'">편집</span>':'')
+          + '<span class="text-[12px] text-neutral-900/45 font-serifkr">'+hi(n.verse,q)+'</span>'
+          + (IS_ADMIN? '<span class="ml-auto text-[12px] font-bold text-gold border border-gold/40 rounded-md px-2 py-0.5 hover:bg-gold hover:text-white" data-edit="'+esc(n.id)+'">편집</span>':'')
           + '</div>'
           + '<div class="font-bold text-[15.5px] leading-snug">'+hi(n.title,q)+'</div>'
           + '<p class="text-[13px] text-neutral-900/60 leading-relaxed mt-1.5">'+hi(n.summary,q)+'</p>'

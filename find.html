@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경 해석 능력 진단 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -69,7 +69,7 @@
         <span id="stepPct">0%</span>
       </div>
       <div class="h-2 rounded-full bg-ink/8 overflow-hidden"><div id="progressBar" class="h-full bg-gold rounded-full transition-all" style="width:0%"></div></div>
-      <div id="partLabel" class="text-[11px] font-bold tracking-wider text-gold mt-2"></div>
+      <div id="partLabel" class="text-[12px] font-bold tracking-wider text-gold mt-2"></div>
     </div>
 
     <!-- 진단 (스텝) -->
@@ -241,7 +241,7 @@
       ? `<span class="text-gold">Q${i+1}.</span> ${esc(Q.q)}`
       : `<span class="text-gold">Q${i+1}.</span> ${esc(Q.q)}`;
     const badge = Q.part==='B'
-      ? `<span class="text-[10.5px] font-bold text-gold bg-gold/10 border border-gold/25 px-2 py-0.5 rounded-full">채점 문항 · ${DIMS.find(d=>d.k===Q.dim).ko}</span>` : '';
+      ? `<span class="text-[12px] font-bold text-gold bg-gold/10 border border-gold/25 px-2 py-0.5 rounded-full">채점 문항 · ${DIMS.find(d=>d.k===Q.dim).ko}</span>` : '';
 
     $('step').innerHTML = `
       <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 md:p-6">
@@ -403,34 +403,34 @@
         <div class="grid sm:grid-cols-2 gap-3 p-4 pt-2">
           ${recTrack ? `
           <div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-4 flex flex-col">
-            <div class="text-[11px] font-bold text-gold mb-1.5">📘 맞춤 교재 PDF · 즉시 소장</div>
+            <div class="text-[12px] font-bold text-gold mb-1.5">📘 맞춤 교재 PDF · 즉시 소장</div>
             <p class="font-bold text-[15px] leading-snug">「${esc(recTrack.name)}」 요약노트</p>
             <p class="text-neutral-900/50 text-[12px] mt-1 mb-3 leading-relaxed">전 ${recLessons}강 합본 · 약 ${recPages}쪽 · 언제든 복습·인쇄해 소장하세요. 진단에서 <b class="text-neutral-900/70">여기서 시작</b>으로 추천된 코스예요.</p>
             <div class="mt-auto">
-              <div class="flex items-baseline gap-1.5 mb-2"><span class="text-xl font-extrabold text-neutral-900">${wonF(recPrice)}</span><span class="text-[11px] text-neutral-900/40">1회 결제 · 평생 소장</span></div>
+              <div class="flex items-baseline gap-1.5 mb-2"><span class="text-xl font-extrabold text-neutral-900">${wonF(recPrice)}</span><span class="text-[12px] text-neutral-900/40">1회 결제 · 평생 소장</span></div>
               <a href="booklet.html?buy=${encodeURIComponent(recTrack.name)}" data-nopdf class="block text-center bg-ink text-white font-bold text-sm px-4 py-2.5 rounded-full hover:bg-navy transition shadow-card">이 교재 담고 결제하기 →</a>
-              <a href="booklet.html#pass" data-nopdf class="block text-center text-[11.5px] text-gold hover:underline mt-1.5">모든 교재를 보는 전체 이용권 · ${wonF(passLite.price)}~</a>
+              <a href="booklet.html#pass" data-nopdf class="block text-center text-[12px] text-gold hover:underline mt-1.5">모든 교재를 보는 전체 이용권 · ${wonF(passLite.price)}~</a>
             </div>
           </div>` : ''}
           <div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-4 flex flex-col">
-            <div class="text-[11px] font-bold text-gold mb-1.5">🎓 인증과정 · 공식 수료증</div>
+            <div class="text-[12px] font-bold text-gold mb-1.5">🎓 인증과정 · 공식 수료증</div>
             <p class="font-bold text-[15px] leading-snug">바이블 인사이트 ${rankObj ? esc(rankObj.name) : ''} 인증 <span class="text-neutral-900/45 font-semibold">(${esc(rankCode)})</span></p>
             <p class="text-neutral-900/50 text-[12px] mt-1 mb-3 leading-relaxed">${rankObj && rankObj.tagline ? esc(rankObj.tagline) : '단계별 커리큘럼으로 배우고, 인증 시험을 통과하면 공식 수료증을 받아요.'} 진단 결과 <b class="text-neutral-900/70">${esc(band.rank)}</b>부터 도전하기 좋아요.</p>
             <div class="mt-auto">
-              ${rankObj ? `<div class="flex items-baseline gap-2 mb-2 flex-wrap">${rankObj.earlybird ? `<span class="text-xl font-extrabold text-gold">${wonF(rankObj.earlybird)}</span><span class="text-[12px] text-neutral-900/40 line-through">${wonF(rankObj.price)}</span><span class="text-[10px] font-bold text-white bg-gold px-1.5 py-0.5 rounded-full">얼리버드</span>` : `<span class="text-xl font-extrabold text-neutral-900">${wonF(rankObj.price)}</span>`}</div>` : ''}
+              ${rankObj ? `<div class="flex items-baseline gap-2 mb-2 flex-wrap">${rankObj.earlybird ? `<span class="text-xl font-extrabold text-gold">${wonF(rankObj.earlybird)}</span><span class="text-[12px] text-neutral-900/40 line-through">${wonF(rankObj.price)}</span><span class="text-[12px] font-bold text-white bg-gold px-1.5 py-0.5 rounded-full">얼리버드</span>` : `<span class="text-xl font-extrabold text-neutral-900">${wonF(rankObj.price)}</span>`}</div>` : ''}
               <a href="${applyURL}" data-nopdf class="block text-center bg-gold text-white font-bold text-sm px-4 py-2.5 rounded-full hover:opacity-90 transition shadow-card">${esc(rankCode)} 인증 도전하기 →</a>
-              <a href="academy.html" data-nopdf class="block text-center text-[11.5px] text-gold hover:underline mt-1.5">전체 인증 단계 살펴보기</a>
+              <a href="academy.html" data-nopdf class="block text-center text-[12px] text-gold hover:underline mt-1.5">전체 인증 단계 살펴보기</a>
             </div>
           </div>
         </div>
-        <p class="text-center text-neutral-900/40 text-[11px] px-4 pb-4" data-nopdf>카드·간편결제 즉시 등록 · 결제 후 로그인 계정으로 바로 열려요</p>
+        <p class="text-center text-neutral-900/40 text-[12px] px-4 pb-4" data-nopdf>카드·간편결제 즉시 등록 · 결제 후 로그인 계정으로 바로 열려요</p>
       </div>`;
 
     const dimBars = DIMS.map(d=>{ const v=s.dims[d.k], t=levelTag(v); return `
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
-          <span style="font-size:12.5px;font-weight:700">${d.ko} <span class="text-neutral-900/40" style="font-weight:600;font-size:11px">${v>=52?DIM_HI[d.k]:DIM_LO[d.k]}</span></span>
-          <span style="font-size:12px;font-weight:800;color:#213a6b">${v}<span style="margin-left:6px;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:${t[1]};color:${t[2]}">${t[0]}</span></span>
+          <span style="font-size:12.5px;font-weight:700">${d.ko} <span class="text-neutral-900/40" style="font-weight:600;font-size:12px">${v>=52?DIM_HI[d.k]:DIM_LO[d.k]}</span></span>
+          <span style="font-size:12px;font-weight:800;color:#213a6b">${v}<span style="margin-left:6px;font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;background:${t[1]};color:${t[2]}">${t[0]}</span></span>
         </div>
         <div class="bar-tr"><div class="bar-fl" style="width:${v}%"></div></div>
       </div>`; }).join('');
@@ -440,9 +440,9 @@
         <div class="flex items-start gap-3">
           <div class="shrink-0 w-9 h-9 rounded-full ${idx===0?'bg-gold text-white':'bg-gold/15 text-gold'} font-bold flex items-center justify-center">${idx+1}</div>
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 flex-wrap"><p class="font-bold text-[15px]">${g.name}</p><span class="text-[11px] bg-ink/8 text-neutral-900/60 px-2 py-0.5 rounded-full font-semibold">${g.tag}</span>${idx===0?'<span class="text-[11px] bg-gold text-white px-2 py-0.5 rounded-full font-bold">여기서 시작</span>':''}</div>
+            <div class="flex items-center gap-2 flex-wrap"><p class="font-bold text-[15px]">${g.name}</p><span class="text-[12px] bg-ink/8 text-neutral-900/60 px-2 py-0.5 rounded-full font-semibold">${g.tag}</span>${idx===0?'<span class="text-[12px] bg-gold text-white px-2 py-0.5 rounded-full font-bold">여기서 시작</span>':''}</div>
             <p class="text-[13px] text-neutral-900/55 mt-1 leading-relaxed">${g.why}</p>
-            ${e?`<div class="mt-2.5 bg-paper border border-ink/8 rounded-lg px-3 py-2"><p class="text-[11px] text-gold font-bold">먼저 들을 코스</p><p class="text-[13.5px] font-semibold">${esc(e.name)} <span class="text-neutral-900/40 font-normal">· ${cnt}강</span></p></div>`:''}
+            ${e?`<div class="mt-2.5 bg-paper border border-ink/8 rounded-lg px-3 py-2"><p class="text-[12px] text-gold font-bold">먼저 들을 코스</p><p class="text-[13.5px] font-semibold">${esc(e.name)} <span class="text-neutral-900/40 font-normal">· ${cnt}강</span></p></div>`:''}
             <a href="watch.html?l=${st}" class="inline-block mt-2 text-[13px] font-semibold text-gold hover:underline">이 코스부터 보기 →</a>
           </div>
         </div>
@@ -479,14 +479,14 @@
             <circle id="gauge" cx="63" cy="63" r="50" fill="none" stroke="#00704a" stroke-width="12" stroke-linecap="round" transform="rotate(-90 63 63)" stroke-dasharray="314.2" stroke-dashoffset="314.2"/>
           </svg>
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-            <div style="font-size:32px;font-weight:800;line-height:1;color:#213a6b">${s.overall}</div><div class="text-neutral-900/40" style="font-size:11px">/ 100</div>
+            <div style="font-size:32px;font-weight:800;line-height:1;color:#213a6b">${s.overall}</div><div class="text-neutral-900/40" style="font-size:12px">/ 100</div>
           </div>
         </div>
         <div style="flex:1;min-width:0">
-          <div class="text-neutral-900/40" style="font-size:11px;font-weight:700">성경 문해 지수 (Biblical Literacy Index)</div>
+          <div class="text-neutral-900/40" style="font-size:12px;font-weight:700">성경 문해 지수 (Biblical Literacy Index)</div>
           <div class="flex items-center gap-2 mt-1 mb-2 flex-wrap">
             <span class="serif" style="font-size:18px;font-weight:800">${band.stage} 수준</span>
-            <span style="font-size:10.5px;font-weight:800;background:#e7f3ec;color:#8a6d2f;padding:2px 8px;border-radius:999px">상위 약 ${s.topPct}%</span>
+            <span style="font-size:12px;font-weight:800;background:#e7f3ec;color:#8a6d2f;padding:2px 8px;border-radius:999px">상위 약 ${s.topPct}%</span>
           </div>
           <div style="background:#f7f8fa;border:1px solid #edeef2;border-radius:12px;padding:10px 12px">
             <div style="font-size:12px;font-weight:800;color:#00704a;margin-bottom:2px">유형 · ${type.name} (${type.en})</div>
@@ -521,14 +521,14 @@
         <p class="text-gold text-xs font-bold tracking-[0.25em] mb-2">RECOMMENDED PATH · 맞춤 학습 설계</p>
         <div class="flex items-center gap-2 flex-wrap mb-1">
           <span class="serif text-xl font-bold">${band.rank}</span>
-          <span style="font-size:11px;font-weight:800;background:#fff;border:1px solid #eadfba;color:#8a6d2f;padding:2px 9px;border-radius:999px">${band.stage} 단계</span>
+          <span style="font-size:12px;font-weight:800;background:#fff;border:1px solid #eadfba;color:#8a6d2f;padding:2px 9px;border-radius:999px">${band.stage} 단계</span>
         </div>
         <p class="text-neutral-900/60 text-[13px] leading-relaxed">${band.blurb}</p>
         ${gapNote?`<p class="text-[12.5px] text-neutral-900/60 leading-relaxed mt-2 bg-white border border-[#eadfba] rounded-lg px-3 py-2">💡 ${gapNote}</p>`:''}
         <div class="flex gap-2 mt-3">
-          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">${planLessons}강</div><div class="text-neutral-900/40 text-[11px]">시작 분량</div></div>
-          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">주 ${perWeek}강</div><div class="text-neutral-900/40 text-[11px]">페이스</div></div>
-          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">약 ${weeks}주</div><div class="text-neutral-900/40 text-[11px]">예상 기간</div></div>
+          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">${planLessons}강</div><div class="text-neutral-900/40 text-[12px]">시작 분량</div></div>
+          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">주 ${perWeek}강</div><div class="text-neutral-900/40 text-[12px]">페이스</div></div>
+          <div class="text-center bg-white border border-[#eadfba] rounded-xl px-3 py-2 flex-1"><div class="font-bold text-gold text-lg">약 ${weeks}주</div><div class="text-neutral-900/40 text-[12px]">예상 기간</div></div>
         </div>
         <a href="${applyURL}" data-nopdf class="mt-4 flex items-center justify-center gap-2 bg-ink text-white font-bold px-6 py-3.5 rounded-full hover:bg-navy transition shadow-card">🎓 ${band.rank} 과정 바로 수강 신청하기 →</a>
       </div>
@@ -648,7 +648,7 @@
     const res=$('result'); res.classList.remove('hidden');
     res.innerHTML=`<div class="text-center mb-5"><p class="text-gold text-xs font-bold tracking-[0.3em] mb-2">SAVED REPORT · 지난 진단</p><h1 class="serif text-2xl font-bold">지난 성경 문해력 리포트</h1><p class="text-neutral-900/45 text-xs mt-2">진단일 ${r.date}</p></div>
       <div class="bg-white border border-ink/8 rounded-2xl shadow-soft p-6 mb-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-        <div style="position:relative;width:120px;height:120px;flex:none"><svg viewBox="0 0 126 126" width="120" height="120"><circle cx="63" cy="63" r="50" fill="none" stroke="#eef0f4" stroke-width="12"/><circle id="gauge" cx="63" cy="63" r="50" fill="none" stroke="#00704a" stroke-width="12" stroke-linecap="round" transform="rotate(-90 63 63)" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:30px;font-weight:800;color:#213a6b">${r.overall}</div><div class="text-neutral-900/40" style="font-size:11px">/ 100</div></div></div>
+        <div style="position:relative;width:120px;height:120px;flex:none"><svg viewBox="0 0 126 126" width="120" height="120"><circle cx="63" cy="63" r="50" fill="none" stroke="#eef0f4" stroke-width="12"/><circle id="gauge" cx="63" cy="63" r="50" fill="none" stroke="#00704a" stroke-width="12" stroke-linecap="round" transform="rotate(-90 63 63)" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:30px;font-weight:800;color:#213a6b">${r.overall}</div><div class="text-neutral-900/40" style="font-size:12px">/ 100</div></div></div>
         <div style="flex:1;min-width:200px"><div class="serif text-lg font-bold">${r.stage} 수준 · ${r.rank}</div><div class="text-gold text-sm font-bold mt-1">${r.type}</div><div class="text-neutral-900/50 text-xs mt-1">상위 약 ${r.topPct}%</div></div>
       </div>
       <div class="grid gap-2.5 mb-5" id="savedBars"></div>
@@ -672,6 +672,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

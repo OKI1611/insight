@@ -1,5 +1,5 @@
 /* protect.js — 번역·학습 자료 저작권 보호(대량 복제 억제)
-   한 줄 include로 적용: <script src="/protect.js?v=1"></script>
+   한 줄 include로 적용: <script src="/protect.js?v=3"></script>
    ※ 정적 사이트 특성상 완전 차단은 불가하나, 우클릭·드래그·대량복사·전체선택·저장/인쇄를
       억제하고 콘솔·푸터에 저작권을 고지해 무단 수집의 장벽과 법적 근거를 둔다.
    ※ 사이트의 정식 '구절 복사/공유 버튼'(출처 자동첨부)과 소량 인용은 그대로 허용. */
@@ -57,7 +57,7 @@
   function addNotice(){
     if(document.getElementById('cprtNotice')) return;
     var p=document.createElement('p'); p.id='cprtNotice';
-    p.style.cssText='text-align:center;font-size:11px;color:rgba(33,58,107,.4);padding:18px 16px 24px;line-height:1.6';
+    p.style.cssText='text-align:center;font-size:12px;color:rgba(33,58,107,.4);padding:18px 16px 24px;line-height:1.6';
     p.innerHTML='© BIBLY 바이블 인사이트 · 「킹제임스 성경 정본역」 및 영어·신학 학습 자료의 <b>무단 복제·자동 수집·배포를 금합니다.</b>';
     document.body.appendChild(p);
   }

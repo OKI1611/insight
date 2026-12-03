@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>질의응답 — BIBLY 바이블 인사이트 | 요한계시록 자주 묻는 질문</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -64,7 +64,7 @@
       border:1px solid rgba(21,32,58,.12);border-radius:.85rem;background:#f7f9fc;text-decoration:none}
     .qhtml a.colFile:hover{border-color:#00704a;background:#00704a0a}
     .qhtml a.colFile .cfIcon{flex:none;width:40px;height:40px;border-radius:.6rem;display:flex;align-items:center;
-      justify-content:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
+      justify-content:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
     .qhtml a.colFile[data-kind="pdf"] .cfIcon{background:#c0392b}
     .qhtml a.colFile[data-kind="doc"] .cfIcon{background:#1f5fa8}
     .qhtml a.colFile[data-kind="xls"] .cfIcon{background:#1e7145}
@@ -82,7 +82,7 @@
     #scrBubble .bh button{border:0;background:transparent;color:rgba(33,58,107,.4);cursor:pointer;font-size:13px}
     #scrBubble .bbody{padding:11px 14px 13px;max-height:48vh;overflow:auto}
     #scrBubble .bbody p{color:rgba(33,58,107,.88);line-height:1.78;font-size:13px;margin-bottom:5px}
-    #scrBubble .bbody p b{color:#00704a;font-weight:700;margin-right:3px;font-size:11px}
+    #scrBubble .bbody p b{color:#00704a;font-weight:700;margin-right:3px;font-size:12px}
     #scrBubble .blink{display:inline-block;margin-top:6px;color:#00704a;font-weight:600;font-size:12.5px;text-decoration:none}
     .roomcard{position:relative;overflow:hidden;text-align:left;border-radius:18px;padding:18px 20px;transition:all .16s;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff}
     .roomcard:hover{background:rgba(255,255,255,.12)}
@@ -112,7 +112,7 @@
   <!-- ===== 히어로 : 두 개의 방 ===== -->
   <section id="qHero" class="bg-gradient-to-br from-navy to-ink text-white">
     <div class="max-w-5xl mx-auto px-5 pt-11 pb-8 md:pt-14 md:pb-10">
-      <p class="app-hide text-[11px] font-bold tracking-[0.34em] text-white/45 uppercase">Questions &amp; Answers</p>
+      <p class="app-hide text-[12px] font-bold tracking-[0.34em] text-white/45 uppercase">Questions &amp; Answers</p>
       <h1 class="text-[26px] md:text-[34px] font-bold leading-tight mt-2.5">묻고, <span class="text-[#7fd4b0]">답이 남는 곳</span></h1>
       <p class="app-hide text-white/60 text-[14px] md:text-[15px] mt-3 leading-relaxed max-w-2xl">한 번 답한 질문은 사라지지 않습니다. 유튜브 댓글과 메일로 가장 많이 받은 질문을 성경 본문에 근거해 정리해 둡니다.</p>
       <p class="app-hide text-[12.5px] text-white/45 mt-3">찾는 답이 없다면 <a href="qna-board.html" class="text-[#7fd4b0] font-semibold hover:underline">수강생 질문방</a>에 자유롭게 올려 주세요.</p>
@@ -128,7 +128,7 @@
           <span class="relative block">
             <span class="flex items-center gap-2">
               <span class="font-bold text-[16px]">요한계시록 질의응답</span>
-              <span class="rc-count text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15" id="cntRev">0</span>
+              <span class="rc-count text-[12px] font-bold px-2 py-0.5 rounded-full bg-white/15" id="cntRev">0</span>
             </span>
             <span class="rc-sub block text-[12.5px] mt-1.5 text-white/55 leading-relaxed">유튜브에서 가장 많이 받은 질문 · 장별로 정리</span>
           </span>
@@ -138,7 +138,7 @@
           <span class="relative block">
             <span class="flex items-center gap-2">
               <span class="font-bold text-[16px]">신앙·성경 질의응답</span>
-              <span class="rc-count text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15" id="cntGen">0</span>
+              <span class="rc-count text-[12px] font-bold px-2 py-0.5 rounded-full bg-white/15" id="cntGen">0</span>
             </span>
             <span class="rc-sub block text-[12.5px] mt-1.5 text-white/55 leading-relaxed">구원·분별·신앙생활, 그 밖의 모든 궁금증</span>
           </span>
@@ -208,7 +208,7 @@
             <p id="askMsg" class="text-[12.5px] text-gold min-h-[18px]"></p>
             <button onclick="submitAsk()" id="askBtn" class="bg-gold text-white font-bold text-sm px-6 py-2.5 rounded-full hover:opacity-90 transition shrink-0">질문 보내기</button>
           </div>
-          <p class="app-hide text-[11.5px] text-neutral-900/40 mt-2">누구나 볼 수 있는 공개 질문방에 올라갑니다. 개인적인 사정이 담긴 내용은 적지 말아 주세요.</p>
+          <p class="app-hide text-[12px] text-neutral-900/40 mt-2">누구나 볼 수 있는 공개 질문방에 올라갑니다. 개인적인 사정이 담긴 내용은 적지 말아 주세요.</p>
         </div>
       </div>
     </section>
@@ -369,7 +369,7 @@
     function clipChip(e){
       var n=attachNames(e); if(!n.length) return '';
       var tip=esc(n.length>1 ? ('첨부파일 '+n.length+'개 — '+n.join(', ')) : n[0]);
-      return '<span title="'+tip+'" class="shrink-0 inline-flex items-center gap-0.5 text-[10.5px] font-bold text-gold bg-gold/8 border border-gold/25 pl-1 pr-1.5 py-0.5 rounded-full">'
+      return '<span title="'+tip+'" class="shrink-0 inline-flex items-center gap-0.5 text-[12px] font-bold text-gold bg-gold/8 border border-gold/25 pl-1 pr-1.5 py-0.5 rounded-full">'
         +'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.05 12.2 20.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.1a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>'
         +(n.length>1?n.length:'')+'<span class="sr-only">첨부파일 '+n.length+'개</span></span>';
     }
@@ -381,11 +381,11 @@
     function row(e,q,num){
       var sn=snippet(e);
       return '<a href="?room='+roomOf(e)+'&id='+encodeURIComponent(e.id)+'" onclick="return openPostClick(event,\''+e.id+'\')" class="qrow flex items-center gap-3 py-4 px-2 -mx-2 rounded-lg hover:bg-sand/25 transition">'
-        +(e.pinned?'<span class="shrink-0 text-[10px] font-bold text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded">자주</span>':'<span class="text-[13px] font-semibold text-neutral-900/30 shrink-0 w-6 text-right" style="font-variant-numeric:tabular-nums">'+num+'</span>')
+        +(e.pinned?'<span class="shrink-0 text-[12px] font-bold text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded">자주</span>':'<span class="text-[13px] font-semibold text-neutral-900/30 shrink-0 w-6 text-right" style="font-variant-numeric:tabular-nums">'+num+'</span>')
         +'<span class="flex-1 min-w-0"><span class="qtitle block font-semibold text-[15px] leading-snug transition">'+hl(e.q||'',q)+'</span>'
         +(sn?'<span class="qsnip mt-1 text-[13px] text-neutral-900/45 leading-relaxed">'+hl(sn,q)+'</span>':'')+'</span>'
         +clipChip(e)
-        +'<span class="hidden sm:inline shrink-0 text-[11px] text-neutral-900/45 bg-sand/70 px-2 py-0.5 rounded-full whitespace-nowrap">'+esc(e.cat||'')+'</span>'
+        +'<span class="hidden sm:inline shrink-0 text-[12px] text-neutral-900/45 bg-sand/70 px-2 py-0.5 rounded-full whitespace-nowrap">'+esc(e.cat||'')+'</span>'
         +'<span class="text-neutral-900/25 shrink-0 text-lg leading-none">›</span></a>';
     }
     // 글 본문(답변·해설·성구·태그·공유·관리·댓글)
@@ -398,8 +398,8 @@
           return '<div>'+(s.h?'<h4 class="font-bold text-neutral-900 text-[14px] mb-1">'+esc(s.h)+'</h4>':'')+'<p class="text-[13.5px] text-neutral-900/80 leading-[1.9]">'+esc(s.p||'')+'</p></div>';
         }).join('')+'</div>';
       }
-      var scr=(e.scriptures||[]).map(s=>'<button type="button" class="scrchip inline-block bg-sand/70 hover:bg-gold/15 text-neutral-900/70 text-[11px] px-2 py-0.5 rounded mr-1 mb-1 transition" onclick="showScr(event,\''+esc(s).replace(/'/g,"\\'")+'\')">'+esc(s)+'</button>').join('');
-      var tags=(e.tags||[]).map(t=>'<button onclick="searchFor(\''+esc(t).replace(/'/g,"\\'")+'\')" class="text-gold/90 text-[11.5px] hover:underline mr-2.5">#'+esc(t)+'</button>').join('');
+      var scr=(e.scriptures||[]).map(s=>'<button type="button" class="scrchip inline-block bg-sand/70 hover:bg-gold/15 text-neutral-900/70 text-[12px] px-2 py-0.5 rounded mr-1 mb-1 transition" onclick="showScr(event,\''+esc(s).replace(/'/g,"\\'")+'\')">'+esc(s)+'</button>').join('');
+      var tags=(e.tags||[]).map(t=>'<button onclick="searchFor(\''+esc(t).replace(/'/g,"\\'")+'\')" class="text-gold/90 text-[12px] hover:underline mr-2.5">#'+esc(t)+'</button>').join('');
       return '<div>'
         +((e.a||'').trim()?'<div class="border-l-[3px] border-gold pl-4 py-0.5"><p class="plead text-[14.5px] text-neutral-900 font-medium leading-[1.9]">'+hl(e.a,q)+'</p></div>':'')
         +deep
@@ -409,7 +409,7 @@
         +'<button onclick="event.preventDefault();shareQa(\''+e.id+'\')" class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-neutral-900/55 border border-ink/12 rounded-full px-3 py-1.5 hover:border-gold hover:text-gold transition"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>공유</button>'
         +'<button onclick="event.preventDefault();copyQaLink(\''+e.id+'\')" class="text-[12px] font-semibold text-neutral-900/45 hover:text-gold transition px-1">링크 복사</button>'
         +'</div>'
-        +(isAdmin()?'<div class="mt-3 flex gap-1.5"><button onclick="event.preventDefault();editQa(\''+e.id+'\')" class="text-[11px] text-gold border border-gold/30 rounded-full px-2.5 py-0.5 hover:bg-gold/10">수정</button>'+(e._admin?'<button onclick="event.preventDefault();deleteQa(\''+e.id+'\')" class="text-[11px] text-rose-500 border border-rose-200 rounded-full px-2.5 py-0.5 hover:bg-rose-50">삭제</button>':'<span class="text-[11px] text-neutral-900/30 px-1 py-0.5">기본 제공</span>')+'</div>':'')
+        +(isAdmin()?'<div class="mt-3 flex gap-1.5"><button onclick="event.preventDefault();editQa(\''+e.id+'\')" class="text-[12px] text-gold border border-gold/30 rounded-full px-2.5 py-0.5 hover:bg-gold/10">수정</button>'+(e._admin?'<button onclick="event.preventDefault();deleteQa(\''+e.id+'\')" class="text-[12px] text-rose-500 border border-rose-200 rounded-full px-2.5 py-0.5 hover:bg-rose-50">삭제</button>':'<span class="text-[12px] text-neutral-900/30 px-1 py-0.5">기본 제공</span>')+'</div>':'')
         +'<div class="mt-6 pt-4 border-t border-ink/8">'
         +'<p class="text-[12.5px] font-bold text-neutral-900/50 mb-2.5">댓글 <span id="qcn-'+e.id+'"></span></p>'
         +'<div id="qcl-'+e.id+'" class="space-y-2"></div>'
@@ -478,7 +478,7 @@
         +'<button type="button" onclick="closePost()" class="'+btn+' -ml-2 px-3 text-ink hover:text-gold">← 목록으로</button>'
         +'<span class="text-[12.5px] text-neutral-900/45 truncate">'+esc(ROOM_NAME[room])+' › '+esc(e.cat||'')+'</span></div>'
         +'<div class="bg-white rounded-2xl border border-ink/8 shadow-soft px-5 sm:px-10 py-7 sm:py-10">'
-        +'<p class="text-[13px] font-bold text-gold">'+esc(e.cat||'')+(e.pinned?' <span class="ml-1 text-[11px] text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded align-middle">자주 묻는 질문</span>':'')+'</p>'
+        +'<p class="text-[13px] font-bold text-gold">'+esc(e.cat||'')+(e.pinned?' <span class="ml-1 text-[12px] text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded align-middle">자주 묻는 질문</span>':'')+'</p>'
         +'<h1 class="text-[22px] sm:text-[28px] font-bold leading-snug mt-2.5 text-neutral-900 break-keep">'+esc(e.q||'')+'</h1>'
         +'<div class="flex items-center gap-2 mt-4 pb-5 border-b border-ink/8 text-[13px] text-neutral-900/45"><span>바이블 인사이트 · 오광일</span>'+clipChip(e)+'</div>'
         +'<div class="pt-6">'+postBody(e,'')+'</div></div>'
@@ -579,10 +579,10 @@
       $('inboxList').innerHTML=INBOX.map(function(p){
         var txt=stripTags(p.content);
         return '<div class="border border-ink/10 rounded-xl p-3.5">'
-          +'<p class="text-[11.5px] text-neutral-900/45 mb-1">'+esc(p.author_name||'회원')+' · '+new Date(p.created_at).toLocaleDateString('ko-KR')+'</p>'
+          +'<p class="text-[12px] text-neutral-900/45 mb-1">'+esc(p.author_name||'회원')+' · '+new Date(p.created_at).toLocaleDateString('ko-KR')+'</p>'
           +'<p class="text-[13.5px] text-neutral-900/85 leading-relaxed whitespace-pre-wrap">'+esc(txt)+'</p>'
-          +'<div class="flex gap-1.5 mt-2.5"><button onclick="answerFrom(\''+p.id+'\')" class="text-[11.5px] font-semibold text-white bg-gold rounded-full px-3 py-1">답변 작성</button>'
-          +'<button onclick="dropInbox(\''+p.id+'\')" class="text-[11.5px] text-neutral-900/50 border border-ink/15 rounded-full px-3 py-1 hover:border-rose-300 hover:text-rose-500">처리 완료</button></div></div>';
+          +'<div class="flex gap-1.5 mt-2.5"><button onclick="answerFrom(\''+p.id+'\')" class="text-[12px] font-semibold text-white bg-gold rounded-full px-3 py-1">답변 작성</button>'
+          +'<button onclick="dropInbox(\''+p.id+'\')" class="text-[12px] text-neutral-900/50 border border-ink/15 rounded-full px-3 py-1 hover:border-rose-300 hover:text-rose-500">처리 완료</button></div></div>';
       }).join('');
     }
     function answerFrom(id){
@@ -639,9 +639,9 @@
           +'<span class="qcava'+(c.is_admin?' adm':'')+'">'+esc((c.author_name||'회')[0])+'</span>'
           +'<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 mb-0.5">'
           +'<span class="text-[12.5px] font-semibold '+(c.is_admin?'text-gold':'text-neutral-900/75')+'">'+esc(c.author_name||'회원')+'</span>'
-          +(c.is_admin?'<span class="text-[10px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">강사</span>':'')
-          +'<span class="text-[11px] text-neutral-900/35">'+timeAgo(c.created_at)+'</span>'
-          +(canDel?'<button onclick="event.preventDefault();delQC(\''+id+'\',\''+c.id+'\')" class="ml-auto text-[11px] text-neutral-900/30 hover:text-rose-500">삭제</button>':'')
+          +(c.is_admin?'<span class="text-[12px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">강사</span>':'')
+          +'<span class="text-[12px] text-neutral-900/35">'+timeAgo(c.created_at)+'</span>'
+          +(canDel?'<button onclick="event.preventDefault();delQC(\''+id+'\',\''+c.id+'\')" class="ml-auto text-[12px] text-neutral-900/30 hover:text-rose-500">삭제</button>':'')
           +'</div><p class="text-[13.5px] text-neutral-900/80 leading-[1.8]">'+nl2(c.content||'')+'</p></div></div>';
       }).join('');
     }
@@ -702,6 +702,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

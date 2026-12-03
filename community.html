@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>질문·나눔·기도 커뮤니티 · 바이블 인사이트</title>
   <meta name="description" content="성경·신앙·삶의 질문을 나누고 함께 답을 찾는 커뮤니티 · 자유게시판 · 기도요청." />
@@ -363,7 +363,7 @@
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-full bg-gold/20 text-gold flex items-center justify-center font-bold">${esc((p.author_name||'?').slice(0,1))}</div>
-            <div><p class="font-semibold text-sm flex items-center gap-1.5">${esc(p.author_name||'회원')}${rankSeal(RANKS[p.author_id],16)}${ p.is_private ? ' <span class="text-[10px] bg-ink/10 text-neutral-900/60 font-bold px-1.5 py-0.5 rounded-full align-middle">비공개</span>' : '' }</p><p class="text-neutral-900/40 text-xs">${timeAgo(p.created_at)}</p></div>
+            <div><p class="font-semibold text-sm flex items-center gap-1.5">${esc(p.author_name||'회원')}${rankSeal(RANKS[p.author_id],16)}${ p.is_private ? ' <span class="text-[12px] bg-ink/10 text-neutral-900/60 font-bold px-1.5 py-0.5 rounded-full align-middle">비공개</span>' : '' }</p><p class="text-neutral-900/40 text-xs">${timeAgo(p.created_at)}</p></div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button onclick="shareCommunityPost('${p.id}')" class="text-neutral-900/40 hover:text-gold text-xs font-medium" title="이 글 공유하기">공유</button>
@@ -430,7 +430,7 @@
       box.innerHTML = comments.map(c => {
         const mine = currentUser && c.author_id === currentUser.id;
         const canDel = mine || isAdmin;
-        const adminBadge = c.is_admin ? ' <span class="ml-1 inline-flex items-center gap-0.5 text-[10px] bg-gradient-to-r from-gold to-[#0a3d2b] text-white px-2 py-0.5 rounded-full align-middle font-bold shadow-sm">✓ 대표</span>' : '';
+        const adminBadge = c.is_admin ? ' <span class="ml-1 inline-flex items-center gap-0.5 text-[12px] bg-gradient-to-r from-gold to-[#0a3d2b] text-white px-2 py-0.5 rounded-full align-middle font-bold shadow-sm">✓ 대표</span>' : '';
         const cAvatar = c.is_admin
           ? `<img src="images/apple-touch-icon.png?v=8" alt="대표" class="w-7 h-7 rounded-full object-cover ring-2 ring-gold/50 bg-white shrink-0">`
           : `<div class="w-7 h-7 rounded-full bg-ink/10 text-neutral-900/55 flex items-center justify-center font-bold text-xs shrink-0">${esc((c.author_name||'?').slice(0,1))}</div>`;
@@ -439,7 +439,7 @@
           <div class="flex-1 min-w-0 ${ c.is_admin ? 'bg-gold/[0.06] ring-1 ring-gold/20' : 'bg-paper' } rounded-2xl px-3.5 py-2">
             <div class="flex items-center gap-1.5">
               <span class="font-semibold text-[13px] ${ c.is_admin ? 'text-gold' : '' }">${esc(c.author_name || '회원')}${adminBadge}</span>${rankSeal(RANKS[c.author_id],13)}
-              <span class="text-neutral-900/35 text-[11px]">${timeAgo(c.created_at)}</span>
+              <span class="text-neutral-900/35 text-[12px]">${timeAgo(c.created_at)}</span>
               ${canDel ? `<button onclick="delComment('${c.id}')" class="ml-auto text-neutral-900/25 hover:text-red-500 text-sm leading-none shrink-0" title="삭제">×</button>` : ''}
             </div>
             <p class="text-neutral-900/80 text-sm mt-0.5 break-words whitespace-pre-wrap">${esc(c.content)}</p>
@@ -620,7 +620,7 @@
         <button onclick="shareCommExec('native')" class="shareB">⋯ 기타(앱)</button>
       </div>
       <button onclick="shareCommExec('copy')" class="w-full mt-2 bg-gold text-white font-semibold rounded-xl py-2.5 text-sm hover:opacity-90 transition">링크 복사</button>
-      <p class="text-neutral-900/40 text-[11px] mt-3 leading-relaxed">※ 커뮤니티는 멤버 전용이라, 링크를 받은 분은 로그인 후 글을 볼 수 있어요.</p>
+      <p class="text-neutral-900/40 text-[12px] mt-3 leading-relaxed">※ 커뮤니티는 멤버 전용이라, 링크를 받은 분은 로그인 후 글을 볼 수 있어요.</p>
     </div>
   </div>
   <style>.shareB{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(21,32,58,.12);border-radius:.75rem;padding:.6rem .4rem;font-weight:600;transition:.15s}.shareB:hover{background:rgba(0,112,74,.08);border-color:rgba(0,112,74,.4)}</style>
@@ -628,6 +628,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경 통독표 · 1년 1독 / 맥체인 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -69,7 +69,7 @@
         </div>
         <div class="text-right">
           <p id="streakText" class="text-sm font-semibold text-neutral-900/70">연속 0일</p>
-          <p id="cloudText" class="text-[11px] text-neutral-900/40 mt-0.5">기기에 저장됨</p>
+          <p id="cloudText" class="text-[12px] text-neutral-900/40 mt-0.5">기기에 저장됨</p>
         </div>
       </div>
       <div class="h-2.5 rounded-full bg-ink/8 overflow-hidden"><div id="pctBar" class="h-full bg-gold transition-all" style="width:0%"></div></div>
@@ -99,7 +99,7 @@
     <!-- 연간 달력 -->
     <div class="flex items-center justify-between mb-2">
       <h2 class="text-lg font-bold">연간 진도 달력</h2>
-      <div class="flex items-center gap-2.5 text-[11px] text-neutral-900/50">
+      <div class="flex items-center gap-2.5 text-[12px] text-neutral-900/50">
         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-gold inline-block"></span>완료</span>
         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-100 border border-red-200 inline-block"></span>놓침</span>
         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-ink/15 inline-block"></span>예정</span>
@@ -203,7 +203,7 @@
     function renderPlanBtns(){
       document.getElementById('planBtns').innerHTML=[1,2,3,4,5].map(n=>{
         const on=state.plan===n, perDay=Math.round(TOTAL*n/DAYS);
-        return `<button onclick="setPlan(${n})" class="px-3.5 py-2 rounded-xl text-sm font-semibold border transition ${on?'bg-gold text-white border-ink':'bg-white text-neutral-900/70 border-ink/15 hover:border-gold'}">${n}독<span class="block text-[10px] font-normal ${on?'text-paper/60':'text-neutral-900/40'}">하루 ~${perDay}장</span></button>`;
+        return `<button onclick="setPlan(${n})" class="px-3.5 py-2 rounded-xl text-sm font-semibold border transition ${on?'bg-gold text-white border-ink':'bg-white text-neutral-900/70 border-ink/15 hover:border-gold'}">${n}독<span class="block text-[12px] font-normal ${on?'text-paper/60':'text-neutral-900/40'}">하루 ~${perDay}장</span></button>`;
       }).join('');
     }
     function renderProgress(){
@@ -235,21 +235,21 @@
       const s=new Date(state.start+'T00:00:00'); const tn=todayNum();
       const end=new Date(s); end.setDate(end.getDate()+DAYS-1);
       let html=''; let cur=new Date(s.getFullYear(), s.getMonth(), 1); const last=new Date(end.getFullYear(), end.getMonth(), 1);
-      const wdh=WD.map(w=>`<div class="text-[9px] text-neutral-900/30 text-center">${w}</div>`).join('');
+      const wdh=WD.map(w=>`<div class="text-[12px] text-neutral-900/30 text-center">${w}</div>`).join('');
       while(cur<=last){
         const y=cur.getFullYear(), m=cur.getMonth();
         const firstWd=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate();
         let cells=''; for(let i=0;i<firstWd;i++) cells+='<div></div>';
         for(let dd=1;dd<=dim;dd++){
           const diff=Math.floor((new Date(y,m,dd)-s)/86400000)+1;
-          if(diff<1||diff>DAYS){ cells+=`<div class="text-center text-[9px] text-neutral-900/15 py-1.5">${dd}</div>`; continue; }
+          if(diff<1||diff>DAYS){ cells+=`<div class="text-center text-[12px] text-neutral-900/15 py-1.5">${dd}</div>`; continue; }
           const done=state.checked.has(diff), isToday=diff===tn, past=diff<tn, sel=diff===selectedDay;
           let cls='bg-white border-ink/12 text-neutral-900/55';
           if(done) cls='bg-gold border-gold text-white';
           else if(past) cls='bg-red-50 border-red-200 text-red-400';
           if(isToday) cls+=' ring-2 ring-gold';
           if(sel) cls+=' ring-2 ring-ink';
-          cells+=`<button onclick="selectDay(${diff})" title="DAY ${diff}" class="aspect-square rounded-md border text-[10px] font-bold flex items-center justify-center hover:opacity-80 transition ${cls}">${done?'✓':dd}</button>`;
+          cells+=`<button onclick="selectDay(${diff})" title="DAY ${diff}" class="aspect-square rounded-md border text-[12px] font-bold flex items-center justify-center hover:opacity-80 transition ${cls}">${done?'✓':dd}</button>`;
         }
         html+=`<div class="bg-white rounded-xl border border-ink/8 shadow-soft p-3"><p class="text-xs font-bold text-neutral-900/60 mb-2 text-center">${y}년 ${m+1}월</p><div class="grid grid-cols-7 gap-1 mb-1">${wdh}</div><div class="grid grid-cols-7 gap-1">${cells}</div></div>`;
         cur=new Date(y,m+1,1);

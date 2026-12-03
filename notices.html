@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>공지사항 · 이벤트 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -117,7 +117,7 @@
         box.innerHTML = BiblyPager.slice(data, PAGE).map(n=>`
           <div class="bg-white rounded-2xl border ${n.pinned?'border-gold/40 ring-1 ring-gold/20':'border-ink/8'} shadow-soft overflow-hidden">
             <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full flex items-center gap-3 px-5 py-4 text-left">
-              ${n.pinned?'<span class="shrink-0 text-[10px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">고정</span>':''}
+              ${n.pinned?'<span class="shrink-0 text-[12px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">고정</span>':''}
               <span class="font-bold flex-1 min-w-0">${esc(n.title)}</span>
               <span class="text-xs text-neutral-900/40 shrink-0">${fdate(n.created_at)}</span>
               ${IS_ADMIN?`<span onclick="event.stopPropagation();delNotice(${n.id})" class="shrink-0 text-xs text-red-400 hover:text-red-600 cursor-pointer">삭제</span>`:''}

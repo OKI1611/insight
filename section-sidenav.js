@@ -16,7 +16,7 @@
       { label:'전체 커리큘럼', href:'curriculum.html' }, { label:'나에게 맞는 강의 찾기', href:'find.html' },
       { label:'무료로 시작하기', href:'welcome.html' } ]},
     { label:'성경', href:'bible.html', children:[
-      { label:'성경 읽기', href:'bible.html' }, { label:'매일 말씀과 함께', href:'daily.html' },
+      { label:'성경 읽기', href:'bible.html' },
       { label:'말씀묵상 노트', href:'meditation.html' },
       { label:'성경암송 365', href:'memorize.html' }, { label:'성경 통독표 (1년 1독)', href:'bible-plan.html' },
       { label:'바이블 잉글리시', href:'bible-english.html' },
@@ -118,7 +118,7 @@
     st.textContent =
       '#sectionSideNav{display:none;position:fixed;top:96px;left:0;bottom:0;width:' + W + 'px;z-index:35;'
       + 'background:#fff;border-right:1px solid rgba(33,58,107,.08);flex-direction:column;padding:16px 10px;overflow-y:auto}'
-      + '#sectionSideNav .sn-title{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:rgba(33,58,107,.38);padding:2px 10px 12px;text-transform:uppercase}'
+      + '#sectionSideNav .sn-title{font-size:12px;font-weight:800;letter-spacing:.16em;color:rgba(33,58,107,.38);padding:2px 10px 12px;text-transform:uppercase}'
       + '#sectionSideNav .sn-grp{margin-bottom:1px}'
       + '#sectionSideNav .sn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:700;color:#2a3346;text-decoration:none;transition:background .15s,color .15s;letter-spacing:-.01em}'
       + '#sectionSideNav .sn-hd:hover{background:#f4f6fa}'
@@ -139,7 +139,7 @@
       + '#sectionSideNav .sn-sub.open .sn-gkids{display:block}'
       + '#sectionSideNav .sn-gkids a{display:block;padding:6px 12px 6px 38px;border-radius:8px;font-size:12.3px;font-weight:600;color:#6a7080;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,transform .15s}'
       + '#sectionSideNav .sn-gkids a:hover{background:#f4f6fa;color:#00704a;transform:translateX(2px)}'
-      + '#sectionSideNav .foot{margin-top:auto;padding:12px 10px 2px;font-size:10.5px;color:rgba(33,58,107,.4);line-height:1.55;border-top:1px solid rgba(33,58,107,.06)}'
+      + '#sectionSideNav .foot{margin-top:auto;padding:12px 10px 2px;font-size:12px;color:rgba(33,58,107,.4);line-height:1.55;border-top:1px solid rgba(33,58,107,.06)}'
       // 오른쪽 여백: 사이드바 폭을 그대로 마주 비우면 1024~1360px 구간에서 본문이 되레 좁아진다
       // (1024px에서 본문 열이 768px일 때보다 좁아지던 문제). 여유가 생기는 만큼만 대칭을 맞춘다.
       + '@media(min-width:1024px){'

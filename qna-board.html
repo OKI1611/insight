@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>수강생 질문방 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -60,7 +60,7 @@
 
   <section class="bg-gradient-to-br from-navy to-ink text-white">
     <div class="max-w-4xl mx-auto px-5 pt-10 pb-7 md:pt-12 md:pb-8">
-      <p class="text-[11px] font-bold tracking-[0.3em] text-white/45 uppercase">Open Board</p>
+      <p class="text-[12px] font-bold tracking-[0.3em] text-white/45 uppercase">Open Board</p>
       <div class="flex flex-wrap items-end justify-between gap-4 mt-2.5">
         <div class="min-w-0">
           <h1 class="text-[24px] md:text-[30px] font-bold leading-tight">수강생 질문방</h1>
@@ -78,7 +78,7 @@
     <section id="write" class="bg-white rounded-2xl border border-ink/8 shadow-soft overflow-hidden mb-6">
       <div id="wHead" class="px-5 py-3.5 border-b border-ink/8 flex items-center gap-2">
         <span class="font-bold text-[14.5px]">질문 올리기</span>
-        <span id="wAdminTag" class="hidden text-[11px] font-bold text-white bg-gold px-2 py-0.5 rounded-full">강사 계정</span>
+        <span id="wAdminTag" class="hidden text-[12px] font-bold text-white bg-gold px-2 py-0.5 rounded-full">강사 계정</span>
       </div>
       <div class="p-5">
         <div id="wLoggedOut" class="text-center py-5">
@@ -97,7 +97,7 @@
             <p id="wMsg" class="text-[12.5px] text-gold min-h-[18px]"></p>
             <button onclick="submitPost()" id="wBtn" class="bg-gold text-white font-bold text-sm px-6 py-2.5 rounded-full hover:opacity-90 transition shrink-0">올리기</button>
           </div>
-          <p class="text-[11.5px] text-neutral-900/40 mt-2">누구나 볼 수 있는 공개 게시판입니다. 개인적인 사정이 담긴 내용은 적지 말아 주세요.</p>
+          <p class="text-[12px] text-neutral-900/40 mt-2">누구나 볼 수 있는 공개 게시판입니다. 개인적인 사정이 담긴 내용은 적지 말아 주세요.</p>
         </div>
       </div>
     </section>
@@ -202,9 +202,9 @@
       var txt=plain(p.content), tag=tagOf(txt), body=bodyOf(txt), adm=isAdmin(), mine=myId()&&p.author_id===myId();
       var isNotice=/^\[공지\]/.test(txt);
       var n=CNT[p.id]||0;
-      var head=(isNotice?'<span class="shrink-0 text-[10.5px] font-bold text-white bg-navy px-2 py-0.5 rounded">공지</span>':'')
-        +(p.answered?'<span class="shrink-0 text-[10.5px] font-bold text-gold bg-gold/10 border border-gold/25 px-2 py-0.5 rounded">답변 완료</span>':'<span class="shrink-0 text-[10.5px] font-semibold text-neutral-900/40 bg-neutral-100 px-2 py-0.5 rounded">답변 대기</span>')
-        +(tag&&tag!=='공지'?'<span class="shrink-0 text-[10.5px] font-semibold text-ink/60 bg-sand px-2 py-0.5 rounded">'+esc(tag)+'</span>':'');
+      var head=(isNotice?'<span class="shrink-0 text-[12px] font-bold text-white bg-navy px-2 py-0.5 rounded">공지</span>':'')
+        +(p.answered?'<span class="shrink-0 text-[12px] font-bold text-gold bg-gold/10 border border-gold/25 px-2 py-0.5 rounded">답변 완료</span>':'<span class="shrink-0 text-[12px] font-semibold text-neutral-900/40 bg-neutral-100 px-2 py-0.5 rounded">답변 대기</span>')
+        +(tag&&tag!=='공지'?'<span class="shrink-0 text-[12px] font-semibold text-ink/60 bg-sand px-2 py-0.5 rounded">'+esc(tag)+'</span>':'');
       return '<details class="post bg-white rounded-2xl border border-ink/8 shadow-soft overflow-hidden transition" data-id="'+p.id+'" ontoggle="onToggle(event,\''+p.id+'\')">'
         +'<summary class="cursor-pointer select-none px-5 py-4 hover:bg-sand/25 transition">'
         +'<div class="flex items-start gap-3">'
@@ -212,7 +212,7 @@
         +'<div class="flex-1 min-w-0">'
         +'<div class="flex flex-wrap items-center gap-1.5 mb-1">'+head
         +'<span class="text-[12.5px] font-semibold text-neutral-900/75">'+esc(p.author_name||'회원')+'</span>'
-        +'<span class="text-[11.5px] text-neutral-900/35">'+timeAgo(p.created_at)+'</span></div>'
+        +'<span class="text-[12px] text-neutral-900/35">'+timeAgo(p.created_at)+'</span></div>'
         +'<p class="text-[14.5px] text-neutral-900 leading-relaxed line-clamp-2">'+hl(body.split('\n')[0].slice(0,120),q)+'</p>'
         +'</div>'
         +'<span class="shrink-0 flex items-center gap-1 text-[12px] font-semibold '+(n?'text-gold':'text-neutral-900/30')+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'+n+'</span>'
@@ -225,9 +225,9 @@
         +'<button onclick="copyPostLink(\''+p.id+'\')" class="text-[12px] font-semibold text-neutral-900/45 hover:text-gold transition px-1">링크 복사</button>'
         +'</div>'
         +(adm||mine?'<div class="flex flex-wrap gap-1.5 mt-3">'
-            +(adm?'<button onclick="toggleAnswered(\''+p.id+'\','+(p.answered?'false':'true')+')" class="text-[11.5px] font-semibold '+(p.answered?'text-neutral-900/55 border-ink/15':'text-gold border-gold/30')+' border rounded-full px-3 py-1 hover:bg-gold/8">'+(p.answered?'답변 대기로':'답변 완료로')+'</button>':'')
-            +(adm?'<button onclick="toQna(\''+p.id+'\')" class="text-[11.5px] font-semibold text-ink/70 border border-ink/15 rounded-full px-3 py-1 hover:border-gold hover:text-gold">질의응답에 정리</button>':'')
-            +'<button onclick="delPost(\''+p.id+'\')" class="text-[11.5px] text-rose-500 border border-rose-200 rounded-full px-3 py-1 hover:bg-rose-50">삭제</button>'
+            +(adm?'<button onclick="toggleAnswered(\''+p.id+'\','+(p.answered?'false':'true')+')" class="text-[12px] font-semibold '+(p.answered?'text-neutral-900/55 border-ink/15':'text-gold border-gold/30')+' border rounded-full px-3 py-1 hover:bg-gold/8">'+(p.answered?'답변 대기로':'답변 완료로')+'</button>':'')
+            +(adm?'<button onclick="toQna(\''+p.id+'\')" class="text-[12px] font-semibold text-ink/70 border border-ink/15 rounded-full px-3 py-1 hover:border-gold hover:text-gold">질의응답에 정리</button>':'')
+            +'<button onclick="delPost(\''+p.id+'\')" class="text-[12px] text-rose-500 border border-rose-200 rounded-full px-3 py-1 hover:bg-rose-50">삭제</button>'
           +'</div>':'')
         +'<div class="mt-5 pt-4 border-t border-ink/6"><p class="text-[12.5px] font-bold text-neutral-900/50 mb-2.5">답글 <span id="cn-'+p.id+'">'+n+'</span></p>'
         +'<div id="cl-'+p.id+'" class="space-y-2"></div>'
@@ -264,9 +264,9 @@
           +'<span class="ava'+(c.is_admin?' adm':'')+'" style="width:28px;height:28px;font-size:12px">'+esc((c.author_name||'회')[0])+'</span>'
           +'<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 mb-1">'
           +'<span class="text-[12.5px] font-semibold '+(c.is_admin?'text-gold':'text-neutral-900/75')+'">'+esc(c.author_name||'회원')+'</span>'
-          +(c.is_admin?'<span class="text-[10px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">강사</span>':'')
-          +'<span class="text-[11px] text-neutral-900/35">'+timeAgo(c.created_at)+'</span>'
-          +(canDel?'<button onclick="delCmt(\''+id+'\',\''+c.id+'\')" class="ml-auto text-[11px] text-neutral-900/30 hover:text-rose-500">삭제</button>':'')
+          +(c.is_admin?'<span class="text-[12px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">강사</span>':'')
+          +'<span class="text-[12px] text-neutral-900/35">'+timeAgo(c.created_at)+'</span>'
+          +(canDel?'<button onclick="delCmt(\''+id+'\',\''+c.id+'\')" class="ml-auto text-[12px] text-neutral-900/30 hover:text-rose-500">삭제</button>':'')
           +'</div><p class="text-[13.5px] text-neutral-900/80 leading-[1.8]">'+nl2(plain(c.content))+'</p></div></div>';
       }).join('');
     }
@@ -380,6 +380,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

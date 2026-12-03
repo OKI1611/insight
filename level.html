@@ -33,7 +33,7 @@
     .optBtn{min-height:48px}
     .optBtn.sel{border-color:#00704a;background:rgba(0,112,74,.08);font-weight:700}
   </style>
-  <script src="/i18n.js?v=20261130a"></script>
+  <script src="/i18n.js?v=20261203a"></script>
 </head>
 <body class="font-sans bg-paper text-neutral-900 antialiased">
 
@@ -153,7 +153,7 @@
           + (st && !st.over ? '<p class="text-[12.5px] text-neutral-900/55 mt-1.5"><b class="text-gold">' + esc(st.name) + ' 모집 중</b> · 마감까지 <b>D-' + st.daysLeft + '</b>' + (st.startNote ? ' · ' + esc(st.startNote) : '') + '</p>' : '')
           + '<a href="academy.html?apply=' + encodeURIComponent(applyVal) + '&src=level" class="mt-5 inline-flex w-full items-center justify-center min-h-[52px] bg-gold text-white font-bold text-[15px] rounded-2xl hover:opacity-90 transition">' + esc(rk.rank) + ' 과정 자세히 보기 →</a>'
           + '<a href="curriculum.html" class="mt-2 inline-flex w-full items-center justify-center min-h-[48px] border border-ink/15 text-neutral-900/75 font-bold text-[14px] rounded-2xl hover:bg-ink/5 transition">먼저 무료 강의로 시작하기</a>'
-          + '<p class="text-[11.5px] text-neutral-900/40 mt-2.5">모든 강의 시청은 무료 · 인증과정은 5일 무료체험 가능</p>'
+          + '<p class="text-[12px] text-neutral-900/40 mt-2.5">모든 강의 시청은 무료 · 인증과정은 5일 무료체험 가능</p>'
           + '</div>' : '')
         + (score >= 8 ?
           '<div class="mt-5 bg-ink text-white rounded-3xl p-6 text-center">'
@@ -172,6 +172,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

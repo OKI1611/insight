@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <script src="/pager.js?v=1"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/recent-ticker.js?v=2"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/recent-ticker.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>자료실 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="암송노트·강의노트·도표 등 강의와 함께 보는 학습 자료실." />
@@ -69,7 +69,7 @@
       border:1px solid rgba(21,32,58,.12);border-radius:.9rem;background:#f7f9fc;text-decoration:none;transition:.15s}
     .resFile:hover,.resbody .colFile:hover{border-color:#00704a;background:rgba(0,112,74,.05);box-shadow:0 10px 22px -16px rgba(21,32,58,.7)}
     .resFile .rfIcon,.resbody .colFile .cfIcon{flex:none;width:44px;height:44px;border-radius:.65rem;display:flex;
-      align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
+      align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;background:#213a6b}
     .resFile[data-kind="pdf"] .rfIcon,.resbody .colFile[data-kind="pdf"] .cfIcon{background:#c0392b}
     .resFile[data-kind="doc"] .rfIcon,.resbody .colFile[data-kind="doc"] .cfIcon{background:#1f5fa8}
     .resFile[data-kind="xls"] .rfIcon,.resbody .colFile[data-kind="xls"] .cfIcon{background:#1e7145}
@@ -129,7 +129,7 @@
       <input id="fCategory" placeholder="분류 (예: 암송노트·강의노트·도표)" class="w-full border border-ink/15 rounded-lg px-3 py-2.5 mb-2 outline-none focus:border-gold"/>
       <label class="block text-xs font-semibold text-neutral-900/50 mb-1">설명 · 본문 (블로그처럼 서식·사진 가능)</label>
       <div id="fEditor" class="mb-1"></div>
-      <p class="text-[11px] text-neutral-900/45 mb-3">본문 중간에도 자료를 넣으려면 툴바의 <b class="text-gold">📎 파일 첨부</b> 버튼을 누르세요. (20MB 이하)</p>
+      <p class="text-[12px] text-neutral-900/45 mb-3">본문 중간에도 자료를 넣으려면 툴바의 <b class="text-gold">📎 파일 첨부</b> 버튼을 누르세요. (20MB 이하)</p>
       <!-- 수정할 때만 보이는 현재 첨부 안내 -->
       <div id="fCurrent" class="hidden mb-3"></div>
       <div class="grid sm:grid-cols-2 gap-3 mb-3">
@@ -367,7 +367,7 @@
           <a href="${esc(dlUrl(f.url,f.name))}" target="_blank" rel="noopener" class="min-w-0 flex-1 truncate font-semibold text-gold hover:underline">${esc(f.name)}</a>
           <button type="button" onclick="dropKeepFile(${i})" class="shrink-0 text-neutral-900/40 hover:text-red-500 font-semibold">지우기</button>
         </div>`).join('')
-        + `<p class="text-[11px] text-neutral-900/40 mt-1">기존 첨부는 그대로 두고, 아래에서 새 파일을 더 고르면 뒤에 추가됩니다. (합쳐서 최대 5개)</p>`;
+        + `<p class="text-[12px] text-neutral-900/40 mt-1">기존 첨부는 그대로 두고, 아래에서 새 파일을 더 고르면 뒤에 추가됩니다. (합쳐서 최대 5개)</p>`;
       box.classList.remove('hidden');
     }
     function dropKeepFile(i){ KEEP_FILES.splice(i,1); renderCurrentFiles(); fFilePicked(document.getElementById('fFile')); }
@@ -439,7 +439,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/></svg>
             </div>
             <div class="min-w-0 flex-1">
-              ${ r.category ? `<span class="text-[11px] text-gold font-bold tracking-wide">${esc(r.category)}</span>` : '' }
+              ${ r.category ? `<span class="text-[12px] text-gold font-bold tracking-wide">${esc(r.category)}</span>` : '' }
               <p class="font-semibold leading-snug">${esc(r.title||'')}</p>
               <p class="text-xs text-neutral-900/35 mt-0.5 flex items-center gap-1.5 flex-wrap">
                 <span>${fmtDate(r.created_at)}</span>
@@ -502,7 +502,7 @@
       }
       if(!cards.length) return '';
       return `<div class="mb-3">
-          <p class="text-[11px] font-bold tracking-[0.15em] text-neutral-900/40 mb-1">첨부 자료</p>
+          <p class="text-[12px] font-bold tracking-[0.15em] text-neutral-900/40 mb-1">첨부 자료</p>
           ${cards.join('')}
         </div>`;
     }
@@ -678,6 +678,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/share.js?v=6"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

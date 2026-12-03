@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>바이블 잉글리시 · 학습 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -59,10 +59,10 @@
     <div class="max-w-3xl mx-auto px-5 py-6 md:py-8">
       <a id="backLink" href="/bible-english.html" class="inline-flex items-center gap-1 text-[12.5px] font-bold text-neutral-900/50 hover:text-gold transition mb-3">← 유닛 목록</a>
       <div class="text-center">
-        <p class="eyebrow text-gold text-[11px] font-bold mb-2">Bible English · 바이블 잉글리시</p>
+        <p class="eyebrow text-gold text-[12px] font-bold mb-2">Bible English · 바이블 잉글리시</p>
         <h1 id="uTitle" class="text-xl md:text-[26px] font-bold leading-tight">불러오는 중…</h1>
         <div class="inline-flex items-center gap-2 mt-3 bg-white border border-ink/10 rounded-full pl-3 pr-4 py-1.5 shadow-soft text-[13px]">
-          <span id="uBadge" class="bg-gold text-white font-bold rounded-full px-2.5 py-0.5 text-[11px]">UNIT</span>
+          <span id="uBadge" class="bg-gold text-white font-bold rounded-full px-2.5 py-0.5 text-[12px]">UNIT</span>
           <span id="uRef" class="font-semibold text-neutral-900/70"></span>
         </div>
       </div>
@@ -101,7 +101,7 @@
       <div class="flex items-center gap-1.5 mb-2 flex-wrap">
         <button id="mainPlay" onclick="pbToggle()" class="inline-flex items-center gap-1.5 text-[13px] font-bold text-white bg-gold rounded-full px-4 py-2 hover:opacity-90 transition">▶ 전체 듣기</button>
         <button onclick="pbStop()" class="text-[13px] font-bold text-neutral-900/55 border border-ink/15 rounded-full px-3.5 py-2 hover:bg-neutral-50 transition">⏹ 정지</button>
-        <span class="text-[11.5px] text-neutral-900/45 ml-1">남·여 음성 번갈아, 읽는 구절은 초록으로 표시돼요.</span>
+        <span class="text-[12px] text-neutral-900/45 ml-1">남·여 음성 번갈아, 읽는 구절은 초록으로 표시돼요.</span>
       </div>
       <div id="passage" class="bg-white border border-ink/8 rounded-2xl shadow-soft p-1.5"></div>
     </section>
@@ -116,12 +116,12 @@
         </div>
       </div>
       <div class="flex items-center gap-2 mb-2 flex-wrap">
-        <p class="text-[11.5px] text-neutral-900/40">카드를 누르면 발음을 들려줘요. 💬는 영어 뜻풀이.</p>
+        <p class="text-[12px] text-neutral-900/40">카드를 누르면 발음을 들려줘요. 💬는 영어 뜻풀이.</p>
         <button id="wtestBtn" onclick="toggleWtest()" class="ml-auto text-[12.5px] font-bold text-white bg-gold rounded-full px-3.5 py-1.5 hover:opacity-90 transition">🎯 단어 테스트 하기</button>
         <span id="wscore" class="text-[12.5px] font-bold text-gold"></span>
       </div>
       <div id="words" class="grid sm:grid-cols-2 gap-2.5"></div>
-      <p id="wtestHint" class="hidden text-[11.5px] text-neutral-900/45 mt-2">카드에서 알맞은 뜻을 고르세요 — 맞으면 <span class="text-[#00704a] font-bold">초록</span>, 틀리면 <span class="text-rose-500 font-bold">빨강</span>으로 표시돼요.</p>
+      <p id="wtestHint" class="hidden text-[12px] text-neutral-900/45 mt-2">카드에서 알맞은 뜻을 고르세요 — 맞으면 <span class="text-[#00704a] font-bold">초록</span>, 틀리면 <span class="text-rose-500 font-bold">빨강</span>으로 표시돼요.</p>
     </section>
 
     <!-- STEP 3 어법 -->
@@ -143,7 +143,7 @@
       <p class="text-[13px] text-neutral-900/50 mb-3">💛 <b class="text-neutral-900/70">오늘의 한 문장을 마음에 새겨요.</b> 단계별로 빈칸을 늘리며 외워 봐요.</p>
       <div class="bg-white border border-gold/25 rounded-2xl shadow-soft p-5">
         <div class="flex items-center gap-1.5 mb-2 flex-wrap">
-          <span id="memRef" class="text-[11px] font-bold text-white bg-gold rounded-full px-2 py-0.5"></span>
+          <span id="memRef" class="text-[12px] font-bold text-white bg-gold rounded-full px-2 py-0.5"></span>
           <div class="ml-auto flex items-center gap-1.5">
             <button id="memPlayBtn" onclick="memToggle()" class="text-[12px] font-bold text-white bg-gold rounded-full px-3 py-1 hover:opacity-90">▶ 듣기</button>
             <button onclick="memStopPlay()" class="text-[12px] font-bold text-neutral-900/50 border border-ink/15 rounded-full px-2.5 py-1 hover:bg-neutral-50">정지</button>
@@ -155,13 +155,13 @@
         <div class="mt-4 bg-[#f4f8f5] border border-gold/25 rounded-xl p-3.5">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[12.5px] font-bold text-gold">🔁 구간 반복 학습기</span>
-            <span id="segHint" class="text-[11px] text-neutral-900/45">반복할 어구를 탭하세요 — 시작 어구, 끝 어구 순으로</span>
+            <span id="segHint" class="text-[12px] text-neutral-900/45">반복할 어구를 탭하세요 — 시작 어구, 끝 어구 순으로</span>
           </div>
           <div id="segChips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
           <div class="flex items-center gap-1.5 mt-2.5 flex-wrap">
             <button id="segPlayBtn" onclick="segToggle()" class="text-[12.5px] font-bold text-white bg-gold rounded-full px-3.5 py-1.5 hover:opacity-90 transition disabled:opacity-40" disabled>▶ 구간 반복</button>
             <button onclick="segClear()" class="text-[12.5px] font-bold text-neutral-900/55 border border-ink/15 rounded-full px-3 py-1.5 hover:bg-white transition">해제</button>
-            <span id="segStatus" class="text-[11.5px] text-gold font-bold ml-auto"></span>
+            <span id="segStatus" class="text-[12px] text-gold font-bold ml-auto"></span>
           </div>
         </div>
         <div class="flex items-center justify-center gap-2 mt-4">
@@ -214,7 +214,7 @@
 
   <footer class="bg-paper border-t border-neutral-200 py-12 mt-6">
     <div class="max-w-6xl mx-auto px-5 text-center text-sm">
-      <p class="text-[11px] text-neutral-400">※ KJV(공유저작물) + BIBLY 새 번역 · 음성은 브라우저 내장(무료)</p>
+      <p class="text-[12px] text-neutral-400">※ KJV(공유저작물) + BIBLY 새 번역 · 음성은 브라우저 내장(무료)</p>
     </div>
   </footer>
 
@@ -272,7 +272,7 @@
 
     /* ===== 단계 ===== */
     var STEPS=['듣기','단어','어법','암송','연습'], cur=0;
-    $('steptabs').innerHTML=STEPS.map(function(s,i){ return '<button onclick="show('+i+')" class="steptab rounded-xl border py-2 text-[12px] font-bold text-center transition"><span class="block text-[9px] opacity-60">STEP '+(i+1)+'</span>'+esc(s)+'</button>'; }).join('');
+    $('steptabs').innerHTML=STEPS.map(function(s,i){ return '<button onclick="show('+i+')" class="steptab rounded-xl border py-2 text-[12px] font-bold text-center transition"><span class="block text-[12px] opacity-60">STEP '+(i+1)+'</span>'+esc(s)+'</button>'; }).join('');
     function paintTabs(){ document.querySelectorAll('.steptab').forEach(function(b,i){ var on=i===cur,done=i<cur; b.className='steptab rounded-xl border py-2 text-[12px] font-bold text-center transition '+(on?'bg-gold text-white border-gold':done?'bg-gold/10 text-gold border-gold/30':'bg-white text-neutral-900/55 border-ink/12'); }); }
     function show(i){ pbStop(); memStopPlay(); cur=Math.max(0,Math.min(STEPS.length-1,i)); document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on',+s.dataset.step===cur); });
       $('prog').style.width=((cur+1)/STEPS.length*100)+'%'; paintTabs(); $('prevBtn').classList.toggle('invisible',cur===0);
@@ -302,8 +302,8 @@
       if($('wtestBtn'))$('wtestBtn').textContent='🎯 단어 테스트 하기'; if($('wscore'))$('wscore').textContent=''; if($('wtestHint'))$('wtestHint').classList.add('hidden');
       $('words').innerHTML=arr.map(function(x,i){
         var opts=quizFor(i);
-        var front='<div class="wface wfront"><button onclick="speak(\''+x[0].replace(/'/g,"")+'\')" class="w-full h-full text-left px-4 py-3 flex flex-col"><div class="flex items-center gap-1.5"><span class="en font-bold text-[16px] text-ink leading-none">'+esc(x[0])+'</span><span class="text-[9.5px] font-semibold text-gold/80 bg-gold/10 rounded px-1.5 py-0.5">'+esc(x[3])+'</span><span class="ml-auto text-gold/45 text-[13px]">🔊</span></div><div class="flex items-baseline gap-1.5 mt-1.5"><span class="ipa text-gold text-[13px]">'+esc(x[1])+'</span><span class="text-[9px] text-neutral-900/35">'+esc(x[2])+'</span></div><p class="text-[14px] font-semibold text-neutral-900/85 mt-1">'+esc(x[4])+'</p><p class="text-[10.5px] text-neutral-900/40 en leading-snug mt-auto pt-1">'+esc(x[5])+'</p></button></div>';
-        var back='<div class="wface wback"><div class="px-3.5 py-2.5 h-full flex flex-col"><p class="text-[10.5px] text-neutral-900/45">이 단어의 뜻은?</p><p class="en font-bold text-[16px] text-ink mb-1.5">'+esc(x[0])+'</p><div class="grid gap-1 mt-auto">'+opts.map(function(o){return '<button onclick="qPick('+i+',this,\''+o.replace(/'/g,"")+'\')" class="qopt text-left border border-ink/15 rounded-lg px-2.5 py-1 text-[12.5px] font-semibold hover:border-gold hover:text-gold transition">'+esc(o)+'</button>';}).join('')+'</div></div></div>';
+        var front='<div class="wface wfront"><button onclick="speak(\''+x[0].replace(/'/g,"")+'\')" class="w-full h-full text-left px-4 py-3 flex flex-col"><div class="flex items-center gap-1.5"><span class="en font-bold text-[16px] text-ink leading-none">'+esc(x[0])+'</span><span class="text-[12px] font-semibold text-gold/80 bg-gold/10 rounded px-1.5 py-0.5">'+esc(x[3])+'</span><span class="ml-auto text-gold/45 text-[13px]">🔊</span></div><div class="flex items-baseline gap-1.5 mt-1.5"><span class="ipa text-gold text-[13px]">'+esc(x[1])+'</span><span class="text-[12px] text-neutral-900/35">'+esc(x[2])+'</span></div><p class="text-[14px] font-semibold text-neutral-900/85 mt-1">'+esc(x[4])+'</p><p class="text-[12px] text-neutral-900/40 en leading-snug mt-auto pt-1">'+esc(x[5])+'</p></button></div>';
+        var back='<div class="wface wback"><div class="px-3.5 py-2.5 h-full flex flex-col"><p class="text-[12px] text-neutral-900/45">이 단어의 뜻은?</p><p class="en font-bold text-[16px] text-ink mb-1.5">'+esc(x[0])+'</p><div class="grid gap-1 mt-auto">'+opts.map(function(o){return '<button onclick="qPick('+i+',this,\''+o.replace(/'/g,"")+'\')" class="qopt text-left border border-ink/15 rounded-lg px-2.5 py-1 text-[12.5px] font-semibold hover:border-gold hover:text-gold transition">'+esc(o)+'</button>';}).join('')+'</div></div></div>';
         return '<div class="wcard" data-i="'+i+'" data-ans="'+esc(x[4])+'"><div class="wcard-inner">'+front+back+'</div></div>';
       }).join(''); }
     function setLevel(n,id){ LEVEL=n; ['lv15','lv25'].forEach(function(x){$(x).classList.toggle('on',x===id);}); renderWords(); }
@@ -326,11 +326,11 @@
         var say=String(full).replace(/[\\'"]/g,'');
         return '<div class="grid md:grid-cols-2 bg-white border border-ink/10 rounded-2xl shadow-soft overflow-hidden">'
           +'<div class="p-4 border-b md:border-b-0 md:border-r border-ink/8 bg-[#f7faf8]">'
-            +'<div class="flex items-center gap-2 mb-2"><span class="text-[11px] font-bold text-white bg-gold rounded-full px-2 py-0.5">'+g.v+'절</span><span class="text-[10px] font-semibold text-neutral-900/35">영문 성경</span><button onclick="speak(\''+say+'\')" class="ml-auto text-gold/70 hover:text-gold text-sm">🔊</button></div>'
+            +'<div class="flex items-center gap-2 mb-2"><span class="text-[12px] font-bold text-white bg-gold rounded-full px-2 py-0.5">'+g.v+'절</span><span class="text-[12px] font-semibold text-neutral-900/35">영문 성경</span><button onclick="speak(\''+say+'\')" class="ml-auto text-gold/70 hover:text-gold text-sm">🔊</button></div>'
             +'<p class="en text-[15px] leading-relaxed text-neutral-900/90">'+disp+'</p>'
           +'</div>'
           +'<div class="p-4">'
-            +'<div class="text-[10px] font-semibold text-neutral-900/35 mb-1.5">문법 설명</div>'
+            +'<div class="text-[12px] font-semibold text-neutral-900/35 mb-1.5">문법 설명</div>'
             +'<p class="text-[13.5px] text-neutral-900/78 leading-relaxed">'+g.pt+'</p>'
             +'<p class="text-[12.5px] text-neutral-900/50 mt-2">'+esc(g.ex)+'</p>'
           +'</div>'
@@ -345,7 +345,7 @@
     function renderSuneung(){ $('suneung').innerHTML=SUNEUNG.slice(0,1).map(function(e,i){
       var passage=e.seg.map(function(s){ if(typeof s==='number'){ var b=e.boxes[s]; return '<span class="subox">('+b.l+') <span class="bx" data-b="'+s+'-0">'+esc(b.c[0])+'</span> / <span class="bx" data-b="'+s+'-1">'+esc(b.c[1])+'</span></span>'; } return esc(s); }).join('');
       var opts=e.opts.map(function(o,j){ return '<button onclick="suPick('+i+','+j+',this)" class="suopt block w-full text-left en border border-ink/15 rounded-lg px-3 py-1.5 text-[13.5px] font-semibold hover:border-gold hover:text-gold transition">'+CIRC[j]+' '+esc(o)+'</button>'; }).join('');
-      return '<div data-i="'+i+'"><p class="text-[11.5px] font-bold text-neutral-900/45 mb-1.5">문제 '+(i+1)+'. 다음 글의 (A), (B), (C)에서 어법상 알맞은 것끼리 짝지은 것은?</p><div class="bg-[#eef5f1] rounded-xl p-3.5 mb-2"><p class="en text-[13.5px] leading-[2] text-neutral-900/85">'+passage+'</p></div><div class="grid gap-1.5">'+opts+'</div><div class="sumsg text-[12.5px] mt-2 leading-relaxed"></div></div>';
+      return '<div data-i="'+i+'"><p class="text-[12px] font-bold text-neutral-900/45 mb-1.5">문제 '+(i+1)+'. 다음 글의 (A), (B), (C)에서 어법상 알맞은 것끼리 짝지은 것은?</p><div class="bg-[#eef5f1] rounded-xl p-3.5 mb-2"><p class="en text-[13.5px] leading-[2] text-neutral-900/85">'+passage+'</p></div><div class="grid gap-1.5">'+opts+'</div><div class="sumsg text-[12.5px] mt-2 leading-relaxed"></div></div>';
     }).join(''); }
     function suPick(i,j,btn){ var e=SUNEUNG[i],box=document.querySelector('#suneung [data-i="'+i+'"]'),ok=j===e.ansOpt;
       box.querySelectorAll('.suopt').forEach(function(b){b.classList.remove('bg-gold','text-white','bg-rose-50');}); btn.classList.add(ok?'bg-gold':'bg-rose-50'); if(ok)btn.classList.add('text-white');
@@ -434,6 +434,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>수료 시험 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="BIBLY 아카데미 정규 과정 수료 인증 시험 — 과목별 객관식 문항으로 학습 내용을 점검하고 수료증을 받으세요." />
@@ -168,7 +168,7 @@
         ? `${founding?'창립 멤버 ':'추천 가입 '}무료 이용 기간이 끝났어요. 계속해서 시험·요약노트·교재를 이용하시려면 결제가 필요합니다.${founding?' <b class="text-gold">창립 멤버는 정가의 80%(20% 할인)</b>로 이어가실 수 있어요.':''}`
         : `이 시험은 «${esc(rk.name||'')}»(${esc(rk.rank||'')}) 패키지에 포함돼 있어요. 등록하시면 시험·요약노트·수료증·학점을 모두 이용할 수 있습니다.`;
       const priceHtml = HIDE ? '<span class="text-lg font-bold text-gold">가격 추후 안내</span>'
-        : `<span class="text-2xl font-bold text-gold">${won(price)}</span>${founding?` <span class="text-sm text-paper/40 line-through">${won(base)}</span> <span class="text-[11px] font-bold text-rose-300">창립 20%↓</span>`:(rk.earlybird?` <span class="text-sm text-paper/40 line-through">${won(rk.price)}</span> <span class="text-[11px] font-bold text-rose-300">얼리버드</span>`:'')}`;
+        : `<span class="text-2xl font-bold text-gold">${won(price)}</span>${founding?` <span class="text-sm text-paper/40 line-through">${won(base)}</span> <span class="text-[12px] font-bold text-rose-300">창립 20%↓</span>`:(rk.earlybird?` <span class="text-sm text-paper/40 line-through">${won(rk.price)}</span> <span class="text-[12px] font-bold text-rose-300">얼리버드</span>`:'')}`;
       $('view').innerHTML = `<div class="max-w-md mx-auto">
         <a href="watch.html?l=${qparam('l')}" class="text-sm text-neutral-900/45 hover:text-gold">← 강의로</a>
         <div class="bg-ink text-paper rounded-3xl p-7 mt-3 text-center">
@@ -276,13 +276,13 @@
       const rows=RUN.map((it,i)=>`
         <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
           <div class="flex items-start gap-2 mb-3">
-            <span class="shrink-0 text-[11px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
+            <span class="shrink-0 text-[12px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
             <p class="font-semibold leading-snug">${i+1}. ${esc(it.q)}</p>
           </div>
           <div class="space-y-2">
             ${it.choices.map((c,ci)=>`
               <label class="opt flex items-start gap-3 border border-ink/12 rounded-xl px-4 py-3 cursor-pointer hover:bg-ink/[0.02]" data-q="${i}" data-c="${ci}" onclick="pick(${i},${ci})">
-                <span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[11px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span>
+                <span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[12px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span>
                 <span class="text-sm text-neutral-900/80">${esc(c)}</span>
               </label>`).join('')}
           </div>
@@ -356,11 +356,11 @@
         body=`<div class="space-y-3 mt-4">${RUN.map((it,i)=>{
           const my=picked[i], ok=my===it.answer;
           return `<div class="bg-white rounded-2xl border ${ok?'border-green-200':'border-rose-200'} p-5">
-            <div class="flex items-start gap-2 mb-3"><span class="shrink-0 text-[11px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
+            <div class="flex items-start gap-2 mb-3"><span class="shrink-0 text-[12px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
               <p class="font-semibold leading-snug">${i+1}. ${esc(it.q)} ${ok?'<span class="text-green-600">✓</span>':'<span class="text-rose-600">✗</span>'}</p></div>
             <div class="space-y-1.5">${it.choices.map((c,ci)=>{
               let cls='border-ink/12'; if(ci===it.answer) cls='opt correct'; else if(ci===my && !ok) cls='opt wrong';
-              return `<div class="flex items-start gap-3 border rounded-xl px-4 py-2.5 ${cls}"><span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[11px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span><span class="text-sm text-neutral-900/80">${esc(c)}${ci===it.answer?' <b class="text-green-600">(정답)</b>':''}${(ci===my&&!ok)?' <b class="text-rose-600">(내 선택)</b>':''}</span></div>`;
+              return `<div class="flex items-start gap-3 border rounded-xl px-4 py-2.5 ${cls}"><span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[12px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span><span class="text-sm text-neutral-900/80">${esc(c)}${ci===it.answer?' <b class="text-green-600">(정답)</b>':''}${(ci===my&&!ok)?' <b class="text-rose-600">(내 선택)</b>':''}</span></div>`;
             }).join('')}</div>
             <p class="text-xs text-neutral-900/65 bg-ink/[0.03] rounded-lg px-3 py-2 mt-3 leading-relaxed">${esc(it.explain||'')}</p>
           </div>`; }).join('')}</div>`;
@@ -386,9 +386,9 @@
       // 채점 없이 정답만 표시
       const body=`<div class="space-y-3 mt-1">${RUN.map((it,i)=>`
         <div class="bg-white rounded-2xl border border-green-200 p-5">
-          <div class="flex items-start gap-2 mb-3"><span class="shrink-0 text-[11px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
+          <div class="flex items-start gap-2 mb-3"><span class="shrink-0 text-[12px] font-bold ${it.type==='심화'?'text-rose-500 bg-rose-50':'text-gold bg-gold/10'} px-2 py-0.5 rounded-full">${it.type}</span>
             <p class="font-semibold leading-snug">${i+1}. ${esc(it.q)}</p></div>
-          <div class="space-y-1.5">${it.choices.map((c,ci)=>`<div class="flex items-start gap-3 border rounded-xl px-4 py-2.5 ${ci===it.answer?'opt correct':'border-ink/12'}"><span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[11px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span><span class="text-sm text-neutral-900/80">${esc(c)}${ci===it.answer?' <b class="text-green-600">(정답)</b>':''}</span></div>`).join('')}</div>
+          <div class="space-y-1.5">${it.choices.map((c,ci)=>`<div class="flex items-start gap-3 border rounded-xl px-4 py-2.5 ${ci===it.answer?'opt correct':'border-ink/12'}"><span class="shrink-0 w-5 h-5 rounded-full border border-ink/25 flex items-center justify-center text-[12px] font-bold text-neutral-900/45">${'ABCD'[ci]}</span><span class="text-sm text-neutral-900/80">${esc(c)}${ci===it.answer?' <b class="text-green-600">(정답)</b>':''}</span></div>`).join('')}</div>
           <p class="text-xs text-neutral-900/65 bg-ink/[0.03] rounded-lg px-3 py-2 mt-3 leading-relaxed">${esc(it.explain||'')}</p>
         </div>`).join('')}</div>`;
       $('view').innerHTML = `<div class="mb-4"><button onclick="renderIntro()" class="text-sm text-neutral-900/45 hover:text-gold">← 돌아가기</button>
@@ -418,7 +418,7 @@
         ${sec('핵심 정리', kp?`<ul style="padding-left:18px;font-size:13.5px;margin:0">${kp}</ul>`:'')}
         ${sec('핵심 성구', ks?`<ul style="padding-left:18px;font-size:13.5px;margin:0">${ks}</ul>`:'')}
         ${sec('핵심 용어', kt?`<ul style="padding-left:18px;font-size:13.5px;margin:0">${kt}</ul>`:'')}
-        <p style="margin-top:22px;font-size:11px;color:#9aa0ab;text-align:center">© BIBLY 바이블 인사이트 — biblynote.com</p>
+        <p style="margin-top:22px;font-size:12px;color:#9aa0ab;text-align:center">© BIBLY 바이블 인사이트 — biblynote.com</p>
       </div>`;
     }
     function downloadNote(){
@@ -432,6 +432,6 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="/access.js?v=1"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

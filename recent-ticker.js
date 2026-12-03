@@ -1,5 +1,5 @@
 /* recent-ticker.js — 재사용 컴포넌트: 이벤트 배너 + 회전 공지 티커
-   어느 페이지든 <script src="/recent-ticker.js?v=1"></script> 한 줄로 삽입.
+   어느 페이지든 <script src="/recent-ticker.js?v=3"></script> 한 줄로 삽입.
    #siteHeader 바로 아래(없으면 body 맨 위)에 끼워 넣고, 최근 글·자료·요청을 시간 간격으로 회전 노출.
    supabase 라이브러리가 없으면 자동으로 로드한다. */
 (function(){
@@ -28,16 +28,16 @@
       + '</div></a>'
       + '<div id="recentTicker" class="hidden bg-white border-b" style="border-color:rgba(33,58,107,.08)">'
       + '<div class="max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3">'
-      + '<span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full" style="background:#213a6b;color:#fff">새 소식</span>'
+      + '<span class="shrink-0 inline-flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full" style="background:#213a6b;color:#fff">새 소식</span>'
       + '<div class="flex-1 min-w-0 relative h-5 overflow-hidden">'
       + '<a id="tkItem" href="#" class="absolute inset-0 flex items-center gap-2 transition-opacity duration-500">'
-      + '<span id="tkCat" class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded" style="color:#00704a;background:rgba(0,112,74,.1)"></span>'
+      + '<span id="tkCat" class="shrink-0 text-[12px] font-bold px-1.5 py-0.5 rounded" style="color:#00704a;background:rgba(0,112,74,.1)"></span>'
       + '<span id="tkTitle" class="flex-1 min-w-0 text-sm truncate" style="color:rgba(33,58,107,.8)"></span>'
       + '<span id="tkDate" class="shrink-0 text-xs hidden sm:inline" style="color:rgba(33,58,107,.35)"></span>'
       + '</a></div>'
       + '<div class="shrink-0 flex items-center gap-0.5" style="color:rgba(33,58,107,.4)">'
       + '<button onclick="biblyTkStep(-1)" title="이전" class="w-6 h-6 rounded-full hover:bg-ink/5 transition">‹</button>'
-      + '<button id="tkPlay" onclick="biblyTkToggle()" title="멈춤/재생" class="w-6 h-6 rounded-full hover:bg-ink/5 transition text-[11px]"></button>'
+      + '<button id="tkPlay" onclick="biblyTkToggle()" title="멈춤/재생" class="w-6 h-6 rounded-full hover:bg-ink/5 transition text-[12px]"></button>'
       + '<button onclick="biblyTkStep(1)" title="다음" class="w-6 h-6 rounded-full hover:bg-ink/5 transition">›</button>'
       + '</div></div></div>';
     return wrap;

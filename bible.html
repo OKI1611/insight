@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <script src="/share.js?v=6"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>킹제임스 성경 정본역(正本譯) — 원문 대조 한국어 성경 · BIBLY 바이블 인사이트</title>
@@ -75,15 +75,15 @@
     #wdPop .wd-x{position:absolute;top:7px;right:11px;font-size:15px;color:#b6bcc7;cursor:pointer;line-height:1}
     #wdPop .wd-x:hover{color:#6b7280}
     #wdPop .wd-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:17px;color:#1f2937;letter-spacing:-.01em}
-    #wdPop .wd-label{font-size:10px;font-weight:800;letter-spacing:.05em;color:#00704a;text-transform:uppercase;margin-top:7px}
+    #wdPop .wd-label{font-size:12px;font-weight:800;letter-spacing:.05em;color:#00704a;text-transform:uppercase;margin-top:7px}
     #wdPop .wd-orig{font-size:13px;line-height:1.55;color:#374151;margin-top:3px}
-    #wdPop .wd-pos{font-size:10.5px;font-style:italic;color:#00704a;font-weight:600}
+    #wdPop .wd-pos{font-size:12px;font-style:italic;color:#00704a;font-weight:600}
     #wdPop .wd-modern{font-size:12.5px;line-height:1.5;color:#4b5563;margin-top:3px}
-    #wdPop .wd-btn{margin-top:10px;font-size:11.5px;font-weight:700;color:#8a6d2f;background:rgba(0,112,74,.1);border:1px solid rgba(0,112,74,.28);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .12s}
+    #wdPop .wd-btn{margin-top:10px;font-size:12px;font-weight:700;color:#8a6d2f;background:rgba(0,112,74,.1);border:1px solid rgba(0,112,74,.28);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .12s}
     #wdPop .wd-btn:hover{background:rgba(0,112,74,.2)}
     #wdPop .wd-btn:disabled{opacity:.6;cursor:default}
     .vhl{display:inline-flex;gap:5px;align-items:center;margin-right:4px;padding-right:8px;border-right:1px solid rgba(33,58,107,.12)}
-    .vact .hlchip{width:20px;height:20px;min-width:20px;padding:0;border-radius:50%;border:1px solid rgba(33,58,107,.18);cursor:pointer;font-size:11px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+    .vact .hlchip{width:20px;height:20px;min-width:20px;padding:0;border-radius:50%;border:1px solid rgba(33,58,107,.18);cursor:pointer;font-size:12px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
     .vact .hlchip.hy{background:rgba(250,204,21,.9)} .vact .hlchip.hg{background:rgba(52,199,89,.85)} .vact .hlchip.hb{background:rgba(56,132,255,.85)} .vact .hlchip.hp{background:rgba(255,64,129,.85)}
     .vact .hlchip.hx{background:#fff;color:rgba(33,58,107,.5)}
     .vact .hlchip:hover{transform:scale(1.12);background-clip:padding-box}
@@ -227,11 +227,11 @@
         <style>
           #enPanel.hide-learn .sec-learn{display:none}
           #enPanel.hide-theo .sec-theo{display:none}
-          .seclbl{display:inline-block;font-size:10.5px;font-weight:700;padding:0 7px;border-radius:20px;line-height:1.7}
+          .seclbl{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:20px;line-height:1.7}
           .seclbl-voc{background:#fbeec2;color:#7a5e16}
           .seclbl-idi{background:#e7eefb;color:#1c3c74}
           .seclbl-gra{background:#e3f1ea;color:#0f6e56}
-          .secbtn{cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:20px;border:0.5px solid;transition:all .15s}
+          .secbtn{cursor:pointer;font-size:12px;font-weight:600;padding:3px 11px;border-radius:20px;border:0.5px solid;transition:all .15s}
         </style>
         <p class="font-bold text-sm text-neutral-900 mb-2">영어로 읽는 말씀</p>
         <div class="flex gap-1.5 mb-3">
@@ -520,7 +520,7 @@
           const html = defs.length
             ? '<div class="wd-label" style="margin-top:10px">현대 영어 · Modern</div>'
               + defs.slice(0,2).map(x=>'<div class="wd-modern">'+(x.pos?'<span class="wd-pos">'+esc(x.pos)+'.</span> ':'')+esc(x.d)+'</div>').join('')
-              + '<div style="color:#c2c7d0;font-size:10px;margin-top:5px">출처: Wiktionary (CC BY-SA)</div>'
+              + '<div style="color:#c2c7d0;font-size:12px;margin-top:5px">출처: Wiktionary (CC BY-SA)</div>'
             : '<div class="wd-modern" style="margin-top:10px;color:#6b7280">현대 사전에 결과가 없습니다.</div>';
           MODERN_CACHE[cacheKey]=html; done(html);
         })
@@ -587,7 +587,7 @@
         var on='onclick="event.stopPropagation();'+(x.href?("snsOpen('"+x.href.replace(/'/g,"\\'")+"');closeShareSheet()"):x.fn)+'"';
         return '<button type="button" '+on+' style="display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:4px">'
           +'<span style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:'+x.bg+';color:'+x.fg+';box-shadow:0 2px 8px rgba(21,32,58,.12)">'+x.ic+'</span>'
-          +'<span style="font-size:11.5px;color:#171717;font-weight:600;white-space:nowrap">'+x.l+'</span></button>';
+          +'<span style="font-size:12px;color:#171717;font-weight:600;white-space:nowrap">'+x.l+'</span></button>';
       }).join('');
       var ov=document.createElement('div'); ov.id='shareSheet';
       ov.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(21,32,58,.4);display:flex;align-items:flex-end;justify-content:center';
@@ -595,7 +595,7 @@
       ov.innerHTML='<div onclick="event.stopPropagation()" style="background:#fff;width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 32px rgba(21,32,58,.2)">'
         +'<div style="width:38px;height:4px;border-radius:99px;background:#dde3ec;margin:0 auto 14px"></div>'
         +'<p style="font-weight:700;color:#171717;font-size:14px;text-align:center;margin-bottom:4px">'+verseRef(v)+' 공유</p>'
-        +'<p style="font-size:11.5px;color:rgba(33,58,107,.5);text-align:center;margin-bottom:16px">구절과 출처가 함께 전달됩니다</p>'
+        +'<p style="font-size:12px;color:rgba(33,58,107,.5);text-align:center;margin-bottom:16px">구절과 출처가 함께 전달됩니다</p>'
         +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px">'+cells+'</div>'
         +'<button type="button" onclick="closeShareSheet()" style="margin-top:18px;width:100%;padding:11px;border:0;border-radius:12px;background:#f3f5f9;color:rgba(33,58,107,.6);font-weight:600;font-size:14px;cursor:pointer">닫기</button>'
         +'</div>';
@@ -852,6 +852,6 @@
       else { const b = document.getElementById('wordSearchBox'); if(b) b.classList.add('app-collapsed'); }
     }
   </script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

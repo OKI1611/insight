@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/recent-ticker.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/recent-ticker.js?v=3"></script>
   <meta name="app-title" content="강의" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>천년왕국·종말론 단계별 강의 커리큘럼 · 바이블 인사이트</title>
@@ -101,7 +101,7 @@
     .lecCard .lcThumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef2f8}
     .lecCard .lcThumbPh{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:#eef2f8;color:#b9c3d4;font-size:26px}
     .lecCard .lcBody{padding:11px 13px 13px}
-    .lecCard .lcNo{font-size:11.5px;font-weight:800;color:#00704a}
+    .lecCard .lcNo{font-size:12px;font-weight:800;color:#00704a}
     .lecCard .lcTitle{font-size:14.5px;font-weight:700;color:#171717;line-height:1.4;margin-top:3px;
       display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .lecCard:hover .lcTitle{color:#00704a}
@@ -174,7 +174,7 @@
     <!-- 모바일 과정 탭 -->
     <div class="lg:hidden grid grid-cols-2 gap-2 mb-5">
       <button id="mtab-free" onclick="showCourse('free')" class="mtab px-4 py-3 rounded-xl text-sm font-bold border">자유 학습</button>
-      <button id="mtab-academy" onclick="showCourse('academy')" class="mtab-pro px-4 py-3 rounded-xl text-sm font-bold border flex items-center justify-center gap-1.5">인증 과정 <span class="text-[9px] font-bold text-neutral-900 bg-gold px-1.5 py-0.5 rounded-full">유료</span></button>
+      <button id="mtab-academy" onclick="showCourse('academy')" class="mtab-pro px-4 py-3 rounded-xl text-sm font-bold border flex items-center justify-center gap-1.5">인증 과정 <span class="text-[12px] font-bold text-neutral-900 bg-gold px-1.5 py-0.5 rounded-full">유료</span></button>
     </div>
 
     <div class="grid lg:grid-cols-[256px_1fr] gap-6">
@@ -194,7 +194,7 @@
                   <p class="font-bold text-sm leading-tight">아카데미 인증 과정</p>
                   <p class="text-[12px] text-gold font-semibold tracking-[0.15em] mt-0.5">CERTIFICATION</p>
                 </div>
-                <span class="text-[9px] font-bold text-neutral-900 bg-gold px-1.5 py-0.5 rounded-full shrink-0">유료</span>
+                <span class="text-[12px] font-bold text-neutral-900 bg-gold px-1.5 py-0.5 rounded-full shrink-0">유료</span>
               </div>
               <p class="text-[12.5px] text-paper/65 leading-relaxed mb-3">시험·학점·<b class="text-paper">수료증</b>으로<br/>실력을 공인받는 과정</p>
               <span class="inline-flex items-center gap-1 text-xs font-bold text-gold bg-gold/12 rounded-full px-3 py-1">자세히 보기 →</span>
@@ -573,6 +573,6 @@
 
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

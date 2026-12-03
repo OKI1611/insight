@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>커리큘럼 소개 · 학습 로드맵 — BIBLY 바이블 인사이트</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -51,7 +51,7 @@
   <!-- Hero -->
   <section class="bg-gradient-to-b from-sand/60 to-paper border-b border-ink/8">
     <div class="max-w-3xl mx-auto px-5 py-14 md:py-20 text-center">
-      <p class="eyebrow text-gold text-[11px] font-bold mb-4">Curriculum Guide · 학습 로드맵</p>
+      <p class="eyebrow text-gold text-[12px] font-bold mb-4">Curriculum Guide · 학습 로드맵</p>
       <h1 class="text-[26px] md:text-[38px] font-bold leading-tight">커리큘럼 <span class="text-gold">소개 · 학습 로드맵</span></h1>
       <p class="text-neutral-900/60 text-[15px] md:text-[16px] mt-4 leading-relaxed max-w-xl mx-auto">무엇을, 어떤 순서로 배우나요? 전체 강의 시리즈를 <b class="text-neutral-900">학습 단계별로</b> 소개합니다. 각 시리즈가 어떤 내용인지 살펴보고, 나에게 맞는 지점에서 시작하세요.</p>
       <div id="heroStats" class="flex flex-wrap justify-center gap-2.5 mt-7"></div>
@@ -62,7 +62,7 @@
     <!-- 추천 학습 순서 -->
     <section class="py-11 md:py-14 border-b border-ink/8">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <p class="eyebrow text-gold text-[11px] font-bold mb-3">How to Learn</p>
+        <p class="eyebrow text-gold text-[12px] font-bold mb-3">How to Learn</p>
         <h2 class="text-2xl md:text-3xl font-bold">이 순서로 배워 보세요</h2>
         <p class="text-neutral-900/60 text-[15px] mt-3">막막하다면 아래 단계대로 — 기초를 다지고, 성경을 읽고, 예언·종말론으로 나아갑니다.</p>
       </div>
@@ -72,7 +72,7 @@
     <!-- 트랙별 시리즈 소개 -->
     <section class="py-11 md:py-14">
       <div class="text-center max-w-2xl mx-auto mb-9">
-        <p class="eyebrow text-gold text-[11px] font-bold mb-3">All Series</p>
+        <p class="eyebrow text-gold text-[12px] font-bold mb-3">All Series</p>
         <h2 class="text-2xl md:text-3xl font-bold">시리즈 하나하나, 자세히</h2>
         <p class="text-neutral-900/60 text-[15px] mt-3">트랙별로 묶어 모든 시리즈를 소개합니다. 카드를 누르면 해당 강의로 바로 이동합니다.</p>
       </div>
@@ -131,7 +131,7 @@
           <span class="nt-step-no">${esc(s.n)}</span>
           <h3 class="font-bold text-[16px] leading-snug">${esc(s.t)}</h3>
           <p class="text-[13px] text-neutral-900/60 leading-relaxed">${esc(s.d)}</p>
-          <p class="text-[11.5px] text-neutral-900/40">${esc(s.g)} · ${n}개 시리즈</p>
+          <p class="text-[12px] text-neutral-900/40">${esc(s.g)} · ${n}개 시리즈</p>
           <span class="nt-step-next mt-1">${si<ROAD.length-1?'이 단계 시리즈 보기 ↓':'시리즈 보기 ↓'}</span>
         </a>`; }).join('');
       // 트랙별 시리즈
@@ -148,7 +148,7 @@
             return `<a href="curriculum.html?track=${x.i}" class="group bg-white border border-ink/10 rounded-2xl shadow-soft p-5 hover:border-gold/40 hover:shadow-card transition flex flex-col">
               <div class="flex items-start justify-between gap-2">
                 <h4 class="font-bold text-[15.5px] leading-snug group-hover:text-gold transition flex-1">${esc(L.name||'')}</h4>
-                <span class="shrink-0 text-[10.5px] font-bold rounded-full px-2 py-0.5 ${LV_BADGE[L.level]||'bg-neutral-100 text-neutral-600'}">${esc(L.level||'')}</span>
+                <span class="shrink-0 text-[12px] font-bold rounded-full px-2 py-0.5 ${LV_BADGE[L.level]||'bg-neutral-100 text-neutral-600'}">${esc(L.level||'')}</span>
               </div>
               ${L.tagline?`<p class="text-[12.5px] text-gold font-semibold mt-1">${esc(L.tagline)}</p>`:''}
               ${L.desc?`<p class="text-[13px] text-neutral-900/65 leading-relaxed mt-2 clamp3">${esc(L.desc)}</p>`:''}
@@ -167,6 +167,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
-  <script src="/protect.js?v=2"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
+  <script src="/protect.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>성경암송 365 — 주제별 핵심 구절 암송 · BIBLY</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
@@ -114,14 +114,14 @@
           <button onclick="setMode('test')" id="mTest" class="mode-btn text-sm font-bold rounded-xl px-3 py-3 transition flex items-center justify-center gap-2"><span></span> 암송 테스트</button>
         </div>
         <div class="mt-3 pt-3 border-t border-ink/8">
-          <p class="text-[11px] font-bold text-neutral-900/40 px-1 mb-1.5">주제 선택</p>
+          <p class="text-[12px] font-bold text-neutral-900/40 px-1 mb-1.5">주제 선택</p>
           <div id="themeNav" class="flex flex-wrap lg:flex-col gap-1"></div>
         </div>
         <div class="mt-3 pt-3 border-t border-ink/8">
-          <p class="text-[11px] font-bold text-neutral-900/40 px-1 mb-1">나의 진도</p>
+          <p class="text-[12px] font-bold text-neutral-900/40 px-1 mb-1">나의 진도</p>
           <div class="px-1">
             <div class="h-2 rounded-full bg-sand overflow-hidden"><div id="progBar" class="h-full bg-gold transition-all" style="width:0%"></div></div>
-            <p id="progText" class="text-[11px] text-neutral-900/55 mt-1">– / –</p>
+            <p id="progText" class="text-[12px] text-neutral-900/55 mt-1">– / –</p>
           </div>
           <a href="mylearning.html" class="block text-center text-[12px] font-semibold text-gold hover:underline mt-2">내 강의실에서 기록 보기 →</a>
         </div>
@@ -142,7 +142,7 @@
     </section>
   </main>
 
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
   <script>
   const SUPABASE_URL='https://bmxkndkwefdgsomlznoo.supabase.co';
   const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
@@ -194,7 +194,7 @@
   function themeTitle(id){ const t=THEMES.find(x=>x.id===id); return t?((t.emoji?t.emoji+' ':'')+t.title):id; }
 
   function buildThemeNav(){
-    const mk=(id,label,count)=>`<button onclick="setTheme('${id}')" data-t="${id}" class="theme-pill text-[12px] rounded-lg px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2 lg:w-full"><span class="truncate">${esc(label)}</span><span class="text-[10px] opacity-60">${count}</span></button>`;
+    const mk=(id,label,count)=>`<button onclick="setTheme('${id}')" data-t="${id}" class="theme-pill text-[12px] rounded-lg px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2 lg:w-full"><span class="truncate">${esc(label)}</span><span class="text-[12px] opacity-60">${count}</span></button>`;
     let h=mk('all','전체', VERSES.length);
     h+=THEMES.map(t=>mk(t.id,(t.emoji?t.emoji+' ':'')+t.title, versesOf(t.id).length)).join('');
     $('themeNav').innerHTML=h; paintNav();
@@ -225,14 +225,14 @@
     if(!list.length){ $('learnList').innerHTML='<p class="text-center text-neutral-900/40 py-16">구절을 준비 중입니다.</p>'; return; }
     $('learnList').innerHTML=list.map(v=>{
       const r=REC[v.id]||{}; const done=r.learned;
-      const words=(v.words||[]).map(w=>`<div class="border-b border-ink/[0.06] py-2 last:border-0"><p class="verse-en font-bold text-[13.5px] text-neutral-900">${esc(w.w||'')}</p><p class="text-[12.5px] text-gold font-semibold">${esc(w.ko||'')}</p>${w.note?`<p class="text-[11.5px] text-neutral-900/55 leading-relaxed mt-0.5">${esc(w.note)}</p>`:''}</div>`).join('');
+      const words=(v.words||[]).map(w=>`<div class="border-b border-ink/[0.06] py-2 last:border-0"><p class="verse-en font-bold text-[13.5px] text-neutral-900">${esc(w.w||'')}</p><p class="text-[12.5px] text-gold font-semibold">${esc(w.ko||'')}</p>${w.note?`<p class="text-[12px] text-neutral-900/55 leading-relaxed mt-0.5">${esc(w.note)}</p>`:''}</div>`).join('');
       return `<article class="bg-white rounded-2xl border ${done?'border-gold/40':'border-ink/8'} shadow-soft overflow-hidden">
         <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_260px]">
           <div class="p-5 lg:p-6">
             <div class="flex items-center gap-2 mb-2">
-              <span class="text-[10px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">${esc(themeTitle(v.theme))}</span>
+              <span class="text-[12px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">${esc(themeTitle(v.theme))}</span>
               <span class="text-[12px] font-bold text-neutral-900/70">${esc(v.ref||'')}</span>
-              ${done?'<span class="ml-auto text-[11px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">외웠어요</span>':''}
+              ${done?'<span class="ml-auto text-[12px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full">외웠어요</span>':''}
             </div>
             <p class="serif text-[18px] md:text-[19px] text-neutral-900 leading-[1.95]">${esc(v.kr||'')}</p>
             <p class="verse-en text-[14px] text-neutral-900/55 leading-relaxed mt-2.5">${esc(v.en||'')}</p>
@@ -243,7 +243,7 @@
             </div>
           </div>
           ${words?`<aside class="bg-sand/30 border-t lg:border-t-0 lg:border-l border-ink/8 p-4 lg:p-5">
-            <p class="text-[11px] font-bold text-gold mb-1.5">영어 표현·원어</p>
+            <p class="text-[12px] font-bold text-gold mb-1.5">영어 표현·원어</p>
             <div>${words}</div></aside>`:''}
         </div>
       </article>`;
@@ -261,11 +261,11 @@
     $('testView').innerHTML=`
       <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 mb-4">
         <div class="flex flex-wrap items-end gap-3">
-          <label class="text-sm"><span class="block text-[11px] font-bold text-neutral-900/45 mb-1">구절 선택</span>
+          <label class="text-sm"><span class="block text-[12px] font-bold text-neutral-900/45 mb-1">구절 선택</span>
             <select id="qVerse" class="border border-ink/15 rounded-lg px-3 py-2 text-sm bg-white max-w-[260px]">${opts}</select></label>
-          <label class="text-sm"><span class="block text-[11px] font-bold text-neutral-900/45 mb-1">언어</span>
+          <label class="text-sm"><span class="block text-[12px] font-bold text-neutral-900/45 mb-1">언어</span>
             <select id="qLang" class="border border-ink/15 rounded-lg px-3 py-2 text-sm bg-white"><option value="kr">한글</option><option value="en">영어(KJV)</option></select></label>
-          <label class="text-sm"><span class="block text-[11px] font-bold text-neutral-900/45 mb-1">유형</span>
+          <label class="text-sm"><span class="block text-[12px] font-bold text-neutral-900/45 mb-1">유형</span>
             <select id="qType" class="border border-ink/15 rounded-lg px-3 py-2 text-sm bg-white"><option value="blank">빈칸 채우기</option><option value="full">통암송 적어보기</option></select></label>
           <button onclick="startQuiz()" class="bg-gold text-white font-bold text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition">문제 풀기 →</button>
           <button onclick="randomQuiz()" class="text-sm font-semibold px-4 py-2.5 rounded-full border border-ink/15 text-neutral-900/70 hover:bg-ink/5 transition">무작위</button>
@@ -296,7 +296,7 @@
       ? `<input class="blank-input" data-i="${i}" size="${Math.max(4,norm(t).length+1)}" autocomplete="off" />`
       : `<span>${esc(t)}</span>`).join(' ');
     $('quizArea').innerHTML=`<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 lg:p-6">
-      <div class="flex items-center gap-2 mb-3"><span class="text-[10px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">빈칸 채우기</span><span class="text-[12px] font-bold text-neutral-900/70">${esc(v.ref)}</span></div>
+      <div class="flex items-center gap-2 mb-3"><span class="text-[12px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">빈칸 채우기</span><span class="text-[12px] font-bold text-neutral-900/70">${esc(v.ref)}</span></div>
       <p class="${lang==='kr'?'serif':'verse-en'} text-[18px] leading-[2.5] text-neutral-900">${html}</p>
       <div class="flex gap-2 mt-5"><button onclick="gradeBlank()" class="bg-ink text-paper font-bold text-sm px-5 py-2.5 rounded-full hover:bg-navy transition">채점하기</button>
       <button onclick="revealBlank()" class="text-sm font-semibold px-4 py-2.5 rounded-full border border-ink/15 text-neutral-900/60 hover:bg-ink/5">정답 보기</button></div>
@@ -314,7 +314,7 @@
 
   function renderFull(v,lang,text){
     $('quizArea').innerHTML=`<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 lg:p-6">
-      <div class="flex items-center gap-2 mb-3"><span class="text-[10px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">통암송 적어보기</span><span class="text-[12px] font-bold text-neutral-900/70">${esc(v.ref)}</span><span class="ml-auto text-[11px] text-neutral-900/45">${lang==='kr'?'한글로':'영어로'} 외운 구절을 적어보세요</span></div>
+      <div class="flex items-center gap-2 mb-3"><span class="text-[12px] font-bold text-gold bg-gold/10 px-2 py-0.5 rounded-full">통암송 적어보기</span><span class="text-[12px] font-bold text-neutral-900/70">${esc(v.ref)}</span><span class="ml-auto text-[12px] text-neutral-900/45">${lang==='kr'?'한글로':'영어로'} 외운 구절을 적어보세요</span></div>
       <textarea id="fullInput" rows="4" class="w-full border border-ink/15 rounded-xl p-3.5 text-[16px] ${lang==='kr'?'serif':'verse-en'} leading-relaxed outline-none focus:border-gold" placeholder="${esc(v.ref)} 구절을 기억나는 대로 적어보세요…"></textarea>
       <div class="flex gap-2 mt-3"><button onclick="gradeFull()" class="bg-ink text-paper font-bold text-sm px-5 py-2.5 rounded-full hover:bg-navy transition">채점하기</button>
       <button onclick="revealFull()" class="text-sm font-semibold px-4 py-2.5 rounded-full border border-ink/15 text-neutral-900/60 hover:bg-ink/5">정답 보기</button></div>
@@ -339,7 +339,7 @@
   function finishQuiz(score, msg, showAnswer){
     const tone = score>=70?'bg-green-50 border-green-200 text-green-800':score>=40?'bg-amber-50 border-amber-200 text-amber-800':'bg-rose-50 border-rose-200 text-rose-800';
     let h=`<div class="rounded-xl border ${tone} px-4 py-3 text-sm">${msg} <b>(${score}점)</b></div>`;
-    if(showAnswer) h+=`<div class="mt-2 bg-sand/50 rounded-xl p-3.5 ${Q.lang==='kr'?'serif':'verse-en'} text-[15px] text-neutral-900/80 leading-relaxed"><span class="text-[11px] font-bold text-neutral-900/45 block mb-1">정답</span>${esc(Q.text)}</div>`;
+    if(showAnswer) h+=`<div class="mt-2 bg-sand/50 rounded-xl p-3.5 ${Q.lang==='kr'?'serif':'verse-en'} text-[15px] text-neutral-900/80 leading-relaxed"><span class="text-[12px] font-bold text-neutral-900/45 block mb-1">정답</span>${esc(Q.text)}</div>`;
     if(score>=80) h+=`<button onclick="markLearnedFromTest('${Q.v.id}')" class="mt-3 text-sm font-semibold text-gold hover:underline">이 구절 외움 처리하기</button>`;
     $('quizResult').innerHTML=h;
     saveRecord(Q.v.id,{ test_best:score, bumpTest:true });

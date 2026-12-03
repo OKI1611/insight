@@ -22,9 +22,9 @@
     var q = new URLSearchParams(location.search).get('lang');
     if(q && ok[q]) l = q; else { var s = localStorage.getItem('bibly_lang'); if(s && ok[s]) l = s; }
     document.documentElement.setAttribute('data-ui', l);
-    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261202a'; document.head.appendChild(j); }
+    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261203a'; document.head.appendChild(j); }
     // 수강생 질문방 새 글 알림(🔔 + N)
-    if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261130a'; qb.defer = true; document.head.appendChild(qb); }
+    if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261203a'; qb.defer = true; document.head.appendChild(qb); }
   }catch(e){}
 })();
 (function(){
@@ -87,7 +87,6 @@
     ]},
     { label:'성경', href:'bible.html', children:[
       { label:'성경 읽기', href:'bible.html' },
-      { label:'매일 말씀과 함께', href:'daily.html' },
       { label:'말씀묵상 노트', href:'meditation.html' },
       { label:'성경암송 365', href:'memorize.html' },
       { label:'성경 통독표 (1년 1독)', href:'bible-plan.html' },
@@ -185,7 +184,7 @@
     + '<img src="/images/icon-192.png?v=8" alt="바이블 인사이트 아카데미 모노그램" class="w-9 h-9 md:w-10 md:h-10 rounded-lg shadow-soft shrink-0" />'
     + '<span class="leading-none"><span class="block font-display text-[17px] md:text-[19px] font-extrabold tracking-tight whitespace-nowrap" style="color:#182c54">바이블 인사이트<span class="hidden sm:inline"> 아카데미</span></span>'
     + '<span class="mt-[3px] block sm:hidden font-display text-[12px] font-extrabold tracking-tight" style="color:#182c54">아카데미</span>'
-    + '<span class="mt-1 hidden sm:block text-[8.5px] font-bold tracking-[0.22em]" style="color:#00704a">BIBLE INSIGHT</span></span></a>';
+    + '<span class="mt-1 hidden sm:block text-[12px] font-bold tracking-[0.22em]" style="color:#00704a">BIBLE INSIGHT</span></span></a>';
 
   var mount, active;
 
@@ -385,7 +384,7 @@
           var addr = String(biz.address || '').replace('강남구', '<span style="color:#00704a;font-weight:600">강남구</span>');
           var cell = function(label, val){
             return '<div style="display:flex;gap:12px;align-items:baseline">'
-              + '<span style="flex:none;min-width:90px;color:#9ca3af;font-size:11px;font-weight:600;letter-spacing:.01em">' + label + '</span>'
+              + '<span style="flex:none;min-width:90px;color:#9ca3af;font-size:12px;font-weight:600;letter-spacing:.01em">' + label + '</span>'
               + '<span style="color:#404040;font-size:12px;line-height:1.55">' + val + '</span></div>';
           };
           var ytSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6z"/></svg>';
@@ -521,7 +520,7 @@
 // ── 공지 바 자동 로드(전 페이지 공통) — 헤더 아래 상시 노출, notice-bar.js 참조 ──
 (function(){
   var s = document.createElement('script');
-  s.src = '/notice-bar.js?v=3'; s.defer = true;
+  s.src = '/notice-bar.js?v=4'; s.defer = true;
   document.head.appendChild(s);
 })();
 

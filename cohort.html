@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>기수제 완주반 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="혼자 보다 멈추던 종말론 강의, 8주 완주반으로 끝까지. 주간 1:1 질의응답·워크북·기수 단톡·수료증. 1기 사전 신청 받습니다." />
@@ -102,7 +102,7 @@
           <p class="text-xs text-neutral-900/40 mt-4">— 앞으로도 <b class="text-neutral-900/60">그대로 자유롭게</b> 보세요</p>
         </div>
         <div class="bg-gold text-white rounded-2xl shadow-card p-6 relative overflow-hidden">
-          <span class="absolute top-4 right-4 bg-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">완주반</span>
+          <span class="absolute top-4 right-4 bg-white/20 text-white text-[12px] font-bold px-2.5 py-1 rounded-full">완주반</span>
           <p class="font-bold mb-3">완주반</p>
           <ul class="space-y-2.5 text-sm text-paper/90 leading-relaxed">
             <li>✓ 정해진 8주 일정으로 함께 완주</li>
@@ -223,12 +223,12 @@
       grid.innerHTML = COH.cohorts.map(c => {
         const priceHtml = HIDE
           ? '<span class="text-lg font-bold text-neutral-900">수강료 1기 특별가 안내 예정</span>'
-          : `<span class="text-2xl font-bold">${won(c.earlybird||c.price)}</span>` + (c.earlybird?` <span class="text-sm text-neutral-900/40 line-through">${won(c.price)}</span> <span class="text-[11px] font-bold text-rose-500">1기 특별가</span>`:'');
+          : `<span class="text-2xl font-bold">${won(c.earlybird||c.price)}</span>` + (c.earlybird?` <span class="text-sm text-neutral-900/40 line-through">${won(c.price)}</span> <span class="text-[12px] font-bold text-rose-500">1기 특별가</span>`:'');
         const perks = (c.perks||[]).map(p=>`<li class="flex gap-1.5"><span class="text-gold shrink-0">✓</span><span>${esc(p)}</span></li>`).join('');
         return `<div class="bg-white rounded-3xl border border-gold/40 shadow-card p-6 md:p-7">
           <div class="flex items-center gap-2 mb-1.5">
-            <span class="bg-gold text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${esc(c.rank||'모집 중')}</span>
-            <span class="text-[11px] text-neutral-900/45">정원 ${c.seats||30}명 · ${c.weeks||8}주</span>
+            <span class="bg-gold text-white text-[12px] font-bold px-2.5 py-0.5 rounded-full">${esc(c.rank||'모집 중')}</span>
+            <span class="text-[12px] text-neutral-900/45">정원 ${c.seats||30}명 · ${c.weeks||8}주</span>
           </div>
           <h3 class="font-bold text-xl md:text-2xl">${esc(c.title)}</h3>
           <p class="text-neutral-900/55 text-sm mt-1.5">${esc(c.tagline||'')}</p>
@@ -290,6 +290,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

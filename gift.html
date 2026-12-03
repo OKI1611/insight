@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>선물하기 · 후원 좌석 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="당신의 후원이 한 사람의 배움이 됩니다. 형편이 어려운 분께 좌석을 기증하거나, 소중한 사람에게 강의·이용권을 선물하세요." />
@@ -217,7 +217,7 @@
       g.innerHTML = (GIFT.sponsorTiers||[]).map(t =>
         `<button type="button" class="amtBtn border border-ink/15 rounded-xl px-3 py-2.5 text-left transition hover:border-gold" data-amt="${t.amount}" onclick="pickAmt(${t.amount}, this)">
           <span class="block font-bold text-sm">${won(t.amount)}</span>
-          <span class="block text-[11px] text-neutral-900/55 leading-tight mt-0.5">${esc(t.label)}</span>
+          <span class="block text-[12px] text-neutral-900/55 leading-tight mt-0.5">${esc(t.label)}</span>
         </button>`).join('');
     }
     function pickAmt(a, el){
@@ -241,11 +241,11 @@
         return `<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 flex flex-col">
           <div class="flex items-center gap-2">
             <span class="text-2xl">${esc(p.icon||'')}</span>
-            <div><p class="font-bold leading-tight">${esc(p.name||'')}</p>${p.value?`<p class="text-[11px] font-bold text-gold mt-0.5">${esc(p.value)}</p>`:''}</div>
+            <div><p class="font-bold leading-tight">${esc(p.name||'')}</p>${p.value?`<p class="text-[12px] font-bold text-gold mt-0.5">${esc(p.value)}</p>`:''}</div>
           </div>
           ${p.summary?`<p class="text-[12.5px] text-neutral-900/55 mt-2.5 leading-relaxed">${esc(p.summary)}</p>`:''}
           <ul class="text-[13px] text-neutral-900/70 space-y-1.5 mt-3 mb-3 flex-1">${benefits}</ul>
-          ${p.use?`<p class="text-[11.5px] text-neutral-900/55 bg-sand/50 border border-gold/15 rounded-lg px-3 py-2 leading-relaxed"><b class="text-neutral-900/70">사용법 ›</b> ${esc(p.use)}</p>`:''}
+          ${p.use?`<p class="text-[12px] text-neutral-900/55 bg-sand/50 border border-gold/15 rounded-lg px-3 py-2 leading-relaxed"><b class="text-neutral-900/70">사용법 ›</b> ${esc(p.use)}</p>`:''}
         </div>`;
       }).join('');
     }
@@ -280,7 +280,7 @@
                  <p class="text-xs text-neutral-500 mt-0.5">예금주 ${esc(SUP.bank_holder||'')}</p></div>
             <button type="button" onclick="copyGiftAcct()" class="shrink-0 text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:opacity-90" style="background:#00704a">계좌번호 복사</button>
           </div>` : '')
-        + (alt.length ? `<p class="text-[11px] font-bold text-neutral-500 mt-3 mb-2">간편하게 보내기</p><div class="flex flex-wrap gap-2">${alt.join('')}</div>` : '');
+        + (alt.length ? `<p class="text-[12px] font-bold text-neutral-500 mt-3 mb-2">간편하게 보내기</p><div class="flex flex-wrap gap-2">${alt.join('')}</div>` : '');
     }
 
     function setMode(m){
@@ -353,6 +353,6 @@
   </script>
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

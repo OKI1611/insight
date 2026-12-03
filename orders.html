@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>주문·결제 내역 — BIBLY 스토어</title>
   <link rel="manifest" href="/manifest.json" />
@@ -51,7 +51,7 @@
       <div class="ml-auto flex items-center gap-1.5">
         <a href="booklet.html#cart" class="relative inline-flex items-center gap-1.5 bg-gold text-white text-sm font-bold pl-3.5 pr-4 py-2 rounded-full hover:opacity-90 transition">
           <span>장바구니</span>
-          <span id="shCartCount" class="bg-white/20 text-white text-[11px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
+          <span id="shCartCount" class="bg-white/20 text-white text-[12px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
         </a>
       </div>
     </div>
@@ -158,7 +158,7 @@
       if(pass){
         const ok=live(pass);
         rows.push(`<div class="flex items-center gap-3 rounded-2xl border ${ok?'border-gold/30 bg-gold/[0.04]':'border-ink/10 bg-neutral-50'} px-4 py-3">
-          <span class="w-10 h-10 rounded-xl bg-gold text-white flex items-center justify-center font-extrabold text-[11px] shrink-0">PASS</span>
+          <span class="w-10 h-10 rounded-xl bg-gold text-white flex items-center justify-center font-extrabold text-[12px] shrink-0">PASS</span>
           <div class="flex-1 min-w-0"><p class="font-bold text-[15px]">BIBLY 전체 이용권</p>
           <p class="text-xs ${ok?'text-gold':'text-neutral-400'} font-semibold mt-0.5">${ok?(pass.expires_at?fmtD(pass.expires_at)+'까지 이용 가능':'이용 중'):'기간 만료 ('+fmtD(pass.expires_at)+')'} · 모든 책자 열람·PDF 저장</p></div>
           ${ok?'<a href="booklet.html#books" class="obtn pri shrink-0">책자 보기</a>':'<a href="booklet.html#pass" class="obtn sec shrink-0">연장하기</a>'}
@@ -226,7 +226,7 @@
         btns.push(`<a href="mailto:${esc(BIZ.contact_email||'contact@biblynote.com')}?subject=${encodeURIComponent('[주문 문의] '+o.id)}" class="obtn sec">문의하기</a>`);
         return `<article class="bg-white rounded-3xl border border-ink/10 shadow-soft overflow-hidden">
           <div class="flex items-center justify-between gap-3 px-5 pt-4 pb-3 bg-[#fafbfd] border-b border-ink/[0.06]">
-            <div class="min-w-0"><p class="font-bold text-[15px]">${fmtD(o.date)} 주문</p><p class="text-[11.5px] text-neutral-400 truncate">주문번호 ${esc(o.id)}</p></div>
+            <div class="min-w-0"><p class="font-bold text-[15px]">${fmtD(o.date)} 주문</p><p class="text-[12px] text-neutral-400 truncate">주문번호 ${esc(o.id)}</p></div>
             <span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${st[1]}">${st[0]}</span>
           </div>
           <div class="px-5 py-3"><ul>${items}</ul>

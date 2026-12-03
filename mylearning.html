@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261203a"></script>
-  <script src="/section-sidenav.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203b"></script>
+  <script src="/section-sidenav.js?v=20261203a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>내 강의실 — BIBLY 바이블 인사이트</title>
   <meta name="description" content="수강 신청한 강의의 학습 현황과 진도를 한눈에 확인하세요." />
@@ -51,7 +51,7 @@
     .sbItem:hover{background:rgba(0,112,74,.10);color:#171717}
     .sbItem.active{background:#00704a;color:#fff;box-shadow:0 6px 16px -8px rgba(0,112,74,.7)}
     .sbItem.active span{color:#fff}
-    .sbGroup{padding:.35rem .85rem .25rem;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:rgba(21,32,58,.32)}
+    .sbGroup{padding:.35rem .85rem .25rem;font-size:.75rem;font-weight:800;letter-spacing:.12em;color:rgba(21,32,58,.32)}
     @media (max-width:1023px){ .sbItem{width:auto} }
     @media print{
       body *{visibility:hidden!important}
@@ -202,7 +202,7 @@
         <div class="flex items-center justify-between gap-2 mb-1">
           <div class="flex items-center gap-2">
             <h2 class="font-bold text-lg">자유 학습 과정</h2>
-            <span class="text-[11px] font-bold text-neutral-900/45 bg-ink/[0.06] px-2 py-0.5 rounded-full">시험 없이 무료</span>
+            <span class="text-[12px] font-bold text-neutral-900/45 bg-ink/[0.06] px-2 py-0.5 rounded-full">시험 없이 무료</span>
           </div>
           <a href="curriculum.html" class="text-sm text-gold font-semibold hover:underline whitespace-nowrap">+ 과정 추가</a>
         </div>
@@ -223,13 +223,13 @@
       <div id="pointsWidget" class="hidden bg-white rounded-2xl border border-ink/8 shadow-soft p-5 mb-8">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <p class="text-neutral-900/50 text-[11px] font-bold tracking-[0.18em]">미션포인트</p>
+            <p class="text-neutral-900/50 text-[12px] font-bold tracking-[0.18em]">미션포인트</p>
             <p class="text-3xl font-bold mt-1 text-neutral-900"><span id="ptTotal">0</span> <span class="text-base font-semibold text-neutral-900/40">P</span></p>
           </div>
           <span id="ptTier" class="inline-block bg-gold/10 border border-gold/30 text-gold font-bold text-sm px-3 py-1.5 rounded-full shrink-0">씨앗</span>
         </div>
         <div class="mt-3">
-          <div class="flex justify-between text-[11px] text-neutral-900/50 mb-1"><span id="ptNext">다음 등급까지…</span><span id="ptNextPct"></span></div>
+          <div class="flex justify-between text-[12px] text-neutral-900/50 mb-1"><span id="ptNext">다음 등급까지…</span><span id="ptNextPct"></span></div>
           <div class="h-1.5 rounded-full bg-ink/8 overflow-hidden"><div id="ptTierBar" class="h-full bg-gold transition-all" style="width:0%"></div></div>
         </div>
       </div>
@@ -246,12 +246,12 @@
           <p id="diaryStats" class="text-xs text-gold font-semibold text-center mb-3">　</p>
           <div id="diaryWd" class="grid grid-cols-7 gap-1 mb-1"></div>
           <div id="diaryGrid" class="grid grid-cols-7 gap-1"></div>
-          <p class="text-[11px] text-neutral-900/40 mt-3 flex items-center justify-center flex-wrap gap-x-3 gap-y-1">
+          <p class="text-[12px] text-neutral-900/40 mt-3 flex items-center justify-center flex-wrap gap-x-3 gap-y-1">
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-gold inline-block"></span>통독 완료</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-gold/15 border border-gold/30 inline-block"></span>강의 학습</span>
             <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-ink/15 ring-2 ring-gold inline-block"></span>오늘</span>
           </p>
-          <p class="text-[11px] text-neutral-900/40 text-center mt-3">매일 강의 학습·성경 통독을 하면 이 달력에 기록되고 미션포인트가 쌓여요. <a href="bible-plan.html" class="text-gold font-semibold hover:underline">통독표 열기 →</a></p>
+          <p class="text-[12px] text-neutral-900/40 text-center mt-3">매일 강의 학습·성경 통독을 하면 이 달력에 기록되고 미션포인트가 쌓여요. <a href="bible-plan.html" class="text-gold font-semibold hover:underline">통독표 열기 →</a></p>
         </div>
       </div>
 
@@ -288,7 +288,7 @@
             <input id="pfPw2" type="password" placeholder="새 비밀번호 확인" class="w-full border border-ink/15 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#00704a] mb-3" />
             <button onclick="changePassword()" class="w-full border border-ink/20 text-neutral-900 font-semibold rounded-xl py-2.5 hover:bg-ink/5 transition">비밀번호 변경</button>
             <p id="pfPwMsg" class="text-center text-sm min-h-[18px] mt-2"></p>
-            <p class="text-[11px] text-neutral-900/40 mt-2">※ 구글 등 소셜 로그인 계정은 비밀번호 변경이 적용되지 않을 수 있습니다.</p>
+            <p class="text-[12px] text-neutral-900/40 mt-2">※ 구글 등 소셜 로그인 계정은 비밀번호 변경이 적용되지 않을 수 있습니다.</p>
           </div>
         </div>
       </div>
@@ -447,7 +447,7 @@
     function renderDiary(){
       const { y, m } = _diaryYM;
       document.getElementById('diaryLabel').textContent = y+'년 '+(m+1)+'월';
-      document.getElementById('diaryWd').innerHTML = ['일','월','화','수','목','금','토'].map(w=>'<div class="text-[10px] text-neutral-900/30 text-center">'+w+'</div>').join('');
+      document.getElementById('diaryWd').innerHTML = ['일','월','화','수','목','금','토'].map(w=>'<div class="text-[12px] text-neutral-900/30 text-center">'+w+'</div>').join('');
       const firstWd=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate();
       const t=new Date(); const tKey=t.getFullYear()+'-'+t.getMonth()+'-'+t.getDate();
       let cells='', cnt=0; for(let i=0;i<firstWd;i++) cells+='<div></div>';
@@ -460,7 +460,7 @@
         else if(study){ cls='bg-gold/15 text-gold border-gold/30'; mark='•'; }
         else { cls='bg-white border-ink/10 text-neutral-900/45'; mark=dd; }
         if(key===tKey) cls += ' ring-2 ring-gold';
-        cells += '<div class="aspect-square rounded-md border text-[11px] font-bold flex items-center justify-center '+cls+'">'+mark+'</div>';
+        cells += '<div class="aspect-square rounded-md border text-[12px] font-bold flex items-center justify-center '+cls+'">'+mark+'</div>';
       }
       document.getElementById('diaryGrid').innerHTML = cells;
       document.getElementById('diaryStats').textContent = '이번 달 학습 '+cnt+'일';
@@ -533,8 +533,8 @@
       const el = document.getElementById('weekPlan'); if(!el) return;
       let myTier = 0; try{ const { data } = await withTimeout(sb.from('cert_access').select('tier').eq('user_id', user.id).maybeSingle(), 6000); if(data && data.tier) myTier = Number(data.tier)||0; }catch(e){}
       const levelBadge = myTier>0
-        ? '<span class="text-[11px] font-semibold text-gold bg-gold/15 px-2 py-0.5 rounded-full">인증 '+myTier+'급 과정</span>'
-        : '<span class="text-[11px] font-semibold text-neutral-900/55 bg-ink/5 px-2 py-0.5 rounded-full">무료 학습 단계</span>';
+        ? '<span class="text-[12px] font-semibold text-gold bg-gold/15 px-2 py-0.5 rounded-full">인증 '+myTier+'급 과정</span>'
+        : '<span class="text-[12px] font-semibold text-neutral-900/55 bg-ink/5 px-2 py-0.5 rounded-full">무료 학습 단계</span>';
       let cand = [], starter = false;
       (mine||[]).forEach(({lv,ti}) => { (lv.lessons||[]).forEach((l,li)=>{ if(!done.has(ytId(l.youtube))) cand.push({ track: lv.name, title: l.title, gi: starts[ti]+li }); }); });
       if(!cand.length){
@@ -564,8 +564,8 @@
       } else {
         html += '<p class="text-xs text-neutral-900/50 mb-3">'+(starter?'먼저 <b class="text-neutral-900/70">'+esc(week[0].track)+'</b>부터 시작해 보세요. ':'')+'하루 한 강씩, 이번 주 <b class="text-gold">'+week.length+'강</b>에 도전해요. 꾸준함이 실력이 됩니다.</p>';
         html += week.map((c,i)=>'<a href="watch.html?l='+c.gi+'" class="flex items-center gap-3 rounded-xl border border-ink/8 px-3 py-2.5 mb-1.5 hover:border-gold/40 hover:bg-gold/[0.03] transition">'
-          + '<span class="shrink-0 w-8 h-8 rounded-lg bg-gold/12 text-gold text-[11px] font-bold flex items-center justify-center">'+(i+1)+'일</span>'
-          + '<span class="min-w-0 flex-1"><span class="block text-[11px] text-gold/80 font-semibold truncate">'+esc(c.track)+'</span><span class="block text-sm font-medium truncate">'+esc(c.title)+'</span></span>'
+          + '<span class="shrink-0 w-8 h-8 rounded-lg bg-gold/12 text-gold text-[12px] font-bold flex items-center justify-center">'+(i+1)+'일</span>'
+          + '<span class="min-w-0 flex-1"><span class="block text-[12px] text-gold/80 font-semibold truncate">'+esc(c.track)+'</span><span class="block text-sm font-medium truncate">'+esc(c.title)+'</span></span>'
           + '<span class="shrink-0 text-gold text-sm font-semibold">학습 ▷</span></a>').join('');
       }
       html += '</div>';
@@ -649,9 +649,9 @@
           <div class="flex items-center gap-2 mb-2"><span class="text-2xl"></span><h3 class="font-bold text-lg">자유 학습 과정</h3></div>
           <p class="text-sm text-neutral-900/50 mb-4">시험 없이 자유롭게 듣는 무료 과정</p>
           ${ mine.length ? `<div class="flex items-end gap-5 mb-3">
-              <div><p class="text-2xl font-bold text-gold leading-none">${overallPct}%</p><p class="text-[11px] text-neutral-900/45 mt-1">전체 진도</p></div>
-              <div><p class="text-2xl font-bold text-neutral-900/80 leading-none">${mine.length}</p><p class="text-[11px] text-neutral-900/45 mt-1">수강 과정</p></div>
-              <div><p class="text-2xl font-bold text-neutral-900/80 leading-none">${totalDone}<span class="text-sm text-neutral-900/40">/${totalLessons}</span></p><p class="text-[11px] text-neutral-900/45 mt-1">완료 강의</p></div>
+              <div><p class="text-2xl font-bold text-gold leading-none">${overallPct}%</p><p class="text-[12px] text-neutral-900/45 mt-1">전체 진도</p></div>
+              <div><p class="text-2xl font-bold text-neutral-900/80 leading-none">${mine.length}</p><p class="text-[12px] text-neutral-900/45 mt-1">수강 과정</p></div>
+              <div><p class="text-2xl font-bold text-neutral-900/80 leading-none">${totalDone}<span class="text-sm text-neutral-900/40">/${totalLessons}</span></p><p class="text-[12px] text-neutral-900/45 mt-1">완료 강의</p></div>
             </div>
             <div class="h-1.5 rounded-full bg-ink/8 overflow-hidden mb-3"><div class="h-full bg-gold rounded-full" style="width:${overallPct}%"></div></div>`
           : `<p class="text-sm text-neutral-900/55 mb-4 flex-1">아직 수강 중인 과정이 없어요.</p>` }
@@ -682,7 +682,7 @@
           </a>`;
         }).join('');
         const badge = s.finished
-          ? '<span class="shrink-0 bg-gold/15 text-gold text-[11px] font-bold px-2.5 py-1 rounded-full">수료</span>'
+          ? '<span class="shrink-0 bg-gold/15 text-gold text-[12px] font-bold px-2.5 py-1 rounded-full">수료</span>'
           : `<span class="text-sm font-semibold text-gold shrink-0">${pct}%</span>`;
         const bottom = s.finished
           ? `<div class="flex gap-2 mt-1.5 mb-1 mx-1">
@@ -723,10 +723,10 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="bg-gold text-white text-xs font-bold px-2 py-0.5 rounded-full">${esc(rk.rank)}</span>
             <h4 class="font-bold text-lg">${esc(rk.name)}</h4>
-            ${rec?'<span class="ml-auto text-[10px] font-bold text-gold bg-gold/12 px-2 py-0.5 rounded-full">입문 추천</span>':''}
+            ${rec?'<span class="ml-auto text-[12px] font-bold text-gold bg-gold/12 px-2 py-0.5 rounded-full">입문 추천</span>':''}
           </div>
           <p class="text-xs text-neutral-900/50 mb-3">${esc(rk.tagline||'')}</p>
-          <p class="mb-3">${HIDE ? '<span class="text-lg font-bold text-neutral-900">가격 추후 안내</span>' : `<span class="text-2xl font-bold">${won(main)}</span>${rk.earlybird?` <span class="text-sm text-neutral-900/40 line-through">${won(rk.price)}</span> <span class="text-[11px] font-bold text-rose-500">얼리버드</span>`:''}`}</p>
+          <p class="mb-3">${HIDE ? '<span class="text-lg font-bold text-neutral-900">가격 추후 안내</span>' : `<span class="text-2xl font-bold">${won(main)}</span>${rk.earlybird?` <span class="text-sm text-neutral-900/40 line-through">${won(rk.price)}</span> <span class="text-[12px] font-bold text-rose-500">얼리버드</span>`:''}`}</p>
           <ul class="text-xs text-neutral-900/65 space-y-1.5 mb-4 flex-1">${perks}</ul>
           <a href="academy.html" class="block text-center bg-gold text-white text-sm font-semibold py-2.5 rounded-xl hover:opacity-90 transition">등록 신청 →</a>
         </div>`;
@@ -790,11 +790,11 @@
       if(catCert){
         if(userTier > 0){
           catCert.innerHTML = `<button onclick="showCat('cert')" class="w-full h-full text-left bg-gradient-to-br from-ink to-navy text-white rounded-3xl border border-white/25 shadow-soft p-6 hover:shadow-card transition flex flex-col">
-            <div class="flex items-center gap-2 mb-2"><span class="text-2xl"></span><h3 class="font-bold text-lg">${esc(brand)}</h3><span class="ml-auto text-[10px] font-bold text-gold bg-white px-2 py-0.5 rounded-full">인증</span></div>
+            <div class="flex items-center gap-2 mb-2"><span class="text-2xl"></span><h3 class="font-bold text-lg">${esc(brand)}</h3><span class="ml-auto text-[12px] font-bold text-gold bg-white px-2 py-0.5 rounded-full">인증</span></div>
             <p class="text-sm text-paper/70 mb-4">시험으로 검증하고 학점을 쌓는 과정</p>
             <div class="flex items-end gap-5 mb-3">
-              <div><p class="text-2xl font-bold text-white leading-none">${progPct}%</p><p class="text-[11px] text-paper/55 mt-1">시험 통과율</p></div>
-              <div><p class="text-2xl font-bold leading-none">${finishedCourses}</p><p class="text-[11px] text-paper/55 mt-1">수료 과목</p></div>
+              <div><p class="text-2xl font-bold text-white leading-none">${progPct}%</p><p class="text-[12px] text-paper/55 mt-1">시험 통과율</p></div>
+              <div><p class="text-2xl font-bold leading-none">${finishedCourses}</p><p class="text-[12px] text-paper/55 mt-1">수료 과목</p></div>
             </div>
             <div class="h-1.5 rounded-full bg-white/20 overflow-hidden mb-3"><div class="h-full bg-white rounded-full" style="width:${progPct}%"></div></div>
             <p class="text-sm font-semibold text-white mt-auto">상세 보기 →</p>
@@ -802,7 +802,7 @@
         } else {
           const fromP = (PROGRAM.ranks && PROGRAM.ranks[0] && (PROGRAM.ranks[0].earlybird||PROGRAM.ranks[0].price)) || 0;
           catCert.innerHTML = `<button onclick="showCat('cert')" class="w-full h-full text-left bg-gradient-to-br from-ink to-navy text-white rounded-3xl border border-white/25 shadow-soft p-6 hover:shadow-card transition flex flex-col">
-            <div class="flex items-center gap-2 mb-2"><span class="text-2xl"></span><h3 class="font-bold text-lg">${esc(brand)}</h3><span class="ml-auto text-[10px] font-bold text-paper bg-white/15 px-2 py-0.5 rounded-full">유료</span></div>
+            <div class="flex items-center gap-2 mb-2"><span class="text-2xl"></span><h3 class="font-bold text-lg">${esc(brand)}</h3><span class="ml-auto text-[12px] font-bold text-paper bg-white/15 px-2 py-0.5 rounded-full">유료</span></div>
             <p class="text-sm text-paper/70 mb-4 flex-1">시험·요약노트·수료증·학점으로 분별력을 공인받는 인증 과정이에요.</p>
             <p class="text-xs text-paper/60 mb-1">5급 Associate부터 1급 Laureate까지</p>
             <p class="mb-3">${(PROGRAM&&PROGRAM.hidePrice) ? '<span class="text-lg font-bold text-white">가격 추후 안내</span>' : `<span class="text-2xl font-bold text-white">${won(fromP)}</span><span class="text-xs text-paper/55"> 부터</span>`}</p>
@@ -820,7 +820,7 @@
               <span class="bg-gold text-white text-xs font-bold px-2.5 py-1 rounded-full">${esc(rk.rank)}</span>
               <span class="font-bold">${esc(rk.name)}</span>
               <span class="text-xs text-neutral-900/45">${esc(rk.tagline||'')}</span>
-              ${unlocked ? '' : '<span class="ml-auto text-[11px] font-bold text-neutral-900/45 bg-ink/[0.06] px-2 py-0.5 rounded-full">상위 패키지</span>'}
+              ${unlocked ? '' : '<span class="ml-auto text-[12px] font-bold text-neutral-900/45 bg-ink/[0.06] px-2 py-0.5 rounded-full">상위 패키지</span>'}
             </div>`;
           if(!unlocked){
             return `<div class="mb-5">${header}<p class="text-xs text-neutral-900/40 bg-white/60 rounded-xl border border-ink/8 px-4 py-3">«${esc(rk.name)}» 패키지를 등록하면 열려요. <a href="academy.html" class="text-gold font-semibold">패키지 보기 →</a></p></div>`;
@@ -861,7 +861,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xl"></span>
               <h2 class="font-bold text-lg">${esc(brand)}</h2>
-              <span class="ml-auto shrink-0 text-[11px] font-bold text-neutral-900 bg-gold px-2.5 py-1 rounded-full">인증 과정</span>
+              <span class="ml-auto shrink-0 text-[12px] font-bold text-neutral-900 bg-gold px-2.5 py-1 rounded-full">인증 과정</span>
             </div>
             <p class="text-sm text-paper/70 mt-2 leading-relaxed">${esc(PROGRAM.intro||'')}</p>
           </div>
@@ -927,8 +927,8 @@
         const priv = (p.is_private||board==='counsel') ? '' : '';
         return `<a href="community.html?board=${board}#post-${p.id}" class="block bg-white rounded-2xl border border-ink/8 shadow-soft px-4 py-3 hover:border-gold/40 transition">
           <div class="flex items-center gap-2 mb-1">
-            <span class="text-[11px] font-bold text-gold">${boardLabelKo(board)}</span>
-            <span class="text-[11px] text-neutral-900/35 ml-auto">${fmtDate(p.created_at)}</span>
+            <span class="text-[12px] font-bold text-gold">${boardLabelKo(board)}</span>
+            <span class="text-[12px] text-neutral-900/35 ml-auto">${fmtDate(p.created_at)}</span>
           </div>
           <p class="text-sm text-neutral-900/80 truncate">${esc(priv)}${esc(excerpt)}</p>
         </a>`;
@@ -955,11 +955,11 @@
         <div class="bg-gradient-to-br from-white to-[#ffffff] text-neutral-900 px-7 py-8">
           <div class="border-2 border-gold/40 rounded-2xl px-6 py-9 text-center">
             ${window.__earnedTier>0?`<div class="flex justify-center mb-3">${rankSeal(window.__earnedTier,42,true)}</div>`:''}
-            <p class="text-gold tracking-[0.34em] text-[11px] font-bold mb-1">CERTIFICATE OF COMPLETION</p>
+            <p class="text-gold tracking-[0.34em] text-[12px] font-bold mb-1">CERTIFICATE OF COMPLETION</p>
             <p class="text-neutral-900/45 text-xs tracking-[0.3em] mb-7">수　료　증</p>
             <p class="text-neutral-900/50 text-xs mb-1">학습자</p>
             <p class="text-2xl font-bold mb-1" style="font-family:'Noto Serif KR',serif">${esc(uname)}</p>
-            ${window.__earnedTier>0?`<p class="text-gold text-[11px] font-semibold mb-6">아카데미 ${esc(((((window.PROGRAM)||PROGRAM||{}).ranks||[]).find(r=>r.tier===window.__earnedTier)||{}).name||'')} 급수</p>`:'<div class="mb-6"></div>'}
+            ${window.__earnedTier>0?`<p class="text-gold text-[12px] font-semibold mb-6">아카데미 ${esc(((((window.PROGRAM)||PROGRAM||{}).ranks||[]).find(r=>r.tier===window.__earnedTier)||{}).name||'')} 급수</p>`:'<div class="mb-6"></div>'}
             <p class="text-neutral-900/65 text-[13px] leading-relaxed mb-7">위 학습자는 BIBLY 바이블 인사이트의 아래 과정을<br/>성실히 이수하였기에 이 증서를 드립니다.</p>
             <p class="text-neutral-900/45 text-xs mb-1">이수 과정</p>
             <p class="text-gold font-bold text-lg leading-snug mb-7 px-2">${esc(name)}</p>
@@ -967,7 +967,7 @@
             <div class="mt-7 pt-5 border-t border-ink/10">
               <p class="font-bold tracking-tight">BIBLY<span class="text-gold">.</span> 바이블 인사이트</p>
               <p class="text-neutral-900/45 text-xs mt-0.5">대표강사　오광일</p>
-              <p class="text-neutral-900/30 text-[10px] mt-3">증서번호 ${certNo}</p>
+              <p class="text-neutral-900/30 text-[12px] mt-3">증서번호 ${certNo}</p>
             </div>
           </div>
         </div>`;
@@ -1027,12 +1027,12 @@
       if(earnedTier===0){ headline='아직 취득한 급수가 없어요'; sub = ranks[0] ? `<b>${esc(ranks[0].name)}</b> 과목의 시험을 모두 통과하면 첫 급수 휘장을 얻어요.` : ''; }
       else if(!nextRank){ headline=`${esc(earned.name)} <span class="text-neutral-900/45 text-sm font-semibold">${esc(earned.rank)}</span>`; sub='최고 급수까지 모두 달성하셨어요! 자랑스러운 분별의 사람입니다.'; }
       else { headline=`${esc(earned.name)} <span class="text-neutral-900/45 text-sm font-semibold">${esc(earned.rank)}</span>`; sub=`다음 급수 <b style="color:${nextRank.color||'#00704a'}">${esc(nextRank.name)}</b>까지 <b>${nextRemain}과목</b> 남았어요.`; }
-      const ladder = ranks.map(r=>`<div class="flex flex-col items-center gap-1">${rankSeal(r.tier,30,r.tier<=earnedTier)}<span class="text-[8.5px] font-bold ${r.tier<=earnedTier?'text-neutral-900/70':'text-neutral-900/30'}">${esc(r.name)}</span></div>`).join('<span class="text-neutral-900/15 self-start mt-3 text-xs">·</span>');
+      const ladder = ranks.map(r=>`<div class="flex flex-col items-center gap-1">${rankSeal(r.tier,30,r.tier<=earnedTier)}<span class="text-[12px] font-bold ${r.tier<=earnedTier?'text-neutral-900/70':'text-neutral-900/30'}">${esc(r.name)}</span></div>`).join('<span class="text-neutral-900/15 self-start mt-3 text-xs">·</span>');
       el.innerHTML=`<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 mb-6">
         <div class="flex items-center gap-4">
           ${rankSeal(earnedTier||1, 60, earnedTier>0)}
           <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold tracking-[0.18em] mb-1" style="color:${earned?(earned.color||'#00704a'):'#b0a48f'}">MY RANK · 내 급수</p>
+            <p class="text-[12px] font-bold tracking-[0.18em] mb-1" style="color:${earned?(earned.color||'#00704a'):'#b0a48f'}">MY RANK · 내 급수</p>
             <p class="font-bold text-lg leading-tight">${headline}</p>
             <p class="text-xs text-neutral-900/55 mt-1 leading-relaxed">${sub}</p>
             ${earnedTier>0?`<button onclick="shareRank()" class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#00704a] hover:underline">내 급수 자랑하기</button>`:''}
@@ -1092,7 +1092,7 @@
         return `<div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5 mb-4">
           <div class="flex items-start justify-between gap-3 flex-wrap">
             <div><p class="font-bold text-[15px]">${esc(t)}</p><p class="text-[12.5px] text-neutral-900/50 mt-0.5">${esc(r.track||'')} · 제출 ${new Date(r.submitted_at).toLocaleDateString('ko')}</p></div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${st[1]}">${st[0]}</span>
+            <span class="text-[12px] font-bold px-2.5 py-1 rounded-full ${st[1]}">${st[0]}</span>
           </div>
           <div class="mt-3 border border-ink/8 rounded-xl px-4 py-3 bg-neutral-50/60 text-[13.5px] text-neutral-900/80 leading-relaxed whitespace-pre-wrap">${esc((r.body||'').slice(0,600))}${(r.body||'').length>600?'…':''}</div>
           ${r.image_url?`<a href="${esc(r.image_url)}" target="_blank" class="inline-block mt-2 text-gold text-[12px] font-semibold hover:underline">📎 첨부 사진</a>`:''}
@@ -1198,6 +1198,6 @@
   })();
   </script>
   <script src="/access.js?v=1"></script>
-  <script src="auth-header.js?v=20261021a"></script>
+  <script src="auth-header.js?v=20261203a"></script>
 </body>
 </html>

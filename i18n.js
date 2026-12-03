@@ -36,7 +36,7 @@
   var DONE_LANG = { es: ['guide', 'welcome'], ja: ['guide', 'welcome'], zh: ['guide', 'welcome'], en: ['academy', 'app', 'bible-plan', 'bible', 'booklet', 'books', 'booktalk-program', 'cohort', 'consult', 'counsel', 'curriculum-guide', 'curriculum', 'event', 'exam', 'find', 'founding', 'gift', 'guide', 'kjv-preface', 'level', 'mylearning', 'orders', 'pay-fail', 'pay-success', 'privacy', 'qna-write', 'request', 'reset', 'search', 'seminar', 'start', 'store-help', 'terms', 'translation', 'welcome', 'app-menu:search', 'app-menu:academy', 'app-menu:store', 'app-menu:books'] };
   // 강의 목록(제목·요약·과목명) 사전 i18n/course.json 을 함께 불러오는 페이지
   var COURSE_PAGES = ['app', 'index', 'curriculum', 'curriculum-guide', 'watch', 'find', 'search', 'mylearning', 'level', 'welcome', 'app-menu', 'academy', 'exam', 'booklet', 'cohort'];
-  var VER = '20261202a';
+  var VER = '20261203a';
 
   function valid(c){ for(var i=0;i<LANGS.length;i++) if(LANGS[i].c===c) return LANGS[i]; return null; }
   var lang = 'ko';
@@ -59,7 +59,7 @@
     var css = '#biblyLangBtn{display:inline-flex;align-items:center;gap:.4rem;height:30px;padding:0 .7rem 0 .55rem;border-radius:999px;border:0;background:#fff;color:#182c54;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 2px #ffd76a,0 4px 14px -4px rgba(0,0,0,.45);font-family:Pretendard,system-ui,sans-serif;line-height:1}'
       + '#biblyLangBtn:hover{background:#fffbea}'
       + '#biblyLangBtn .gl{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#00704a;color:#fff}'
-      + '#biblyLangBtn .lt{font-size:10.5px;font-weight:700;color:#00704a;border-left:1px solid rgba(24,44,84,.18);padding-left:.4rem;letter-spacing:.02em}'
+      + '#biblyLangBtn .lt{font-size:12px;font-weight:700;color:#00704a;border-left:1px solid rgba(24,44,84,.18);padding-left:.4rem;letter-spacing:.02em}'
       + '#biblyLangBtn.nudge{animation:biblyLangPulse 2.2s ease-in-out infinite}'
       + '#biblyLangBtn.cp{height:32px;padding:0 .55rem 0 .4rem;gap:.3rem;font-size:12px}'
       + '#biblyLangBtn.cp .gl{width:22px;height:22px}'
@@ -69,7 +69,7 @@
       + '#biblyLangMenu button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:44px;padding:0 .75rem;border-radius:10px;font-size:15px;color:#1f2937;text-align:left;background:none;border:0;cursor:pointer}'
       + '#biblyLangMenu button:hover{background:#eaf0f8}'
       + '#biblyLangMenu button[aria-current="true"]{background:#e6f2ec;color:#00704a;font-weight:800}'
-      + '#biblyLangMenu b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:6px;background:#182c54;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}'
+      + '#biblyLangMenu b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:6px;background:#182c54;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}'
       + '#biblyLangNote{background:#fff8e6;border-bottom:1px solid #f0d58a;color:#4a3b10;font-size:13px;line-height:1.5;padding:.5rem 1rem;text-align:center;font-family:Pretendard,system-ui,sans-serif}'
       + '#biblyLangNote button{margin-left:.6rem;font-weight:800;color:#00704a;background:none;border:0;cursor:pointer;min-height:32px}'
       // 앱: 남색 상단바 아래에 붙는 얇은 띠(상태바와 상단바 사이에 끼면 상단이 뿌옇게 보인다)
