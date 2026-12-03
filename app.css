@@ -253,6 +253,13 @@ html.app #dashView .bg-gradient-to-br{ background:var(--ap-navy) !important; }
 html.app .ap-h{ font-size:17px; }
 html.app .ap-sub{ font-size:13px; color:var(--ap-sub); }
 html.app #biblyFab > div:last-child button{ min-height:48px; }
+/* 질문 단추 모양을 직접 지정 — 앱 메뉴 화면(app-menu)은 공용 스타일(tailwind)을 불러오지 않아 네모난 기본 단추로 보였다(2026-12-03) */
+html.app #biblyFab > div:last-child button:last-child{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:9999px; background:#0b7d53; color:#fff; font-weight:700; padding:0; box-shadow:0 10px 25px -5px rgba(0,0,0,.25); font-family:inherit; }
+html.app #biblyFab > div:last-child button:last-child > span:first-of-type{ display:none; }
+html.app #biblyFab > div:last-child button:last-child > span:last-of-type{ display:inline; }
+/* 앱 강의 화면: 웹용 이전/다음 단추 칸(앱에선 숨김)이 빈 줄을 만들지 않게 */
+html.app main > section > .mt-5.flex{ flex-direction:row !important; }
+html.app main > section > .mt-5.flex > div:last-child:not(:first-child){ display:none; }
 /* 강의 탭 목록: 행 높이·글자 키움, 완료는 ✓ + '완료' 글자 */
 .apPick{ padding:14px 14px; min-height:56px; }
 .apPickName{ font-size:16px; }
@@ -306,8 +313,8 @@ html.app #learnTabs, html.app #panel-info, html.app #noteTocBox{ display:none !i
 html.app main > section > .mt-5.flex{ margin-top:12px !important; align-items:flex-start; }
 html.app main > section > .mt-5.flex > div:first-child{ display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1; }
 html.app #lessonTitle{ font-size:16.5px !important; line-height:1.4; flex:1; min-width:0; }
-#appShareBtn{ order:2; flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--ap-line); background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ap-text); }
-#appShareBtn svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#appShareBtn, #appSrchBtn{ order:2; flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--ap-line); background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ap-text); }
+#appShareBtn svg, #appSrchBtn svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 html.app #learnBar{ margin-top:10px !important; padding:10px 12px !important; border-radius:14px !important; font-size:14px; }
 html.app #learnBar button, html.app #learnBar a{ min-height:40px; }
 html.app #finishPrompt button{ min-height:48px; font-size:14.5px; }

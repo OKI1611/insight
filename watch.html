@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261107a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261202a"></script>
+  <script src="/site-header.js?v=20261203a"></script>
   <script src="/pager.js?v=1"></script>
   <script src="/section-sidenav.js?v=20261202a"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
@@ -96,23 +96,23 @@
         <div id="player" class="aspect-video bg-navy rounded-2xl overflow-hidden shadow-soft"></div>
         <span id="wmark" class="pointer-events-none absolute top-2 right-3 text-[12px] font-semibold text-white/35 select-none" style="text-shadow:0 1px 3px rgba(0,0,0,.5)">오광일의 인사이트 브리핑</span>
       </div>
-      <p class="app-hide text-[12.5px] text-neutral-900/45 mt-2 flex items-center gap-1.5 leading-snug">본 강의 영상의 <b class="text-neutral-900/60">무단 다운로드·화면 녹화·재배포를 금합니다.</b> © 오광일의 인사이트 브리핑</p>
+      <p class="app-hide text-[12.5px] text-neutral-900/45 mt-2 leading-snug">본 강의 영상의 <b class="text-neutral-900/60">무단 다운로드·화면 녹화·재배포를 금합니다.</b> © 오광일의 인사이트 브리핑</p>
 
       <!-- 영상 시청 후 마무리 안내(영상이 끝나면 자동으로 진단평가·핵심요약이 열립니다) -->
       <div id="finishPrompt" class="mt-3" style="display:none">
         <button onclick="revealPostLesson(true)" class="w-full flex items-center justify-center gap-2 bg-sky border border-ink/10 text-neutral-900/75 font-semibold text-sm py-3 rounded-2xl hover:bg-sand transition">영상을 다 보셨나요? <span class="text-gold">진단평가 풀고 핵심요약 확인하기 →</span></button>
       </div>
 
-      <div class="mt-5 flex items-start justify-between gap-4">
-        <div>
+      <div class="mt-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+        <div class="min-w-0">
           <nav id="crumb" aria-label="현재 위치" class="text-[12.5px] text-neutral-900/45 mb-1.5 flex flex-wrap items-center"></nav>
           <div id="lessonBadge" class="mb-2"></div>
           <h2 id="lessonTitle" class="text-lg md:text-xl font-bold leading-snug"></h2>
           <div id="lessonTags" class="mt-2.5 flex flex-wrap gap-1.5"></div>
         </div>
-        <div class="flex gap-2 shrink-0">
-          <button id="prevBtn" onclick="prev()" class="border border-ink/15 rounded-full px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-30 disabled:cursor-not-allowed">← 이전</button>
-          <button id="nextBtn" onclick="next()" class="bg-gold text-white rounded-full px-4 py-2 text-sm hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed">다음 →</button>
+        <div class="flex gap-2 sm:shrink-0">
+          <button id="prevBtn" onclick="prev()" class="flex-1 sm:flex-none border border-ink/15 rounded-full px-4 py-3 sm:py-2 text-sm hover:bg-ink/5 disabled:opacity-30 disabled:cursor-not-allowed">← 이전</button>
+          <button id="nextBtn" onclick="next()" class="flex-1 sm:flex-none bg-gold text-white rounded-full px-4 py-3 sm:py-2 text-sm hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed">다음 →</button>
         </div>
       </div>
 
@@ -1510,7 +1510,7 @@
 
   <!-- ===== 말씀 검색 드로어 (강의 중 사전·성경구절 바로 검색) ===== -->
   <button id="srchTab" onclick="srchOpen()" aria-label="말씀 검색 열기"
-    class="fixed right-0 top-[40%] z-40 bg-gold text-white shadow-[0_6px_22px_-6px_rgba(0,112,74,.85)] rounded-l-2xl px-2.5 py-3.5 flex flex-col items-center gap-1 hover:opacity-95 transition">
+    class="fixed right-0 top-[40%] z-40 bg-gold text-white shadow-[0_6px_22px_-6px_rgba(0,112,74,.85)] rounded-l-2xl px-2.5 py-3.5 hidden md:flex flex-col items-center gap-1 hover:opacity-95 transition">
     <span class="text-lg leading-none"></span>
     <span class="text-[12px] font-bold leading-tight text-center">말씀<br>검색</span>
   </button>
@@ -1709,6 +1709,12 @@
         sh.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v8h14v-8"/></svg>';
         sh.addEventListener('click', function(e){ if(navigator.share && window.shareNative) shareNative(); else if(window.toggleShareMenu) toggleShareMenu(e); });
         tt.parentNode.insertBefore(sh, tt);
+        if(window.srchOpen && !$('appSrchBtn')){
+          var sb = document.createElement('button'); sb.type = 'button'; sb.id = 'appSrchBtn'; sb.setAttribute('aria-label', '말씀 검색(사전·성경)');
+          sb.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+          sb.addEventListener('click', function(){ window.srchOpen(); });
+          tt.parentNode.insertBefore(sb, sh);
+        }
       }
       bar.addEventListener('click', function(e){
         var b = e.target.closest('button'); if(!b) return;
