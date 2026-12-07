@@ -1,0 +1,86 @@
+# 바이블 인사이트 아이폰 앱 빌드 (Mac 없이 GitHub 의 macOS 서버에서 빌드)
+#  - ios/ 를 고쳐 push 하면: 컴파일 확인(시뮬레이터 빌드, 서명 없음)
+#  - Actions 탭 → 「iOS app」 → Run workflow → upload 체크: 서명해서 App Store Connect(TestFlight)에 업로드
+#    필요한 저장소 Secrets(사용자가 직접 입력): APPLE_TEAM_ID · ASC_KEY_ID · ASC_ISSUER_ID · ASC_KEY_P8
+name: iOS app
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: '서명해서 App Store Connect(TestFlight)에 올리기'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 프로젝트 만들기 (XcodeGen)
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+
+      - name: 컴파일 확인 (시뮬레이터, 서명 없음)
+        if: ${{ !inputs.upload }}
+        run: |
+          set -o pipefail
+          xcodebuild -project BiblyInsight.xcodeproj -scheme BiblyInsight \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 60
+
+      - name: 서명·보관(Archive)·App Store Connect 업로드
+        if: ${{ inputs.upload }}
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -eo pipefail
+          for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!v}" ]; then echo "::error::저장소 Secret $v 가 비어 있습니다"; exit 1; fi
+          done
+          KEY_DIR="$RUNNER_TEMP/keys"; mkdir -p "$KEY_DIR"
+          KEY_PATH="$KEY_DIR/AuthKey_$ASC_KEY_ID.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
+          BUILD_NO=$(( 100 + GITHUB_RUN_NUMBER ))
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY_PATH -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+
+          xcodebuild -project BiblyInsight.xcodeproj -scheme BiblyInsight -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Bibly.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD_NO" \
+            $AUTH archive | tail -n 60
+
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Bibly.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \
+            $AUTH | tail -n 60
+          echo "업로드 완료 — 빌드 번호 $BUILD_NO. App Store Connect → TestFlight 에서 10~30분 뒤 처리 완료가 보입니다."
+          rm -f "$KEY_PATH"

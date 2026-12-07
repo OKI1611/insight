@@ -1,0 +1,37 @@
+# XcodeGen 설정 — Mac 이 없어도 GitHub Actions(macOS)에서 이 파일로 Xcode 프로젝트를 만들어 빌드한다.
+name: BiblyInsight
+options:
+  bundleIdPrefix: com.biblynote
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ko
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  BiblyInsight:
+    type: application
+    platform: iOS
+    sources:
+      - path: BiblyInsight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.biblynote.app
+        PRODUCT_NAME: BiblyInsight
+        INFOPLIST_FILE: BiblyInsight/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+schemes:
+  BiblyInsight:
+    build:
+      targets:
+        BiblyInsight: all
+    run:
+      config: Debug
+    archive:
+      config: Release
