@@ -1,7 +1,7 @@
 // Cloudflare Worker — 정적 자산(사이트) 서빙 + 결제 API(/api/pay/*)
 // 정적 자산은 [assets] 바인딩(env.ASSETS)이 처리하고, 이 Worker는 /api/pay/* 만 담당한다.
 // 필수 환경변수(Worker Settings → Variables and secrets): SUPABASE_SERVICE_KEY (필수), TOSS_SECRET_KEY (실결제 시)
-import { notifyQna, sweepQna, kakaoAdmin, kakaoCallback } from './notify.js';
+import { notifyQna, sweepQna, kakaoAdmin, kakaoCallback, notifyReport } from './notify.js';
 import { pushKey, pushSubscribe, pushUnsubscribe, pushAdmin, pushSweep } from './push.js';
 const SUPABASE_URL = 'https://bmxkndkwefdgsomlznoo.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
@@ -649,6 +649,9 @@ export default {
     const p = url.pathname;
     if (p === '/api/account/delete' && request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Authorization,Content-Type' } });
     if (p === '/api/account/delete' && request.method === 'POST') return accountDelete(request, env);
+    // 게시물·댓글 신고(앱스토어 지침 1.2) → 강사 카카오톡·메일 (worker/notify.js)
+    if (p === '/api/report' && request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' } });
+    if (p === '/api/report' && request.method === 'POST') return notifyReport(request, env);
     if (p === '/api/yt/stats') return ytStats(env);
     if (p === '/api/lead' && request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' } });
     if (p === '/api/lead' && request.method === 'POST') return leadCreate(request, env);

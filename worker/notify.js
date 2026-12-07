@@ -168,3 +168,41 @@ export async function kakaoCallback(request, env, url) {
     return page('카카오톡 연결 완료', '카카오톡 「나와의 채팅」에 확인 메시지를 보냈습니다. 이제 새 질문이 올라오면 그곳으로 알림이 갑니다.', true);
   } catch (e) { return page('연결에 실패했어요', e.message, false); }
 }
+
+// ── 게시물·댓글 신고(2026-12-07, 앱스토어 지침 1.2 대비) ──────────────────────
+//   화면(ugc-guard.js)이 POST /api/report {table, id, reason, page} → 서버가 글을 직접 확인한 뒤
+//   notify_kv 에 'report:<표>:<id>' 로 누적 기록하고, 처음 신고된 글이면 강사 카카오톡 + contact@ 메일로 알린다.
+//   같은 글을 여러 번 신고해도 알림은 한 번(횟수·사유만 누적) — 신고 남발로 알림이 쏟아지지 않게.
+const REPORT_TABLES = { community_posts: 1, community_comments: 1, qna_comments: 1, lecture_questions: 1, lecture_replies: 1,
+  column_comments: 1, resource_comments: 1, preacher_comments: 1, meditation_comments: 1 };
+export async function notifyReport(request, env) {
+  if (!env.SUPABASE_SERVICE_KEY) return json({ ok: false, reason: 'not-configured' });
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const table = String(b.table || ''), id = String(b.id || '');
+  const reason = String(b.reason || '기타').replace(/[\r\n]+/g, ' ').slice(0, 40), pageUrl = String(b.page || '').slice(0, 300);
+  if (!REPORT_TABLES[table] || !/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, reason: 'bad' }, 400);
+  const r = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?select=id,author_name,content&id=eq.' + id, { headers: sbH(env) });
+  const row = r.ok ? (await r.json())[0] : null;
+  if (!row) return json({ ok: false, reason: 'not-found' }, 404);
+  const key = 'report:' + table + ':' + id, now = new Date().toISOString();
+  let prev = null; try { prev = JSON.parse((await kvGet(env, key)) || 'null'); } catch (e) {}
+  const rec = { n: ((prev && prev.n) || 0) + 1, first: (prev && prev.first) || now, last: now,
+    reasons: ((prev && prev.reasons) || []).concat(reason).slice(-10), author: row.author_name || '', page: pageUrl };
+  await kvSet(env, key, JSON.stringify(rec));
+  if (prev) return json({ ok: true });
+  let list = []; try { list = JSON.parse((await kvGet(env, 'report:index')) || '[]'); } catch (e) {}
+  list.unshift(key); await kvSet(env, 'report:index', JSON.stringify(list.slice(0, 300)));
+  const link = /^https:\/\/(www\.)?biblynote\.com\//.test(pageUrl) ? pageUrl : 'https://www.biblynote.com/admin';
+  const body = plain(row.content);
+  const text = '🚩 게시물 신고 (' + reason + ')\n' + (row.author_name || '회원') + ' 님의 글\n\n' + body.slice(0, 120) + (body.length > 120 ? '…' : '');
+  if (env.KAKAO_REST_KEY && (await kvGet(env, 'kakao_refresh'))) { try { await memo(env, text, link, '신고된 글 보기'); } catch (e) {} }
+  if (env.RESEND_API_KEY) {
+    try {
+      await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: env.RESEND_FROM || 'BIBLY 바이블 인사이트 <news@biblynote.com>', to: ['contact@biblynote.com'],
+          subject: '[신고] ' + reason + ' — ' + (row.author_name || '회원') + ' 님의 글',
+          html: '<p>' + esc(text).replace(/\n/g, '<br>') + '</p><p><a href="' + esc(link) + '">' + esc(link) + '</a></p><p style="color:#888">표: ' + table + ' · id: ' + id + ' · 24시간 안에 확인해 삭제 여부를 정해 주세요.</p>' }) });
+    } catch (e) {}
+  }
+  return json({ ok: true });
+}

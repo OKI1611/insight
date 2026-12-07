@@ -90,6 +90,8 @@
       sweep();
       try{ new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true }); }catch(e){}
     }
+    /* 회원 글·댓글 「신고·차단」(앱스토어 지침 1.2) — 아이폰 앱에서만 */
+    try{ var ug = document.createElement('script'); ug.src = '/ugc-guard.js?v=20261207a'; ug.async = false; (document.head || document.documentElement).appendChild(ug); }catch(e){}
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     return false;
   }
