@@ -12,6 +12,8 @@
   var AK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
   var TABLES = { community_posts: 1, community_comments: 1, qna_comments: 1, lecture_questions: 1, lecture_replies: 1,
     column_comments: 1, resource_comments: 1, preacher_comments: 1, meditation_comments: 1 };
+  var AUTH = { community_posts: 'author_id', community_comments: 'author_id' };   // 나머지 표는 user_id
+  var STAFF = /^(오광일|관리자|강사)$/;
   var KB = 'bibly_blocked_users', KH = 'bibly_hidden_items';
   function load(k){ try{ return JSON.parse(localStorage.getItem(k) || '{}') || {}; }catch(e){ return {}; } }
   function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -37,12 +39,43 @@
     res.data.forEach(function(r){
       if(!r || !r.id || r.content == null) return;
       var a = authorOf(r);
-      if(!a || a === me || r.is_admin || r.is_instructor) return;
+      if(!a || a === me || r.is_admin || r.is_instructor || STAFF.test(String(r.author_name || '').trim())) return;
       var snip = norm(plain(r.content).replace(/^\s*\[[^\]]{1,20}\]\s*/, '')).slice(0, 18);
       if(snip.length < 4) return;
       rows[table + ':' + r.id] = { table: table, id: r.id, author: a, name: r.author_name || '회원', snip: snip };
     });
     schedule();
+  }
+  /* 앱 화면들은 Supabase 라이브러리 없이 fetch 로 REST 를 직접 부른다 → fetch 를 감싸서
+     (a) 고른 열(select=)에 id·글쓴이 열이 없으면 덧붙이고 (b) 응답에서 차단·숨김 행을 뺀다 */
+  var REST = SB + '/rest/v1/', ofetch = window.fetch;
+  if(ofetch && !ofetch.__ugc){
+    var wrapped = function(input, init){
+      try{
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var method = String((init && init.method) || (input && typeof input !== 'string' && input.method) || 'GET').toUpperCase();
+        var m = method === 'GET' && url.indexOf(REST) === 0 && url.slice(REST.length).match(/^([a-z_]+)(\?|$)/);
+        if(m && TABLES[m[1]]){
+          var t = m[1], u = new URL(url), sel = u.searchParams.get('select');
+          if(sel && sel.indexOf('*') < 0 && sel.indexOf('(') < 0){
+            var cols = sel.split(','), add = ['id', AUTH[t] || 'user_id'].filter(function(c){ return cols.indexOf(c) < 0; });
+            if(add.length){ u.searchParams.set('select', sel + ',' + add.join(',')); url = u.toString();
+              input = typeof input === 'string' ? url : new Request(url, input); }
+          }
+          return ofetch.call(window, input, init).then(function(res){
+            if(!res.ok) return res;
+            return res.clone().json().then(function(data){
+              if(!Array.isArray(data)) return res;
+              var box = { data: data }; take(t, box);
+              var h = new Headers(res.headers); h.delete('content-length'); h.delete('content-encoding');
+              return new Response(JSON.stringify(box.data), { status: res.status, statusText: res.statusText, headers: h });
+            }).catch(function(){ return res; });
+          });
+        }
+      }catch(e){}
+      return ofetch.apply(window, arguments);
+    };
+    wrapped.__ugc = true; window.fetch = wrapped;
   }
   function patch(){
     var lib = window.supabase;
