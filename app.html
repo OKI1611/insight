@@ -279,6 +279,7 @@
 
     // 대표 배너: 4초마다 넘김 · 손으로 넘기면 그 자리에서 이어감 · 멈춤 단추 · 움직임 줄이기 설정이면 자동 넘김 없음
     (function(){
+      if(window.BIBLY_IOS) $('heroTr').querySelectorAll('a[href*="academy"]').forEach(e => e.remove());   /* iOS 앱: 유료 과정 배너 빼고 셈 */
       const tr = $('heroTr'), n = tr.children.length; $('heroN').textContent = n;
       let paused = false; try{ paused = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
       const idx = () => Math.round(tr.scrollLeft / tr.clientWidth);
