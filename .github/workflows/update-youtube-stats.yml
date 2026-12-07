@@ -4,7 +4,9 @@ name: Update YouTube stats
 # content/site.json 을 갱신·커밋한다. 커밋되면 Cloudflare 가 자동 배포 → 사이트 수치 갱신.
 on:
   schedule:
-    - cron: '0 21,3,9,15 * * *'   # 6시간마다 (KST 06·12·18·24시) — 구독자 반영 체감 속도 개선(2026-10-19)
+    # 매시 23분 — 6시간 간격(정각)일 땐 GitHub 가 예약 실행을 자주 건너뛰어 하루 2번꼴로만 돌았고,
+    # 구독자 수가 반나절 넘게 뒤처졌다(2026-12-07). 바뀐 게 없으면 커밋하지 않으므로 배포도 일어나지 않는다.
+    - cron: '23 * * * *'
   workflow_dispatch: {}     # 필요하면 수동으로도 실행 가능
 
 permissions:
