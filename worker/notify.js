@@ -73,7 +73,7 @@ function plain(h) {
 
 // 글 하나를 처음일 때만 보낸다
 async function sendForPost(env, post, origin) {
-  if (!post || post.board !== 'qna') return 'skip';
+  if (!post || (post.board !== 'qna' && post.board !== 'ask')) return 'skip';   // 질문방 + 무엇이든 물어보세요(2026-12-07)
   if (/^\s*\[공지\]/.test(plain(post.content))) return 'skip';   // 강사가 올린 공지는 알리지 않는다
   // 기록부터 넣는다(동시에 두 번 불려도 한 번만) — 이미 있으면 0행
   const ins = await fetch(SUPABASE_URL + '/rest/v1/notify_log?on_conflict=post_id', {
@@ -84,8 +84,9 @@ async function sendForPost(env, post, origin) {
   const rows = await ins.json().catch(() => []);
   if (!rows.length) return 'dup';
   const body = plain(post.content);
-  const text = '📮 질문방 새 질문\n' + (post.author_name || '회원') + ' 님\n\n' + body.slice(0, 150) + (body.length > 150 ? '…' : '');
-  try { await memo(env, text, origin + '/qna-board?post=' + encodeURIComponent(post.id), '질문 보러 가기'); return 'sent'; }
+  const ask = post.board === 'ask';
+  const text = (ask ? '🙋 무엇이든 물어보세요 새 글\n' : '📮 질문방 새 질문\n') + (post.author_name || '회원') + ' 님\n\n' + body.slice(0, 150) + (body.length > 150 ? '…' : '');
+  try { await memo(env, text, origin + (ask ? '/ask?post=' : '/qna-board?post=') + encodeURIComponent(post.id), ask ? '글 보러 가기' : '질문 보러 가기'); return 'sent'; }
   catch (e) {   // 실패하면 기록을 지워 다음 크론이 다시 시도하게
     await fetch(SUPABASE_URL + '/rest/v1/notify_log?post_id=eq.' + encodeURIComponent(post.id), { method: 'DELETE', headers: sbH(env) }).catch(() => {});
     return 'error: ' + e.message;
@@ -110,7 +111,7 @@ export async function sweepQna(env) {
   if (!env.SUPABASE_SERVICE_KEY || !env.KAKAO_REST_KEY) return;
   if (!(await kvGet(env, 'kakao_refresh'))) return;
   const since = new Date(Date.now() - 2 * 3600000).toISOString();
-  const r = await fetch(SUPABASE_URL + '/rest/v1/community_posts?select=id,board,author_name,content,created_at&board=eq.qna&created_at=gte.' + since + '&order=created_at.asc&limit=10', { headers: sbH(env) });
+  const r = await fetch(SUPABASE_URL + '/rest/v1/community_posts?select=id,board,author_name,content,created_at&board=in.(qna,ask)&created_at=gte.' + since + '&order=created_at.asc&limit=10', { headers: sbH(env) });
   if (!r.ok) return;
   for (const p of await r.json()) await sendForPost(env, p, 'https://www.biblynote.com');
 }

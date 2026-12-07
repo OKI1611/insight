@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/app-mode.js?v=20261107a"></script>
+  <script src="/content-loader.js?v=20260703f"></script>
+  <script src="/site-header.js?v=20261207b"></script>
+  <script src="/section-sidenav.js?v=20261207b"></script>
+  <script src="/protect.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무엇이든 물어보세요 — BIBLY 바이블 인사이트</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#213a6b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BIBLY" />
+  <meta name="description" content="성경·신앙·교회 생활·강의 내용, 무엇이든 편하게 물어보세요. 누구나 의견을 나눌 수 있고 강사가 직접 답합니다." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
+  <link rel="icon" href="/favicon.ico?v=8" sizes="any" />
+  <link rel="canonical" href="https://biblynote.com/ask" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIBLY 바이블 인사이트" />
+  <meta property="og:title" content="무엇이든 물어보세요 — BIBLY 바이블 인사이트" />
+  <meta property="og:description" content="어떤 질문이든 편하게 남겨 주세요. 함께 의견을 나누고, 강사가 직접 답합니다." />
+  <meta property="og:image" content="https://biblynote.com/images/og-cover.png?v=8" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { ink:'#213a6b', navy:'#182c54', gold:'#00704a', sand:'#eaf0f8', paper:'#ffffff' },
+      fontFamily: { sans:['Pretendard','system-ui','sans-serif'] },
+      boxShadow: { soft:'0 2px 10px -4px rgba(21,32,58,.10)', card:'0 14px 40px -18px rgba(21,32,58,.22)' }
+    }}}
+  </script>
+  <style>
+    mark{background:#fbeec2;color:inherit;border-radius:3px;padding:0 1px}
+    .chip{display:inline-flex;align-items:center;gap:.32rem;min-height:40px;padding:0 1rem;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid rgba(33,58,107,.14);color:rgba(33,58,107,.78);background:#fff;cursor:pointer;transition:all .13s;white-space:nowrap}
+    .chip:hover{border-color:rgba(0,112,74,.45);color:#00704a}
+    .chip.on{background:#00704a;border-color:#00704a;color:#fff}
+    .ava{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:#eaf0f8;color:#213a6b;font-weight:700;font-size:14px;flex:none}
+    .ava.adm{background:#00704a;color:#fff}
+    .nB{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e5322d;color:#fff;font-size:12px;font-weight:800;line-height:1}
+    .post{transition:box-shadow .2s,border-color .2s}
+    .post.open{box-shadow:0 14px 40px -20px rgba(21,32,58,.28);border-color:rgba(0,112,74,.28)}
+    .post .pbody{display:none}
+    .post.open .pbody{display:block}
+    .post.open .pcaret{transform:rotate(180deg)}
+    .post.open .pprev{display:none}
+    .pgbtn{min-width:40px;height:40px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:600;color:rgba(33,58,107,.62);background:#fff;border:1px solid rgba(33,58,107,.09);cursor:pointer;transition:all .12s}
+    .pgbtn:hover:not(:disabled){border-color:rgba(0,112,74,.42);color:#00704a}
+    .pgbtn:disabled{opacity:.32;cursor:default}
+    .pgbtn.pgon{background:#00704a;color:#fff;border-color:#00704a}
+    .topic{min-height:36px}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"홈","item":"https://biblynote.com/"},
+    {"@type":"ListItem","position":2,"name":"질의응답","item":"https://biblynote.com/qna"},
+    {"@type":"ListItem","position":3,"name":"무엇이든 물어보세요","item":"https://biblynote.com/ask"}]}
+  </script>
+</head>
+<body class="font-sans bg-[#f7f9fc] text-neutral-900 antialiased min-h-screen">
+
+  <div id="siteHeader" data-active="ask.html"></div>
+
+  <!-- 무엇이든 물어보세요(2026-12-07) — community_posts board='ask'.
+       누구나(로그인 회원) 쉽게 글을 쓰고, 누구나 의견(댓글)을 달고, 강사가 답하면 「강사 답변」 표시가 자동으로 붙는다.
+       새 글 표시(N)는 이 기기에서 마지막으로 이 게시판(또는 상단 🔔)을 본 뒤 올라온 글 — localStorage bibly_ask_seen(qna-notify.js 와 공유) -->
+  <section class="bg-gradient-to-br from-navy to-ink text-white">
+    <div class="max-w-4xl mx-auto px-5 pt-10 pb-8 md:pt-12 md:pb-9">
+      <p class="text-[12px] font-bold tracking-[0.3em] text-white/50 uppercase">Ask Anything</p>
+      <div class="flex flex-wrap items-end justify-between gap-4 mt-2.5">
+        <div class="min-w-0">
+          <h1 class="text-[26px] md:text-[32px] font-bold leading-tight">무엇이든 물어보세요</h1>
+          <p class="text-white/70 text-[15px] mt-3 leading-relaxed">성경·신앙·교회 생활·강의 내용, 어떤 질문이든 편하게 남겨 주세요.<br class="hidden sm:inline" /> 누구나 의견을 나눌 수 있고, 강사가 직접 답해 드립니다.</p>
+        </div>
+        <button onclick="focusWrite()" class="shrink-0 inline-flex items-center gap-1.5 min-h-[48px] bg-white text-navy font-bold text-[15px] px-6 rounded-full hover:bg-white/90 transition shadow-card">✏️ 질문 쓰기</button>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-1.5 mt-5 text-[13px] text-white/60">
+        <span>① 질문을 적고 「올리기」</span><span>② 누구나 의견 달기</span><span>③ 강사 답변이 달리면 <b class="text-[#7fd4b0]">강사 답변</b> 표시</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-5 py-7">
+
+    <!-- 글쓰기 -->
+    <section id="write" class="bg-white rounded-2xl border border-ink/8 shadow-soft overflow-hidden mb-7 scroll-mt-24">
+      <div class="px-5 py-3.5 border-b border-ink/8 flex items-center gap-2">
+        <span class="font-bold text-[15.5px]">✏️ 질문 쓰기</span>
+        <span id="wAdminTag" class="hidden text-[12px] font-bold text-white bg-gold px-2 py-0.5 rounded-full">강사 계정</span>
+      </div>
+      <div class="p-5">
+        <div id="wLoggedOut" class="text-center py-4">
+          <p class="text-[14.5px] text-neutral-900/65">글을 쓰거나 의견을 달려면 로그인해 주세요. 가입은 무료이고 1분이면 됩니다.</p>
+          <a href="start.html" class="inline-flex items-center justify-center min-h-[46px] mt-3.5 bg-gold text-white font-bold text-[15px] px-7 rounded-full hover:opacity-90 transition">무료 로그인 · 회원가입</a>
+        </div>
+        <div id="wForm" class="hidden">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-[13px] font-bold text-neutral-900/55 mr-1">주제(선택)</span>
+            <button type="button" class="chip topic" data-t="성경">성경</button>
+            <button type="button" class="chip topic" data-t="신앙">신앙</button>
+            <button type="button" class="chip topic" data-t="교회 생활">교회 생활</button>
+            <button type="button" class="chip topic" data-t="강의">강의</button>
+            <button type="button" class="chip topic" data-t="기타">기타</button>
+          </div>
+          <textarea id="wText" rows="5" maxlength="3000" placeholder="무엇이든 편하게 적어 주세요.&#10;첫 줄이 제목처럼 보입니다.&#10;&#10;예) 십일조는 꼭 내야 하나요?&#10;    교회에서 이런 말을 들었는데 성경에도 그렇게 나오는지 궁금합니다…" class="w-full border border-ink/15 rounded-xl px-4 py-3.5 text-[15.5px] leading-relaxed outline-none focus:border-gold resize-y"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+            <p id="wMsg" class="text-[13px] text-gold min-h-[18px]"></p>
+            <button onclick="submitPost()" id="wBtn" class="min-h-[48px] bg-gold text-white font-bold text-[15px] px-8 rounded-full hover:opacity-90 transition shrink-0">올리기</button>
+          </div>
+          <p class="text-[12.5px] text-neutral-900/45 mt-2">누구나 볼 수 있는 공개 게시판입니다. 연락처나 개인적인 사정은 적지 말아 주세요. 깊은 상담이 필요하시면 <a href="community.html" class="text-gold font-semibold hover:underline">신앙상담(비공개)</a>을 이용해 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 필터 -->
+    <div class="flex flex-wrap items-center gap-2 mb-3.5">
+      <button type="button" onclick="setFilter('')" data-f="" class="chip fchip on">전체 <span id="nAll" class="opacity-70 font-normal"></span></button>
+      <button type="button" onclick="setFilter('new')" data-f="new" class="chip fchip">새 글 <span id="nNew" class="nB hidden"></span></button>
+      <button type="button" onclick="setFilter('wait')" data-f="wait" class="chip fchip">답변 기다리는 글 <span id="nWait" class="opacity-70 font-normal"></span></button>
+      <button type="button" onclick="setFilter('done')" data-f="done" class="chip fchip">강사 답변 <span id="nDone" class="opacity-70 font-normal"></span></button>
+      <div class="relative ml-auto w-full sm:w-60">
+        <input id="q" type="search" oninput="onSearch()" placeholder="글 검색" class="w-full min-h-[44px] border border-ink/15 rounded-full pl-10 pr-4 text-[14.5px] outline-none focus:border-gold bg-white" />
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-900/30"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg></span>
+      </div>
+    </div>
+
+    <div id="results" class="space-y-3"></div>
+    <div id="pager" class="mt-7"></div>
+    <div id="empty" class="hidden text-center text-neutral-900/50 py-16 bg-white rounded-2xl border border-ink/8">
+      <p class="font-semibold text-[15px]">아직 올라온 글이 없어요.</p>
+      <p class="text-[14px] mt-1">첫 질문을 남겨 보세요.</p>
+    </div>
+
+    <p class="text-[13px] text-neutral-900/50 mt-8 text-center leading-relaxed">강의 내용에 대한 질문은 <a href="qna-board.html" class="text-gold font-semibold hover:underline">수강생 질문방</a>, 자주 나오는 질문은 <a href="qna.html" class="text-gold font-semibold hover:underline">질의응답</a>에 정리되어 있어요.</p>
+  </main>
+
+  <script>
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const SB='https://bmxkndkwefdgsomlznoo.supabase.co';
+    const AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
+    const ADMIN='josephoh1611@gmail.com', BOARD='ask', SEEN_KEY='bibly_ask_seen', PER=10;
+    let POSTS=[], CMT={}, CNT={}, FILTER='', PAGE=1, TOPIC='', OPEN={}, SEEN=0, FOCUS_ID=null;
+
+    function sess(){ try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(!/auth-token/.test(k)) continue; var v=JSON.parse(localStorage.getItem(k)); var s=(v&&v.user)?v:(v&&v.currentSession)?v.currentSession:null; if(s&&s.user){ if(s.expires_at&&s.expires_at*1000<Date.now()) return null; return s; } } }catch(e){} return null; }
+    function isAdmin(){ var s=sess(); return !!(s&&s.user&&s.user.email===ADMIN); }
+    function myId(){ var s=sess(); return s&&s.user?s.user.id:null; }
+    function myName(){ var s=sess(); if(!s||!s.user) return '회원'; var m=s.user.user_metadata||{}; return m.name||m.full_name||(s.user.email||'').split('@')[0]||'회원'; }
+    function hdr(json){ var s=sess(); var h={apikey:AK,Authorization:'Bearer '+((s&&s.access_token)||AK)}; if(json) h['Content-Type']='application/json'; return h; }
+
+    function plain(html){ var d=document.createElement('div'); d.innerHTML=String(html||'').replace(/<\/(p|div|br)>/gi,'\n').replace(/<br\s*\/?>/gi,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+    function timeAgo(t){ var d=new Date(t), s=(Date.now()-d)/1000;
+      if(s<60) return '방금'; if(s<3600) return Math.floor(s/60)+'분 전'; if(s<86400) return Math.floor(s/3600)+'시간 전';
+      if(s<604800) return Math.floor(s/86400)+'일 전'; return d.toLocaleDateString('ko-KR'); }
+    function nl2(t){ return esc(t).replace(/\n/g,'<br/>'); }
+    function tagOf(txt){ var m=String(txt||'').match(/^\[([^\]]+)\]\s*/); return m?m[1]:''; }
+    function bodyOf(txt){ return String(txt||'').replace(/^\[[^\]]+\]\s*/,''); }
+    function isNew(p){ return new Date(p.created_at).getTime()>SEEN; }
+
+    /* ---------- 새 글 기준(이 기기에서 마지막으로 본 시각) ---------- */
+    function getSeen(){ try{ var v=+localStorage.getItem(SEEN_KEY)||0; if(v) return v; }catch(e){} return Date.now()-3*86400000; }
+    function markSeen(){ if(!POSTS.length) return; var t=new Date(POSTS[0].created_at).getTime();
+      try{ if(t>(+localStorage.getItem(SEEN_KEY)||0)) localStorage.setItem(SEEN_KEY,String(t)); }catch(e){}
+      if(window.__biblyQnaBellRefresh) try{ window.__biblyQnaBellRefresh(); }catch(e){} }
+
+    /* ---------- 불러오기 ---------- */
+    $('results').innerHTML='<div class="text-center text-neutral-900/45 py-16 text-[14.5px]">글을 불러오는 중…</div>';
+    function load(){
+      return fetch(SB+'/rest/v1/community_posts?select=*&board=eq.'+BOARD+'&order=created_at.desc&limit=300',{headers:hdr()})
+        .then(r=>r.ok?r.json():[]).then(function(rows){
+          POSTS=Array.isArray(rows)?rows:[];
+          var ids=POSTS.map(p=>'"'+p.id+'"').join(',');
+          if(!ids) return;
+          return fetch(SB+'/rest/v1/community_comments?select=post_id,is_admin&post_id=in.('+ids+')',{headers:hdr()})
+            .then(r=>r.ok?r.json():[]).then(function(cs){ CNT={}; (cs||[]).forEach(function(c){ CNT[c.post_id]=(CNT[c.post_id]||0)+1; }); });
+        }).catch(()=>{});
+    }
+    SEEN=getSeen();
+    load().then(function(){
+      syncAuth(); setTimeout(syncAuth,1500);
+      var sp=new URLSearchParams(location.search);
+      if(sp.get('post')) focusPost(sp.get('post'));
+      if(sp.get('write')==='1') setTimeout(focusWrite,300);
+      markSeen();   // N 표시는 이번 방문 동안 그대로 두고, 저장된 기준만 앞으로 당긴다(상단 🔔 N 이 꺼짐)
+    });
+
+    function syncAuth(){
+      var logged=!!sess(), adm=isAdmin();
+      $('wLoggedOut').classList.toggle('hidden', logged);
+      $('wForm').classList.toggle('hidden', !logged);
+      $('wAdminTag').classList.toggle('hidden', !adm);
+      render();
+    }
+
+    /* ---------- 목록 ---------- */
+    function setFilter(f){ FOCUS_ID=null; FILTER=f; PAGE=1;
+      document.querySelectorAll('.fchip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f')===f); }); render(); }
+    function onSearch(){ FOCUS_ID=null; PAGE=1; render(); }
+    function current(){
+      var q=($('q').value||'').trim().toLowerCase(), l=POSTS.slice();
+      if(FILTER==='new') l=l.filter(isNew);
+      else if(FILTER==='wait') l=l.filter(p=>!p.answered);
+      else if(FILTER==='done') l=l.filter(p=>!!p.answered);
+      if(q) l=l.filter(p=>(plain(p.content)+' '+(p.author_name||'')).toLowerCase().indexOf(q)>=0);
+      return l;
+    }
+    function render(){
+      var l=current(), q=($('q').value||'').trim().toLowerCase();
+      var nNew=POSTS.filter(isNew).length;
+      $('nAll').textContent=POSTS.length||'';
+      $('nNew').textContent=nNew; $('nNew').classList.toggle('hidden', !nNew);
+      $('nWait').textContent=POSTS.filter(p=>!p.answered).length||'';
+      $('nDone').textContent=POSTS.filter(p=>!!p.answered).length||'';
+      $('empty').classList.add('hidden');
+      if(!l.length){ $('results').innerHTML=''; $('pager').innerHTML=''; $('empty').classList.remove('hidden'); return; }
+      var pages=Math.ceil(l.length/PER); if(PAGE>pages) PAGE=pages; if(PAGE<1) PAGE=1;
+      $('results').innerHTML=l.slice((PAGE-1)*PER,(PAGE-1)*PER+PER).map(p=>card(p,q)).join('');
+      $('pager').innerHTML=pager(pages);
+      Object.keys(OPEN).forEach(function(id){ if(OPEN[id]) fillOpen(id); });
+      applyFocus();
+    }
+    function hl(t,q){ var s=esc(t); if(!q) return s; try{ return s.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); }catch(e){ return s; } }
+    function card(p,q){
+      var txt=plain(p.content), tag=tagOf(txt), body=bodyOf(txt), lines=body.split('\n');
+      var title=(lines[0]||'').trim().slice(0,120)||'(제목 없음)', rest=lines.slice(1).join('\n').trim();
+      var adm=isAdmin(), mine=myId()&&p.author_id===myId(), n=CNT[p.id]||0, nw=isNew(p), open=!!OPEN[p.id];
+      var badges=(nw?'<span class="nB" title="새 글">N</span>':'')
+        +(p.answered?'<span class="text-[12.5px] font-bold text-gold bg-gold/10 border border-gold/25 px-2 py-0.5 rounded-md">✔ 강사 답변</span>':'<span class="text-[12.5px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">답변 기다리는 중</span>')
+        +(tag?'<span class="text-[12.5px] font-semibold text-ink/65 bg-sand px-2 py-0.5 rounded-md">'+esc(tag)+'</span>':'');
+      return '<article class="post'+(open?' open':'')+' bg-white rounded-2xl border '+(nw?'border-[#e5322d]/30':'border-ink/8')+' shadow-soft overflow-hidden" data-id="'+p.id+'">'
+        +'<button type="button" onclick="togglePost(\''+p.id+'\')" class="w-full text-left px-5 py-4 hover:bg-sand/25 transition" aria-expanded="'+open+'">'
+        +'<div class="flex items-start gap-3">'
+        +'<span class="ava">'+esc((p.author_name||'회')[0])+'</span>'
+        +'<div class="flex-1 min-w-0">'
+        +'<div class="flex flex-wrap items-center gap-1.5 mb-1.5">'+badges+'</div>'
+        +'<p class="text-[16px] font-bold text-neutral-900 leading-snug" data-noi18n="1">'+hl(title,q)+'</p>'
+        +(rest?'<p class="pprev text-[14px] text-neutral-900/60 leading-relaxed mt-1 line-clamp-2" data-noi18n="1">'+hl(rest.slice(0,200),q)+'</p>':'')
+        +'<div class="flex flex-wrap items-center gap-x-2 mt-2 text-[12.5px] text-neutral-900/50">'
+        +'<span class="font-semibold text-neutral-900/70" data-noi18n="1">'+esc(p.author_name||'회원')+'</span><span>·</span><span>'+timeAgo(p.created_at)+'</span>'
+        +'<span>·</span><span class="'+(n?'text-gold font-semibold':'')+'">💬 의견 <span id="cc-'+p.id+'">'+n+'</span></span></div>'
+        +'</div>'
+        +'<span class="pcaret text-neutral-900/30 shrink-0 text-[13px] transition mt-1">▼</span>'
+        +'</div></button>'
+        +'<div class="pbody px-5 pb-5 border-t border-ink/6 pt-4">'
+        +(rest?'<p class="text-[15px] text-neutral-900/85 leading-[1.9] whitespace-pre-wrap" data-noi18n="1">'+hl(rest,q)+'</p>':'')
+        +'<div class="mt-3 flex flex-wrap items-center gap-2">'
+        +'<button onclick="sharePost(\''+p.id+'\')" class="inline-flex items-center gap-1.5 min-h-[36px] text-[13px] font-semibold text-neutral-900/60 border border-ink/12 rounded-full px-3.5 hover:border-gold hover:text-gold transition">공유</button>'
+        +'<button onclick="copyPostLink(\''+p.id+'\')" class="min-h-[36px] text-[13px] font-semibold text-neutral-900/50 hover:text-gold transition px-1.5">링크 복사</button>'
+        +(adm?'<button onclick="toggleAnswered(\''+p.id+'\','+(!p.answered)+')" class="min-h-[36px] text-[13px] font-semibold '+(p.answered?'text-neutral-900/55 border-ink/15':'text-gold border-gold/30')+' border rounded-full px-3.5 hover:bg-gold/5">'+(p.answered?'답변 표시 끄기':'강사 답변 표시')+'</button>':'')
+        +(adm||mine?'<button onclick="delPost(\''+p.id+'\')" class="min-h-[36px] text-[13px] text-rose-500 border border-rose-200 rounded-full px-3.5 hover:bg-rose-50 ml-auto">글 삭제</button>':'')
+        +'</div>'
+        +'<div class="mt-5 pt-4 border-t border-ink/6"><p class="text-[13.5px] font-bold text-neutral-900/60 mb-2.5">💬 의견 <span id="cn-'+p.id+'">'+n+'</span></p>'
+        +'<div id="cl-'+p.id+'" class="space-y-2"></div>'
+        +'<div id="cf-'+p.id+'" class="mt-3"></div></div>'
+        +'</div></article>';
+    }
+    function pager(pages){
+      if(pages<=1) return '';
+      var w=2,s=Math.max(1,PAGE-w),e=Math.min(pages,PAGE+w),h='<div class="flex items-center justify-center gap-1.5 flex-wrap">';
+      h+='<button '+(PAGE>1?'onclick="goPage('+(PAGE-1)+')"':'disabled')+' class="pgbtn" aria-label="이전 쪽">‹</button>';
+      if(s>1){ h+='<button onclick="goPage(1)" class="pgbtn">1</button>'; if(s>2) h+='<span class="text-neutral-900/25 px-0.5">…</span>'; }
+      for(var i=s;i<=e;i++) h+='<button onclick="goPage('+i+')" class="pgbtn '+(i===PAGE?'pgon':'')+'">'+i+'</button>';
+      if(e<pages){ if(e<pages-1) h+='<span class="text-neutral-900/25 px-0.5">…</span>'; h+='<button onclick="goPage('+pages+')" class="pgbtn">'+pages+'</button>'; }
+      return h+'<button '+(PAGE<pages?'onclick="goPage('+(PAGE+1)+')"':'disabled')+' class="pgbtn" aria-label="다음 쪽">›</button></div>';
+    }
+    function goPage(p){ FOCUS_ID=null; PAGE=p; render(); window.scrollTo({top:$('results').getBoundingClientRect().top+scrollY-90,behavior:'smooth'}); }
+
+    /* ---------- 펼치기 · 의견 ---------- */
+    function togglePost(id){
+      OPEN[id]=!OPEN[id];
+      var el=document.querySelector('.post[data-id="'+id+'"]'); if(!el) return;
+      el.classList.toggle('open', OPEN[id]);
+      var b=el.querySelector('button[aria-expanded]'); if(b) b.setAttribute('aria-expanded', OPEN[id]);
+      if(OPEN[id]) fillOpen(id);
+    }
+    function fillOpen(id){ if(CMT[id]) drawCmt(id); loadCmt(id); renderCmtForm(id); }
+    function loadCmt(id){
+      var box=$('cl-'+id); if(!box) return;
+      if(!CMT[id]) box.innerHTML='<p class="text-[13.5px] text-neutral-900/40 py-2">불러오는 중…</p>';
+      fetch(SB+'/rest/v1/community_comments?select=*&post_id=eq.'+id+'&order=created_at.asc',{headers:hdr()})
+        .then(r=>r.ok?r.json():[]).then(function(rows){ CMT[id]=rows||[]; CNT[id]=CMT[id].length;
+          ['cn-','cc-'].forEach(function(k){ var e=$(k+id); if(e) e.textContent=CNT[id]; }); drawCmt(id); })
+        .catch(function(){ box.innerHTML='<p class="text-[13.5px] text-neutral-900/40 py-2">의견을 불러오지 못했어요.</p>'; });
+    }
+    function drawCmt(id){
+      var box=$('cl-'+id); if(!box) return;
+      var rows=CMT[id]||[];
+      if(!rows.length){ box.innerHTML='<p class="text-[13.5px] text-neutral-900/45 py-2">아직 의견이 없어요. 첫 의견을 남겨 주세요.</p>'; return; }
+      var me=myId(), adm=isAdmin();
+      box.innerHTML=rows.map(function(c){
+        var canDel=adm||(me&&c.author_id===me);
+        return '<div class="flex items-start gap-2.5 '+(c.is_admin?'bg-gold/[0.06] border border-gold/25':'bg-sand/45')+' rounded-xl px-3.5 py-3">'
+          +'<span class="ava'+(c.is_admin?' adm':'')+'" style="width:30px;height:30px;font-size:12.5px">'+esc((c.author_name||'회')[0])+'</span>'
+          +'<div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1">'
+          +'<span class="text-[13px] font-semibold '+(c.is_admin?'text-gold':'text-neutral-900/75')+'" data-noi18n="1">'+esc(c.author_name||'회원')+'</span>'
+          +(c.is_admin?'<span class="text-[12px] font-bold text-white bg-gold px-1.5 py-0.5 rounded">강사 답변</span>':'')
+          +'<span class="text-[12.5px] text-neutral-900/40">'+timeAgo(c.created_at)+'</span>'
+          +(canDel?'<button onclick="delCmt(\''+id+'\',\''+c.id+'\')" class="ml-auto min-h-[32px] px-1 text-[12.5px] text-neutral-900/35 hover:text-rose-500">삭제</button>':'')
+          +'</div><p class="text-[14.5px] text-neutral-900/85 leading-[1.8]" data-noi18n="1">'+nl2(plain(c.content))+'</p></div></div>';
+      }).join('');
+    }
+    function renderCmtForm(id){
+      var f=$('cf-'+id); if(!f) return;
+      if(!sess()){ f.innerHTML='<p class="text-[13.5px] text-neutral-900/55 bg-sand/45 rounded-xl px-3.5 py-3 text-center">의견을 남기려면 <a href="start.html" class="text-gold font-semibold hover:underline">로그인</a>해 주세요.</p>'; return; }
+      var adm=isAdmin();
+      f.innerHTML='<div class="flex items-end gap-2">'
+        +'<textarea id="ci-'+id+'" rows="2" maxlength="2000" placeholder="'+(adm?'강사 답변을 적어 주세요':'의견이나 경험을 나눠 주세요')+'" class="flex-1 border border-ink/15 rounded-xl px-3.5 py-2.5 text-[14.5px] outline-none focus:border-gold resize-y"></textarea>'
+        +'<button onclick="addCmt(\''+id+'\')" class="shrink-0 min-h-[46px] bg-gold text-white text-[14px] font-bold px-5 rounded-xl hover:opacity-90 transition">'+(adm?'답변 등록':'등록')+'</button></div>'
+        +'<p id="cm-'+id+'" class="text-[12.5px] text-gold mt-1.5 min-h-[16px]"></p>';
+    }
+    function addCmt(id){
+      var s=sess(); if(!s) return;
+      var el=$('ci-'+id), t=(el.value||'').trim(); if(!t){ el.focus(); return; }
+      var adm=isAdmin();
+      $('cm-'+id).textContent='등록 중…';
+      fetch(SB+'/rest/v1/community_comments',{method:'POST',headers:hdr(true),body:JSON.stringify({post_id:id,author_id:s.user.id,author_name:myName(),content:t,is_admin:adm})})
+        .then(function(r){
+          if(!r.ok) return r.text().then(x=>{ $('cm-'+id).textContent='등록 오류: '+x.slice(0,80); });
+          el.value=''; $('cm-'+id).textContent='';
+          var p=POSTS.find(x=>x.id===id);
+          if(adm&&p&&!p.answered) setAnswered(id,true);   // 강사가 답하면 「강사 답변」 표시 자동
+          loadCmt(id);
+        })
+        .catch(function(){ $('cm-'+id).textContent='네트워크 오류'; });
+    }
+    function delCmt(pid,cid){
+      if(!confirm('이 의견을 삭제할까요?')) return;
+      fetch(SB+'/rest/v1/community_comments?id=eq.'+cid,{method:'DELETE',headers:hdr()}).then(function(){ loadCmt(pid); }).catch(()=>{});
+    }
+
+    /* ---------- 글쓰기 ---------- */
+    function focusWrite(){ $('write').scrollIntoView({behavior:'smooth',block:'start'}); var t=$('wText'); if(t&&!$('wForm').classList.contains('hidden')) setTimeout(()=>t.focus(),400); }
+    document.querySelectorAll('.topic').forEach(function(b){ b.addEventListener('click', function(){
+      var t=b.getAttribute('data-t'); TOPIC=(TOPIC===t)?'':t;
+      document.querySelectorAll('.topic').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-t')===TOPIC); });
+    }); });
+    // 새 글 → 강사 카카오톡 알림(서버가 글을 직접 확인해 한 번만 보낸다 — worker/notify.js)
+    var notifyNew=function(id){ try{ if(id) fetch('/api/notify/qna',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id}),keepalive:true}).catch(function(){}); }catch(e){} };
+    function submitPost(){
+      var s=sess(); if(!s){ $('wMsg').textContent='로그인이 필요합니다'; return; }
+      var t=($('wText').value||'').trim();
+      if(t.length<3){ $('wMsg').textContent='내용을 조금 더 적어 주세요'; $('wText').focus(); return; }
+      $('wBtn').disabled=true; $('wMsg').textContent='올리는 중…';
+      var hh=hdr(true); hh.Prefer='return=representation';
+      fetch(SB+'/rest/v1/community_posts?select=id',{method:'POST',headers:hh,body:JSON.stringify({author_id:s.user.id,author_name:myName(),board:BOARD,content:(TOPIC?'['+TOPIC+'] ':'')+t})})
+        .then(function(r){ $('wBtn').disabled=false;
+          if(!r.ok) return r.text().then(x=>{ $('wMsg').textContent='등록 오류: '+x.slice(0,80); });
+          return r.json().then(function(a){
+            var id=a&&a[0]&&a[0].id; if(!isAdmin()) notifyNew(id);
+            $('wText').value=''; TOPIC=''; document.querySelectorAll('.topic').forEach(function(x){ x.classList.remove('on'); });
+            $('wMsg').textContent='올라갔습니다. 의견과 답변이 달리면 이 글에서 보실 수 있어요.';
+            setTimeout(()=>{$('wMsg').textContent='';},5000);
+            return load().then(function(){ markSeen(); setFilter(''); if(id){ OPEN[id]=true; focusPost(id); } });
+          });
+        }).catch(function(){ $('wBtn').disabled=false; $('wMsg').textContent='네트워크 오류'; });
+    }
+
+    /* ---------- 관리 ---------- */
+    function setAnswered(id,to){
+      return fetch(SB+'/rest/v1/community_posts?id=eq.'+id,{method:'PATCH',headers:hdr(true),body:JSON.stringify({answered:!!to})})
+        .then(function(r){ if(!r.ok) return; var p=POSTS.find(x=>x.id===id); if(p) p.answered=!!to; render(); }).catch(()=>{});
+    }
+    function toggleAnswered(id,to){ setAnswered(id, to===true||to==='true'); }
+    function delPost(id){
+      if(!confirm('이 글을 삭제할까요? 달린 의견도 함께 지워집니다.')) return;
+      fetch(SB+'/rest/v1/community_posts?id=eq.'+id,{method:'DELETE',headers:hdr()})
+        .then(function(){ POSTS=POSTS.filter(x=>x.id!==id); render(); }).catch(()=>{});
+    }
+
+    /* ---------- 공유 · 바로가기 ---------- */
+    function postLink(id){ return location.origin+'/ask?post='+encodeURIComponent(id); }
+    function sharePost(id){
+      var p=POSTS.find(x=>x.id===id); if(!p) return;
+      var t=bodyOf(plain(p.content)).split('\n')[0].slice(0,80)||'무엇이든 물어보세요';
+      if(window.biblyShare) window.biblyShare(t+' — 바이블 인사이트', postLink(id)); else copyPostLink(id);
+    }
+    function copyPostLink(id){ var url=postLink(id); if(window.biblyCopy){ biblyCopy(url,'링크가 복사됐어요'); return; } prompt('아래 링크를 복사하세요 (Ctrl+C)', url); }
+    function focusPost(id){
+      var i=POSTS.findIndex(x=>x.id===id);
+      if(i<0) return;
+      FOCUS_ID=id; OPEN[id]=true; FILTER=''; $('q').value='';
+      document.querySelectorAll('.fchip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f')===''); });
+      PAGE=Math.floor(i/PER)+1; render();
+    }
+    function applyFocus(){
+      if(!FOCUS_ID) return;
+      var d=document.querySelector('.post[data-id="'+FOCUS_ID+'"]'); if(!d) return;
+      var id=FOCUS_ID; FOCUS_ID=null;
+      setTimeout(function(){
+        d.scrollIntoView({behavior:'smooth',block:'center'});
+        d.style.boxShadow='0 0 0 3px rgba(0,112,74,.35)'; setTimeout(function(){ d.style.boxShadow=''; },2400);
+      },120);
+    }
+
+    Object.assign(window,{setFilter,onSearch,goPage,togglePost,addCmt,delCmt,focusWrite,submitPost,toggleAnswered,delPost,sharePost,copyPostLink});
+  </script>
+
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+  <script src="/share.js?v=6"></script>
+  <script src="auth-header.js?v=20261203a"></script>
+</body>
+</html>

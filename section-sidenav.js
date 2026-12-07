@@ -25,7 +25,7 @@
       { label:'주제별 성경', href:'themes.html' } ]},
     { label:'질의응답', href:'qna.html', children:[
       { label:'질의응답 전체', href:'qna.html' }, { label:'요한계시록 Q&A', href:'qna.html?room=rev' }, { label:'휴거와 재림 Q&A', href:'rapture.html' },
-      { label:'신앙·성경 Q&A', href:'qna.html?room=gen' }, { label:'이단 바로 알기', href:'heresy.html' }, { label:'수강생 질문방', href:'qna-board.html' },
+      { label:'신앙·성경 Q&A', href:'qna.html?room=gen' }, { label:'이단 바로 알기', href:'heresy.html' }, { label:'무엇이든 물어보세요', href:'ask.html' }, { label:'수강생 질문방', href:'qna-board.html' },
       { label:'자료실', href:'resources.html' },
       { label:'칼럼', href:'column.html' } ]},
     { label:'스토어', href:'booklet.html', children:[
