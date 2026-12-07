@@ -10,15 +10,19 @@
     var standalone = false;
     try{ standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }catch(e){}
     var fromTwa = /^android-app:\/\/com\.biblynote\.twa/i.test(document.referrer || '');
-    var flagged = /[?&](source=pwa|app=1)\b/.test(q);
+    // 아이폰 앱(App Store, WKWebView 래퍼): 사용자 에이전트에 BiblyIOS 를 붙이고 시작 주소는 /?source=ios
+    var ios = /BiblyIOS/.test(navigator.userAgent || '') || /[?&]source=ios\b/.test(q);
+    try{ if(ios) sessionStorage.setItem('bibly_ios', '1'); else ios = sessionStorage.getItem('bibly_ios') === '1'; }catch(e){}
+    var flagged = ios || /[?&](source=pwa|app=1)\b/.test(q);
     var session = false; try{ session = sessionStorage.getItem(KEY) === '1'; }catch(e){}
     // PC에 설치한 PWA(넓은 화면)는 웹 레이아웃이 더 낫다 — 1024px 미만에서만 앱 모드
     var narrow = Math.min(screen.width || 9999, window.innerWidth || 9999) < 1024;
-    var isApp = (standalone || fromTwa || flagged || session) && narrow;
+    var isApp = ios || ((standalone || fromTwa || flagged || session) && narrow);
     if(!isApp) return;
     try{ sessionStorage.setItem(KEY, '1'); }catch(e){}
     document.documentElement.classList.add('app');
     window.BIBLY_APP = true;
+    if(ios){ document.documentElement.classList.add('ios'); window.BIBLY_IOS = true; if(iosGuard()) return; }
     // 홈은 앱 전용 홈으로 — 히스토리를 남기지 않는다(뒤로 가기가 웹 홈으로 튀지 않게)
     var p = location.pathname.replace(/\/+$/, '') || '/';
     // 웹 세부 페이지는 앱 전용 화면(app-menu)으로 — 결제·신청 같은 웹 전용 흐름(buy=, track=, #apply, #order)은 그대로 둔다
@@ -38,9 +42,55 @@
       }
     }
     if(p === '/' || p === '/index.html'){
-      var keep = q.replace(/[?&](source=pwa|app=1)\b/g, '').replace(/^&/, '?');
+      var keep = q.replace(/[?&](source=pwa|source=ios|app=1)\b/g, '').replace(/^&/, '?');
       if(keep === '?') keep = '';
       location.replace('/app' + keep + (location.hash || ''));
     }
   }catch(e){}
+  // ── 아이폰 앱 전용 가드 ──
+  // App Store 심사 지침 3.1.1(디지털 상품은 인앱 결제)·3.2.2(기부)·4.8(소셜 로그인) 때문에
+  // 아이폰 앱 안에서는 유료 과정 결제·교재(디지털) 스토어·후원·가격 안내·구글/카카오 로그인을 보이지 않는다.
+  // 웹(브라우저)과 안드로이드 앱에는 아무 영향이 없다(html.ios 일 때만 동작). 막힌 주소면 true(앱 홈으로 이동).
+  function iosGuard(){
+    var BLOCK = /^\/(academy|support|booklet|orders)(\.html)?$/;
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    var pq = new URLSearchParams(location.search || '');
+    if(BLOCK.test(path) || (/^\/app-menu(\.html)?$/.test(path) && /^(academy|support|store)$/.test(pq.get('p') || ''))){
+      location.replace('/app'); return true;
+    }
+    var css = 'html.ios .ios-hide,html.ios a[href*="academy"],html.ios a[href*="support"],html.ios a[href*="booklet"],'
+      + 'html.ios a[href*="p=store"],html.ios a[href*="orders"],html.ios a[href*="paypal"],html.ios a[href*="kakaopay"],'
+      + 'html.ios a[href*="toss"],html.ios [data-ios-hide]{display:none!important}';
+    try{ var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); }catch(e){}
+    var LINK = 'a[href*="academy"],a[href*="support"],a[href*="booklet"],a[href*="p=store"],a[href*="orders"]';
+    var PRICE = /\d[\d,]*\s*원|후원|무료체험|얼리버드|결제|수강료|인증과정|급수 과정/;
+    var SOCIAL = /(카카오|구글|kakao|google)\s*(계정)?\s*(으로|로)?\s*(로그인|시작|계속|가입)/i;
+    function hide(el){ if(el && el !== document.body && !el.hasAttribute('data-ios-hide')) el.setAttribute('data-ios-hide', ''); }
+    function sweep(){
+      try{
+        document.querySelectorAll(LINK).forEach(function(a){
+          var c = a.closest('.rounded-2xl,.rounded-xl,.sl,li,.card,.ap-card');
+          if(c && (c.textContent || '').length < 800 && PRICE.test(c.textContent || '')) hide(c);
+        });
+        document.querySelectorAll('p,li,span').forEach(function(el){
+          if(el.children.length > 4) return;
+          var t = el.textContent || '';
+          if(t.length < 160 && /무료체험|얼리버드|수강료|후원 계좌/.test(t)) hide(el);
+        });
+        document.querySelectorAll('button,a').forEach(function(b){
+          var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+          var oc = (b.getAttribute('onclick') || '') + ' ' + (b.getAttribute('data-provider') || '');
+          if((t.length < 40 && SOCIAL.test(t)) || /['"](kakao|google)['"]/.test(oc)) hide(b);
+        });
+      }catch(e){}
+    }
+    var pending = false;
+    function schedule(){ if(pending) return; pending = true; setTimeout(function(){ pending = false; sweep(); }, 80); }
+    function start(){
+      sweep();
+      try{ new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true }); }catch(e){}
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+    return false;
+  }
 })();

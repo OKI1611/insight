@@ -235,6 +235,28 @@ async function myReceipt(request, env) {
   } catch (e) { return json({ error: '영수증 조회 오류' }, 502); }
 }
 
+// ===== 회원 탈퇴 (/api/account/delete) =====
+// 본인 로그인 토큰으로 사용자를 확인한 뒤 서비스 키로 계정을 영구 삭제한다.
+// (App Store 심사 지침 5.1.1(v): 앱에서 가입할 수 있으면 앱 안에서 탈퇴도 할 수 있어야 한다)
+// 연결된 테이블은 on delete cascade / set null 이므로 학습 기록은 함께 지워지고 게시글·주문 기록은 작성자 연결만 끊긴다.
+async function accountDelete(request, env) {
+  if (!env.SUPABASE_SERVICE_KEY) return json({ ok: false, error: '서버 설정이 아직 끝나지 않았습니다' }, 500);
+  const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token) return json({ ok: false, error: '로그인이 필요합니다' }, 401);
+  let u = null;
+  try {
+    const r = await fetch(SUPABASE_URL + '/auth/v1/user', { headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + token } });
+    if (r.ok) u = await r.json();
+  } catch (e) {}
+  if (!u || !u.id) return json({ ok: false, error: '로그인이 만료되었습니다. 다시 로그인해 주세요' }, 401);
+  const d = await fetch(SUPABASE_URL + '/auth/v1/admin/users/' + encodeURIComponent(u.id), { method: 'DELETE', headers: sbH(env) });
+  if (!d.ok) {
+    const t = await d.text().catch(() => '');
+    return json({ ok: false, error: '계정 삭제에 실패했습니다 (' + d.status + ')', detail: t.slice(0, 300) }, 500);
+  }
+  return json({ ok: true });
+}
+
 // ===== 유튜브 채널 실적 실시간 조회 (/api/yt/stats) =====
 // API 키 없이 채널 페이지를 서버에서 읽어 파싱한다(키 노출 없음).
 // 엣지에서 10분 캐시하므로 방문자가 많아도 유튜브 요청은 10분에 1회 수준.
@@ -625,6 +647,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    if (p === '/api/account/delete' && request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Authorization,Content-Type' } });
+    if (p === '/api/account/delete' && request.method === 'POST') return accountDelete(request, env);
     if (p === '/api/yt/stats') return ytStats(env);
     if (p === '/api/lead' && request.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' } });
     if (p === '/api/lead' && request.method === 'POST') return leadCreate(request, env);
