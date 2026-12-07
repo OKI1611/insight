@@ -5,7 +5,7 @@
   <meta name="google-site-verification" content="ePoQhpRI_U9FHknceSegrMcQqU0yJ_MZCevD-10C4AM" />
   <meta name="naver-site-verification" content="154ec5de3c19670f42623f5224d43fa2b4a030d6" />
   <script src="/app-mode.js?v=20261107a"></script>
-  <script src="/i18n.js?v=20261203a"></script>
+  <script src="/i18n.js?v=20261207a"></script>
   <script src="/qna-notify.js?v=20261203a" defer></script>
   <script src="/content-loader.js?v=20260703f"></script>
   <script src="/notice-bar.js?v=4" defer></script>
@@ -927,6 +927,23 @@
         <h2 class="text-2xl md:text-[30px] font-extrabold tracking-tight leading-snug">함께 <span class="text-gold">걸어가는</span> 사람들</h2>
         <p class="text-neutral-900/60 text-[15px] leading-relaxed mt-4">댓글과 기도와 글로, 이 사역을 함께 세워 가는 자리입니다.</p>
       </div>
+
+      <!-- 수강생 질문방 새 글 — 블로그 최신글처럼 홈에서 바로 보이게(2026-12-07).
+           공개 질문 최근 3개, 이 기기에서 질문방 알림(🔔)을 연 뒤 올라온 글엔 빨간 N(qna-notify.js 와 같은 기준) -->
+      <div id="qnaSec" class="hidden mb-10">
+        <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 mb-4">
+          <div>
+            <p class="eyebrow text-gold text-xs font-semibold" style="letter-spacing:.2em">Q&amp;A · 수강생 질문방</p>
+            <p class="text-[13px] text-neutral-900/55 mt-1.5">수강생들이 새로 남긴 질문입니다 <span id="qnaNewCnt" class="hidden ml-1 text-[12px] font-extrabold text-white bg-[#e5322d] rounded-full px-2 py-0.5 align-[1px]"></span></p>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="qna-board.html?write=1" class="text-[13px] font-semibold text-navy hover:underline">질문하기 →</a>
+            <a href="qna-board.html" class="text-[13px] font-semibold text-gold hover:underline">질문방 전체 보기 →</a>
+          </div>
+        </div>
+        <div id="qnaList" class="grid gap-3 md:grid-cols-3"></div>
+      </div>
+
       <div class="grid gap-6 lg:grid-cols-3 items-start">
 
         <!-- 명예의 전당 (댓글로 함께해 주신 분들 · 매일 새벽 자동 갱신) -->
@@ -1248,6 +1265,7 @@
       { label:'성경', href:'bible.html', children:[
         { label:'성경 읽기', href:'bible.html' },
         { label:'말씀묵상 노트', href:'meditation.html' },
+        { label:'기도 모음', href:'prayers.html' },
         { label:'성경암송 365', href:'memorize.html' },
         { label:'성경 통독표 (1년 1독)', href:'bible-plan.html' },
         { label:'바이블 잉글리시', href:'bible-english.html' }
@@ -1257,15 +1275,12 @@
         { label:'주제별 성경 Q&A', href:'themes.html' },
         { label:'성경 권별 Q&A', href:'qa-book.html' }
       ]},
-      { label:'위대한 믿음', href:'preachers.html', children:[
-        { label:'위대한 설교자', href:'preachers.html' },
-        { label:'위대한 기도자', href:'prayers.html' }
-      ]},
       { label:'질의응답', href:'qna.html', children:[
         { label:'질의응답 전체', href:'qna.html' },
         { label:'요한계시록 Q&A', href:'qna.html?room=rev' },
         { label:'휴거와 재림 Q&A', href:'rapture.html' },
         { label:'신앙·성경 Q&A', href:'qna.html?room=gen' },
+        { label:'이단 바로 알기', href:'heresy.html' },
         { label:'수강생 질문방', href:'qna-board.html' },
         { label:'자료실', href:'resources.html' },
         { label:'칼럼', href:'column.html' }
@@ -2213,6 +2228,55 @@
   })();
   </script>
   <script>
+  /* 수강생 질문방 새 글 — 공개 질문 최근 3개를 카드로. 글이 없거나 못 읽으면 칸 전체를 숨긴다.
+     '새 글(N)' 기준은 상단 🔔(qna-notify.js)과 같다: 이 기기에서 마지막으로 알림을 연 시각(localStorage bibly_qna_seen),
+     처음 온 기기는 최근 3일. 여기서는 읽음 처리하지 않는다(종을 열거나 글을 눌러야 읽음). */
+  (function(){
+    var sec=document.getElementById('qnaSec'), list=document.getElementById('qnaList');
+    if(!sec||!list) return;
+    var SB='https://bmxkndkwefdgsomlznoo.supabase.co';
+    var AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJteGtuZGt3ZWZkZ3NvbWx6bm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1NzAwODIsImV4cCI6MjA5NjE0NjA4Mn0.l1yHhMVYwMqYSL8ub9PtrJPOl7CYr7yqstG2AER1EaU';
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+    function plain(h){ var d=document.createElement('div'); d.innerHTML=String(h||'').replace(/<\/(p|div|li)>/gi,'\n').replace(/<br\s*\/?>/gi,'\n'); return (d.textContent||'').trim(); }
+    function seen(){ try{ var v=+localStorage.getItem('bibly_qna_seen')||0; if(v) return v; }catch(e){} return Date.now()-3*86400000; }
+    function ago(t){ var s=(Date.now()-new Date(t))/1000;
+      if(s<60) return '방금'; if(s<3600) return Math.floor(s/60)+'분 전'; if(s<86400) return Math.floor(s/3600)+'시간 전';
+      if(s<604800) return Math.floor(s/86400)+'일 전'; var d=new Date(t); return (d.getMonth()+1)+'.'+d.getDate(); }
+    function render(rows){
+      if(!Array.isArray(rows)||!rows.length){ sec.classList.add('hidden'); return; }
+      var cut=seen(), n=0;
+      list.innerHTML=rows.slice(0,3).map(function(p){
+        var txt=plain(p.content).replace(/^\[[^\]]+\]\s*/,'');
+        var lines=txt.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+        var ttl=(lines[0]||'(제목 없음)').slice(0,70), body=lines.slice(1).join(' ').slice(0,90);
+        var nw=new Date(p.created_at).getTime()>cut; if(nw) n++;
+        return '<a href="qna-board.html?post='+encodeURIComponent(p.id)+'" '
+          + 'class="group block bg-paper rounded-2xl border '+(nw?'border-[#e5322d]/35':'border-ink/8')+' p-5 hover:border-gold/50 hover:shadow-md transition">'
+          +   '<div class="flex items-center gap-2 mb-2.5">'
+          +     (nw?'<span class="inline-block text-[12px] font-extrabold text-white bg-[#e5322d] rounded-full px-2 py-0.5">N</span>':'')
+          +     '<span class="inline-block rounded-full text-[12.5px] font-semibold px-2.5 py-0.5 '+(p.answered?'bg-gold/10 text-gold">답변 완료':'bg-amber-50 text-amber-700">답변 대기')+'</span>'
+          +     '<span class="text-[12.5px] text-neutral-900/45">'+esc(ago(p.created_at))+'</span>'
+          +   '</div>'
+          +   '<p class="font-bold leading-snug text-[15.5px] group-hover:text-gold transition" data-noi18n="1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(ttl)+'</p>'
+          +   (body?'<p class="text-[13px] text-neutral-900/55 leading-relaxed mt-2" data-noi18n="1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(body)+'</p>':'')
+          +   '<p class="text-[12.5px] text-neutral-900/45 mt-3" data-noi18n="1">'+esc(p.author_name||'회원')+'</p>'
+          + '</a>';
+      }).join('');
+      var c=document.getElementById('qnaNewCnt');
+      if(c){ c.textContent='새 글 '+n; c.classList.toggle('hidden', !n); }
+      sec.classList.remove('hidden');
+    }
+    function load(){
+      fetch(SB+'/rest/v1/community_posts?select=id,author_name,content,created_at,answered&board=eq.qna&is_private=not.is.true&order=created_at.desc&limit=3',
+        { headers:{ apikey:AK, Authorization:'Bearer '+AK } })
+        .then(function(r){ return r.ok ? r.json() : []; }).then(render).catch(function(){});
+    }
+    load();
+    // 다른 탭에서 🔔를 열어 읽음 처리하면 N 도 다시 계산
+    addEventListener('storage', function(e){ if(e.key==='bibly_qna_seen') load(); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) load(); });
+  })();
+
   /* 네이버 블로그 최신글 — content/blog-feed.json(Actions가 RSS로 자동 갱신)을 카드로 렌더.
      글이 없거나 파일을 못 읽으면 섹션 전체를 숨긴다(빈 칸 노출 방지). */
   (function(){

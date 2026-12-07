@@ -17,17 +17,15 @@
       { label:'무료로 시작하기', href:'welcome.html' } ]},
     { label:'성경', href:'bible.html', children:[
       { label:'성경 읽기', href:'bible.html' },
-      { label:'말씀묵상 노트', href:'meditation.html' },
+      { label:'말씀묵상 노트', href:'meditation.html' }, { label:'기도 모음', href:'prayers.html' },
       { label:'성경암송 365', href:'memorize.html' }, { label:'성경 통독표 (1년 1독)', href:'bible-plan.html' },
       { label:'바이블 잉글리시', href:'bible-english.html' },
       { label:'자료실 (PDF 자료)', href:'resources.html' },
       { label:'1611년 킹제임스 서문', href:'kjv-preface.html' },
       { label:'주제별 성경', href:'themes.html' } ]},
-    { label:'위대한 믿음', href:'preachers.html', children:[
-      { label:'위대한 설교자', href:'preachers.html' }, { label:'위대한 기도자', href:'prayers.html' } ]},
     { label:'질의응답', href:'qna.html', children:[
-      { label:'질의응답 전체', href:'qna.html' }, { label:'요한계시록 Q&A', href:'qna.html?room=rev' },
-      { label:'신앙·성경 Q&A', href:'qna.html?room=gen' }, { label:'수강생 질문방', href:'qna-board.html' },
+      { label:'질의응답 전체', href:'qna.html' }, { label:'요한계시록 Q&A', href:'qna.html?room=rev' }, { label:'휴거와 재림 Q&A', href:'rapture.html' },
+      { label:'신앙·성경 Q&A', href:'qna.html?room=gen' }, { label:'이단 바로 알기', href:'heresy.html' }, { label:'수강생 질문방', href:'qna-board.html' },
       { label:'자료실', href:'resources.html' },
       { label:'칼럼', href:'column.html' } ]},
     { label:'스토어', href:'booklet.html', children:[
