@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <script src="/app-mode.js?v=20261207c"></script>
+  <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
   <script src="/site-header.js?v=20261207c"></script>
   <script src="/section-sidenav.js?v=20261207b"></script>
@@ -124,6 +124,7 @@
             <button class="sbItem" data-sec="bible" onclick="sbGo('bible')"><span>성경 통독표</span></button>
             <button class="sbItem" data-sec="books" onclick="sbGo('books')"><span>내 교재·스토어</span></button>
             <a class="sbItem" href="orders.html"><span>주문·결제 내역</span></a>
+            <button class="sbItem" data-act="blocks" data-ios-only onclick="window.biblyBlocks&&biblyBlocks()" style="display:none"><span>차단한 회원 관리</span></button>
             <button class="sbItem" onclick="logout()" style="color:#c0564a"><span style="color:#c0564a">로그아웃</span></button>
             <button class="sbItem" data-act="delete" onclick="deleteAccount()" style="color:#9ca3af"><span style="color:#9ca3af;font-size:13px">회원 탈퇴</span></button>
           </nav>
@@ -1189,6 +1190,7 @@
       nav.querySelectorAll('.sbItem').forEach(function(b){
         var sec = b.getAttribute('data-sec'); var label = (b.textContent || '').trim();
         var act = b.getAttribute('data-act');
+        if(act === 'blocks'){ if(window.BIBLY_IOS) rows += '<button type="button" class="row" data-act="blocks"><span>' + label + '</span>' + CHEV + '</button>'; return; }
         if(act === 'delete'){ rows += '<button type="button" class="row out" data-act="delete" style="color:#9ca3af"><span>' + label + '</span></button>'; return; }
         var isOut = !sec && /로그아웃/.test(label);
         var key = sec || (isOut ? 'logout' : '');
@@ -1207,6 +1209,7 @@
       menu.addEventListener('click', function(e){
         var b = e.target.closest('button.row'); if(!b) return;
         if(b.getAttribute('data-act') === 'delete'){ if(window.deleteAccount) deleteAccount(); return; }
+        if(b.getAttribute('data-act') === 'blocks'){ if(window.biblyBlocks) biblyBlocks(); return; }
         var sec = b.getAttribute('data-sec');
         if(!sec){ if(window.logout) logout(); return; }
         openSec(sec);

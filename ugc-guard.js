@@ -132,10 +132,12 @@
       if(!card || card === document.body || card.textContent.length > bestLen + 1500) card = best.parentElement || best;
       if(card.getAttribute('data-ugc') || card.querySelector(':scope > .ugc-btn')) return;   // 같은 카드에 두 번 붙이지 않음(안쪽 답글 카드는 따로)
       card.setAttribute('data-ugc', k);
+      var host = card;   // 카드가 가로 줄(flex row)이면 글 칸 아래에 붙여 제목이 눌리지 않게
+      try{ var cs = getComputedStyle(card); if(/flex/.test(cs.display) && !/column/.test(cs.flexDirection)){ var c = best; while(c.parentElement && c.parentElement !== card) c = c.parentElement; if(c !== card) host = c; } }catch(e){}
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ugc-btn'; b.setAttribute('data-k', k);
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>신고·차단';
       b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); sheet(r); }, true);
-      card.appendChild(b);
+      host.appendChild(b);
     });
   }
   new MutationObserver(function(ms){
@@ -183,6 +185,20 @@
         });
     });
   }
+  /* MY › 「차단한 회원 관리」(mylearning.html) */
+  window.biblyBlocks = function(){
+    var ids = Object.keys(blocked);
+    var sh = panel('<h4>차단한 회원</h4><p>' + (ids.length ? '차단을 풀면 그 회원의 글·댓글이 다시 보입니다.' : '차단한 회원이 없습니다. 글·댓글의 「신고·차단」 단추로 차단할 수 있습니다.') + '</p>'
+      + ids.map(function(id){ return '<button data-u="' + esc(id) + '">' + esc(blocked[id].name || '회원') + ' <span style="float:right;color:#0b7d53">차단 풀기</span></button>'; }).join('')
+      + '<button data-u="" class="mut">닫기</button>');
+    sh.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var u = b.getAttribute('data-u'); if(!u){ close(); return; }
+      delete blocked[u]; save(KB, blocked); window.biblyBlocks();
+    });
+  };
+  function reveal(){ document.querySelectorAll('[data-ios-only]').forEach(function(e){ e.style.display = ''; }); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
   function done(t, m){
     var sh = panel('<h4>' + t + '</h4><p>' + m + '</p><button data-a="ok" class="mut">확인</button>');
     sh.addEventListener('click', function(e){ if(e.target.closest('button')){ close(); location.reload(); } });

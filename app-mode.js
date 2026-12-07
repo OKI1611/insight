@@ -91,7 +91,7 @@
       try{ new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true }); }catch(e){}
     }
     /* 회원 글·댓글 「신고·차단」(앱스토어 지침 1.2) — 아이폰 앱에서만 */
-    try{ var UG = '/ugc-guard.js?v=20261207b';   /* 페이지가 글을 불러오기 전에 fetch 를 감싸야 하므로 파싱 중이면 동기 로드 */
+    try{ var UG = '/ugc-guard.js?v=20261207c';   /* 페이지가 글을 불러오기 전에 fetch 를 감싸야 하므로 파싱 중이면 동기 로드 */
       if(document.readyState === 'loading') document.write('<script src="' + UG + '"><\/script>');
       else { var ug = document.createElement('script'); ug.src = UG; document.head.appendChild(ug); } }catch(e){}
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
