@@ -9,7 +9,7 @@
   try{
     if(!document.documentElement.classList.contains('app')) return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/app.css?v=20261203a'; document.head.appendChild(l);
-    var j = document.createElement('script'); j.src = '/app-shell.js?v=20261207c'; j.defer = true; document.head.appendChild(j);
+    var j = document.createElement('script'); j.src = '/app-shell.js?v=20261208a'; j.defer = true; document.head.appendChild(j);
   }catch(e){}
 })();
 // ── 다국어: 고른 언어를 화면이 그려지기 전에 표시(html[data-ui]) + i18n.js 불러오기 ──
@@ -22,7 +22,7 @@
     var q = new URLSearchParams(location.search).get('lang');
     if(q && ok[q]) l = q; else { var s = localStorage.getItem('bibly_lang'); if(s && ok[s]) l = s; }
     document.documentElement.setAttribute('data-ui', l);
-    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261207b'; document.head.appendChild(j); }
+    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261208a'; document.head.appendChild(j); }
     // 수강생 질문방 새 글 알림(🔔 + N)
     if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261207b'; qb.defer = true; document.head.appendChild(qb); }
   }catch(e){}
@@ -117,20 +117,28 @@
       { label:'주문·결제 내역', href:'orders.html' },
       { label:'고객센터(주문·배송·반품)', href:'store-help.html' }
     ]},
-    { label:'저자의 책', href:'books.html', children:[
+    { label:'저자의 책', href:'books.html', cols:2, children:[
       { label:'저자의 책 전체', href:'books.html' },
-      { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
-      { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
-      { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
-      { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
-      { label:'결말을 아는 사람', href:'books.html#ending' },
-      { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' },
-      { label:'그 나라에서 만나요', href:'books.html#seeyou' },
-      { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' },
-      { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
-      { label:'가면의 시대', href:'books.html#mask' },
-      { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' },
-      { label:'엄마 향기', href:'books.html#mom' }
+      { label:'종말·예언', href:'books.html?cat=end', children:[
+        { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
+        { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
+        { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
+        { label:'결말을 아는 사람', href:'books.html#ending' },
+        { label:'그 나라에서 만나요', href:'books.html#seeyou' },
+        { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' }
+      ]},
+      { label:'교회와 신앙', href:'books.html?cat=church', children:[
+        { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
+        { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
+        { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' }
+      ]},
+      { label:'성경', href:'books.html?cat=bible', children:[
+        { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' }
+      ]},
+      { label:'에세이·소설', href:'books.html?cat=essay', children:[
+        { label:'가면의 시대', href:'books.html#mask' },
+        { label:'엄마 향기', href:'books.html#mom' }
+      ]}
     ]},
     { label:'아카데미 인증과정', href:'academy.html', children:[
       { label:'과정 소개', href:'academy.html' },
@@ -215,10 +223,11 @@
         var gk = c.children || [];
         var head = '<a href="' + _hrefOf(c.href) + '"' + (gk.length ? ' class="navGroupHead"' : '') + '>' + esc(c.label) + '</a>';
         if(!gk.length) return head;
-        return head + gk.map(function(g){ return '<a href="' + _hrefOf(g.href) + '" class="navSub">' + esc(g.label) + '</a>'; }).join('');
+        return '<div class="navGrp">' + head + gk.map(function(g){ return '<a href="' + _hrefOf(g.href) + '" class="navSub">' + esc(g.label) + '</a>'; }).join('') + '</div>';
       }).join('');
+      // cols:2(예: 저자의 책) → 묶음을 두 단으로 놓아 세로로 길어지지 않게, 오른쪽 끝 메뉴라 오른쪽에 맞춘다
       return '<div class="navItem"><a href="' + href + '" class="biblyTop whitespace-nowrap inline-flex items-center ' + cls + '">' + esc(m.label) + caret + '</a>'
-        + '<div class="navDrop"><div class="navDropCard">' + sub + '</div></div></div>';
+        + '<div class="navDrop' + (m.cols ? ' navR' : '') + '"><div class="navDropCard' + (m.cols ? ' navCols' : '') + '">' + sub + '</div></div></div>';
     }).join('');
   }
 
@@ -261,7 +270,12 @@
         var gk = c.children || [];
         var a = '<a href="' + _hrefOf(c.href) + '" class="py-2 pl-4 border-b border-ink/5 text-[14px] ' + (_kidOn(c.href, kids) ? 'text-gold font-semibold' : 'text-neutral-900/60') + '">└ ' + esc(c.label) + '</a>';
         if(!gk.length) return a;
-        return a + gk.map(function(g){ return '<a href="' + _hrefOf(g.href) + '" class="py-1.5 pl-9 border-b border-ink/5 text-[13px] ' + (_kidOn(g.href, gk) ? 'text-gold font-semibold' : 'text-neutral-900/50') + '">· ' + esc(g.label) + '</a>'; }).join('');
+        // 묶음(단계·책 분류)은 눌러서 펼치는 접이식 — 지금 보고 있는 곳이 든 묶음만 펼쳐 둔다
+        var open = _kidOn(c.href, kids) || gk.some(function(g){ return _kidOn(g.href, gk); });
+        return '<details class="mGrp"' + (open ? ' open' : '') + '><summary class="py-2.5 pl-4 border-b border-ink/5 text-[14px] ' + (open ? 'text-gold font-semibold' : 'text-neutral-900/70 font-medium') + '">└ ' + esc(c.label) + '</summary>'
+          + '<a href="' + _hrefOf(c.href) + '" class="py-2 pl-9 border-b border-ink/5 text-[13.5px] text-gold font-semibold">· 전체 보기</a>'
+          + gk.map(function(g){ return '<a href="' + _hrefOf(g.href) + '" class="py-2 pl-9 border-b border-ink/5 text-[13.5px] ' + (_kidOn(g.href, gk) ? 'text-gold font-semibold' : 'text-neutral-900/55') + '">· ' + esc(g.label) + '</a>'; }).join('')
+          + '</details>';
       }).join('');
       return head + sub;
     }).join('');
@@ -348,6 +362,10 @@
       + '.navDropCard a.navGroupHead{margin-top:.3rem;padding-top:.65rem;border-top:1px solid rgba(21,32,58,.09);font-size:.78rem;font-weight:800;color:#8a94a6;letter-spacing:.06em}'
       + '.navDropCard a.navGroupHead:hover{background:none;color:#00704a}'
       + '.navDropCard a.navSub{padding:.42rem .85rem .42rem 1.35rem;font-size:.84rem;font-weight:500;color:#3c485e}'
+      + '.navDrop.navR{left:auto;right:-40px}.navDropCard.navCols{column-count:2;column-gap:.3rem;min-width:470px}.navCols .navGrp{break-inside:avoid}.navCols>a:first-child{break-after:avoid}'
+      + '.mGrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}.mGrp>summary::-webkit-details-marker{display:none}'
+      + '.mGrp>summary::after{content:"";width:8px;height:8px;margin-right:6px;border-right:2px solid #9aa3b2;border-bottom:2px solid #9aa3b2;transform:rotate(45deg);transition:transform .15s}'
+      + '.mGrp[open]>summary::after{transform:rotate(-135deg)}.mGrp>a{display:block}'
       + '.bibly-topbar a,.bibly-topbar button{color:rgba(247,249,252,.72);white-space:nowrap;transition:color .15s}'
       + '.bibly-topbar a:hover,.bibly-topbar button:hover{color:#ffffff}'
       + '.bibly-topbar .sep{color:rgba(247,249,252,.22)}'

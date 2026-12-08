@@ -5,7 +5,7 @@
   <meta name="google-site-verification" content="ePoQhpRI_U9FHknceSegrMcQqU0yJ_MZCevD-10C4AM" />
   <meta name="naver-site-verification" content="154ec5de3c19670f42623f5224d43fa2b4a030d6" />
   <script src="/app-mode.js?v=20261207d"></script>
-  <script src="/i18n.js?v=20261207b"></script>
+  <script src="/i18n.js?v=20261208a"></script>
   <script src="/qna-notify.js?v=20261207b" defer></script>
   <script src="/content-loader.js?v=20260703f"></script>
   <script src="/notice-bar.js?v=4" defer></script>
@@ -1294,20 +1294,28 @@
         { label:'고객센터(주문·배송·반품)', href:'store-help.html' },
         { label:'내 구매·자료', href:'mylearning.html' }
       ]},
-      { label:'저자의 책', href:'books.html', children:[
+      { label:'저자의 책', href:'books.html', cols:2, children:[
         { label:'저자의 책 전체', href:'books.html' },
-        { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
-        { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
-        { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
-        { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
-        { label:'결말을 아는 사람', href:'books.html#ending' },
-        { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' },
-        { label:'그 나라에서 만나요', href:'books.html#seeyou' },
-        { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' },
-        { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
-        { label:'가면의 시대', href:'books.html#mask' },
-        { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' },
-        { label:'엄마 향기', href:'books.html#mom' }
+        { label:'종말·예언', href:'books.html?cat=end', children:[
+          { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
+          { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
+          { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
+          { label:'결말을 아는 사람', href:'books.html#ending' },
+          { label:'그 나라에서 만나요', href:'books.html#seeyou' },
+          { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' }
+        ]},
+        { label:'교회와 신앙', href:'books.html?cat=church', children:[
+          { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
+          { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
+          { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' }
+        ]},
+        { label:'성경', href:'books.html?cat=bible', children:[
+          { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' }
+        ]},
+        { label:'에세이·소설', href:'books.html?cat=essay', children:[
+          { label:'가면의 시대', href:'books.html#mask' },
+          { label:'엄마 향기', href:'books.html#mom' }
+        ]}
       ]},
       { label:'아카데미 인증과정', href:'academy.html', children:[
         { label:'과정 소개', href:'academy.html' },
@@ -1333,7 +1341,11 @@
           +'.navDropCard a:hover{background:#f4f5f7;color:#00704a}'
           +'.navDropCard a.navGroupHead{margin-top:.3rem;padding-top:.65rem;border-top:1px solid rgba(21,32,58,.09);font-size:.78rem;font-weight:800;color:#8a94a6;letter-spacing:.06em}'
           +'.navDropCard a.navGroupHead:hover{background:none;color:#00704a}'
-          +'.navDropCard a.navSub{padding:.42rem .85rem .42rem 1.35rem;font-size:.84rem;font-weight:500;color:#3c485e}';
+          +'.navDropCard a.navSub{padding:.42rem .85rem .42rem 1.35rem;font-size:.84rem;font-weight:500;color:#3c485e}'
+          +'.navDrop.navR{left:auto;right:-40px}.navDropCard.navCols{column-count:2;column-gap:.3rem;min-width:470px}.navCols .navGrp{break-inside:avoid}.navCols>a:first-child{break-after:avoid}'
+          +'.mGrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}.mGrp>summary::-webkit-details-marker{display:none}'
+          +'.mGrp>summary::after{content:"";width:8px;height:8px;margin-right:6px;border-right:2px solid #9aa3b2;border-bottom:2px solid #9aa3b2;transform:rotate(45deg);transition:transform .15s}'
+          +'.mGrp[open]>summary::after{transform:rotate(-135deg)}.mGrp>a{display:block}';
         document.head.appendChild(st);
       }
       document.getElementById('mainmenu').innerHTML = (menu || []).map(m => {
@@ -1348,9 +1360,10 @@
           const gk=c.children||[];
           const head=`<a href="${_hrefI(c.href)}"${gk.length?' class="navGroupHead"':''}>${c.label}</a>`;
           if(!gk.length) return head;
-          return head + gk.map(g=>`<a href="${_hrefI(g.href)}" class="navSub">${g.label}</a>`).join('');
+          return `<div class="navGrp">${head}${gk.map(g=>`<a href="${_hrefI(g.href)}" class="navSub">${g.label}</a>`).join('')}</div>`;
         }).join('');
-        return `<div class="navItem"><a href="${href}" class="biblyTop transition whitespace-nowrap inline-flex items-center${goldCls}">${label}${caret}</a><div class="navDrop"><div class="navDropCard">${sub}</div></div></div>`;
+        // cols:2(저자의 책) → 두 단 드롭다운(site-header.js 와 같음)
+        return `<div class="navItem"><a href="${href}" class="biblyTop transition whitespace-nowrap inline-flex items-center${goldCls}">${label}${caret}</a><div class="navDrop${m.cols?' navR':''}"><div class="navDropCard${m.cols?' navCols':''}">${sub}</div></div></div>`;
       }).join('');
       const mob = document.getElementById('mobilemenuLinks');
       if(mob) mob.innerHTML = (menu || []).map(m => {
@@ -1361,7 +1374,11 @@
           const gk=c.children||[];
           const a=`<a href="${_hrefI(c.href)}" onclick="closeMobileMenu()" class="py-2 pl-4 border-b border-ink/5 text-[14px] text-neutral-900/60 hover:text-gold transition">└ ${c.label}</a>`;
           if(!gk.length) return a;
-          return a + gk.map(g=>`<a href="${_hrefI(g.href)}" onclick="closeMobileMenu()" class="py-1.5 pl-9 border-b border-ink/5 text-[13px] text-neutral-900/50 hover:text-gold transition">· ${g.label}</a>`).join('');
+          // 묶음(단계·책 분류)은 눌러서 펼치는 접이식
+          return `<details class="mGrp"><summary class="py-2.5 pl-4 border-b border-ink/5 text-[14px] text-neutral-900/70 font-medium">└ ${c.label}</summary>`
+            + `<a href="${_hrefI(c.href)}" onclick="closeMobileMenu()" class="py-2 pl-9 border-b border-ink/5 text-[13.5px] text-gold font-semibold">· 전체 보기</a>`
+            + gk.map(g=>`<a href="${_hrefI(g.href)}" onclick="closeMobileMenu()" class="py-2 pl-9 border-b border-ink/5 text-[13.5px] text-neutral-900/55 hover:text-gold transition">· ${g.label}</a>`).join('')
+            + `</details>`;
         }).join('');
         return head+sub;
       }).join('');

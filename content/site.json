@@ -321,54 +321,79 @@
           "href": "books.html"
         },
         {
-          "label": "천년왕국을 아십니까 (대표작)",
-          "href": "books.html#millennium"
+          "label": "종말·예언",
+          "href": "books.html?cat=end",
+          "children": [
+            {
+              "label": "천년왕국을 아십니까 (대표작)",
+              "href": "books.html#millennium"
+            },
+            {
+              "label": "라스트 세븐 (신간)",
+              "href": "books.html#lastseven"
+            },
+            {
+              "label": "THE MARK 더 마크 (신간)",
+              "href": "books.html#mark"
+            },
+            {
+              "label": "결말을 아는 사람",
+              "href": "books.html#ending"
+            },
+            {
+              "label": "그 나라에서 만나요",
+              "href": "books.html#seeyou"
+            },
+            {
+              "label": "마귀는 거짓말을 하지 않는다",
+              "href": "books.html#devil"
+            }
+          ]
         },
         {
-          "label": "라스트 세븐 (신간)",
-          "href": "books.html#lastseven"
+          "label": "교회와 신앙",
+          "href": "books.html?cat=church",
+          "children": [
+            {
+              "label": "새겨진 이름 (신간)",
+              "href": "books.html#engraved"
+            },
+            {
+              "label": "가이사의 교회, 하나님의 교회",
+              "href": "books.html#caesar"
+            },
+            {
+              "label": "교회를 떠나고서야, 예수를 만났다",
+              "href": "books.html#church"
+            }
+          ]
         },
         {
-          "label": "새겨진 이름 (신간)",
-          "href": "books.html#engraved"
+          "label": "성경",
+          "href": "books.html?cat=bible",
+          "children": [
+            {
+              "label": "킹제임스 성경 정본역 한영대역",
+              "href": "books.html#kjv"
+            }
+          ]
         },
         {
-          "label": "THE MARK 더 마크 (신간)",
-          "href": "books.html#mark"
-        },
-        {
-          "label": "결말을 아는 사람",
-          "href": "books.html#ending"
-        },
-        {
-          "label": "킹제임스 성경 정본역 한영대역",
-          "href": "books.html#kjv"
-        },
-        {
-          "label": "그 나라에서 만나요",
-          "href": "books.html#seeyou"
-        },
-        {
-          "label": "마귀는 거짓말을 하지 않는다",
-          "href": "books.html#devil"
-        },
-        {
-          "label": "가이사의 교회, 하나님의 교회",
-          "href": "books.html#caesar"
-        },
-        {
-          "label": "가면의 시대",
-          "href": "books.html#mask"
-        },
-        {
-          "label": "교회를 떠나고서야, 예수를 만났다",
-          "href": "books.html#church"
-        },
-        {
-          "label": "엄마 향기",
-          "href": "books.html#mom"
+          "label": "에세이·소설",
+          "href": "books.html?cat=essay",
+          "children": [
+            {
+              "label": "가면의 시대",
+              "href": "books.html#mask"
+            },
+            {
+              "label": "엄마 향기",
+              "href": "books.html#mom"
+            }
+          ]
         }
-      ]
+      ],
+      "cols": 2
     },
     {
       "label": "아카데미 인증과정",

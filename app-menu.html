@@ -247,6 +247,8 @@
             <a class="btn" style="margin-top:14px" href="/books#${esc(b.id)}">자세한 소개 보기</a>`);
         };
         const want = sp.get('id'); if(want){ const i = books.findIndex(b => b.id === want); if(i >= 0) setTimeout(() => showBook(i), 200); }
+        // 메뉴의 책 분류(종말·예언 등)로 들어오면 그 분류 줄로 바로 이동
+        const wantCat = sp.get('cat'); if(wantCat && !want){ const cb = document.querySelector('.bchips button[data-g="' + wantCat + '"]'); if(cb) setTimeout(() => cb.click(), 250); }
       },
       // ── 공지·이벤트: 목록 → 눌러서 본문 ──
       async notices(){ return listNotices('notice'); },
@@ -622,6 +624,6 @@
     })();
   </script>
   <script src="/auth-header.js?v=20261203a"></script>
-  <script src="/app-shell.js?v=20261207c"></script>
+  <script src="/app-shell.js?v=20261208a"></script>
 </body>
 </html>

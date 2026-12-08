@@ -100,7 +100,7 @@
     if(!h) return '#';
     var m = h.match(/^\/?([\w-]+\.html)(\?[^#]*)?(#.*)?$/); if(!m) return h;
     var file = m[1], q = m[2] || '', hash = m[3] || '';
-    if(file === 'books.html') return '/app-menu?p=books' + (hash ? '&id=' + hash.slice(1) : '');
+    if(file === 'books.html'){ var bc = (q.match(/cat=(\w+)/) || [])[1]; return '/app-menu?p=books' + (hash ? '&id=' + hash.slice(1) : '') + (bc ? '&cat=' + bc : ''); }
     if(file === 'qna.html'){ var r = (q.match(/room=(\w+)/) || [])[1]; return '/app-menu?p=qna' + (r ? '&room=' + r : ''); }
     if(APPROUTE[file] && !hash) return APPROUTE[file];
     return '/' + file.replace(/\.html$/, '') + q + hash;

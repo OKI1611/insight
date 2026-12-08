@@ -31,20 +31,29 @@
     { label:'스토어', href:'booklet.html', children:[
       { label:'PDF 책자·이용권', href:'booklet.html' },
       { label:'고객센터(주문·배송·반품)', href:'store-help.html' }, { label:'내 구매·자료', href:'mylearning.html' } ]},
-    { label:'저자의 책', href:'books.html', children:[
+    { label:'저자의 책', href:'books.html', cols:2, children:[
       { label:'저자의 책 전체', href:'books.html' },
-      { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
-      { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
-      { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
-      { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
-      { label:'결말을 아는 사람', href:'books.html#ending' },
-      { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' },
-      { label:'그 나라에서 만나요', href:'books.html#seeyou' },
-      { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' },
-      { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
-      { label:'가면의 시대', href:'books.html#mask' },
-      { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' },
-      { label:'엄마 향기', href:'books.html#mom' } ]},
+      { label:'종말·예언', href:'books.html?cat=end', children:[
+        { label:'천년왕국을 아십니까 (대표작)', href:'books.html#millennium' },
+        { label:'라스트 세븐 (신간)', href:'books.html#lastseven' },
+        { label:'THE MARK 더 마크 (신간)', href:'books.html#mark' },
+        { label:'결말을 아는 사람', href:'books.html#ending' },
+        { label:'그 나라에서 만나요', href:'books.html#seeyou' },
+        { label:'마귀는 거짓말을 하지 않는다', href:'books.html#devil' }
+      ]},
+      { label:'교회와 신앙', href:'books.html?cat=church', children:[
+        { label:'새겨진 이름 (신간)', href:'books.html#engraved' },
+        { label:'가이사의 교회, 하나님의 교회', href:'books.html#caesar' },
+        { label:'교회를 떠나고서야, 예수를 만났다', href:'books.html#church' }
+      ]},
+      { label:'성경', href:'books.html?cat=bible', children:[
+        { label:'킹제임스 성경 정본역 한영대역', href:'books.html#kjv' }
+      ]},
+      { label:'에세이·소설', href:'books.html?cat=essay', children:[
+        { label:'가면의 시대', href:'books.html#mask' },
+        { label:'엄마 향기', href:'books.html#mom' }
+      ]}
+    ]},
     { label:'아카데미 인증과정', href:'academy.html', children:[
       { label:'과정 소개', href:'academy.html' }, { label:'급수 패키지·수강료', href:'academy.html#packages' },
       { label:'등록 신청', href:'academy.html#apply' } ]}
@@ -179,7 +188,10 @@
           return;
         }
         // 손자 메뉴가 있는 항목(예: 전체 커리큘럼) → 접이식 서브그룹(현재 섹션이면 펼침)
-        h += '<div class="sn-sub' + (isCur ? ' open' : '') + '">'
+        // 지금 보는 묶음만 펼친다(예: books.html?cat=end · #devil · curriculum.html?track=4) — 다 펼치면 메뉴가 너무 길어진다
+        var subOn = isCur && [c].concat(gk).some(function(x){ if(base(x.href) !== page) return false; var hh = hashOf(x.href), qq = queryOf(x.href);
+          return hh ? (location.hash || '') === hh : (qq ? queryMatch(qq) : false); });
+        h += '<div class="sn-sub' + (subOn ? ' open' : '') + '">'
           + '<div class="sn-sub-hd" role="button" tabindex="0"><span>' + c.label + '</span><span class="chev2"></span></div>'
           + '<div class="sn-gkids">'
           + '<a href="' + c.href + '" title="전체 보기">전체 보기</a>'

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261207c"></script>
-  <script src="/section-sidenav.js?v=20261207b"></script>
+  <script src="/site-header.js?v=20261208a"></script>
+  <script src="/section-sidenav.js?v=20261208a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>저자의 책 — 오광일 출간 도서 · BIBLY 바이블 인사이트</title>
   <meta name="description" content="오광일 저자의 출간 도서 — 『천년왕국을 아십니까』, 신간 『라스트 세븐』·『새겨진 이름』·『THE MARK 더 마크』, 『결말을 아는 사람』, 『킹제임스 성경 정본역 : 헤리티지 에디션 한영대역』, 『그 나라에서 만나요』, 『마귀는 거짓말을 하지 않는다』, 『가이사의 교회, 하나님의 교회』, 『가면의 시대』, 『교회를 떠나고서야, 예수를 만났다』, 『엄마 향기』. 책 소개와 구매 안내." />
@@ -57,6 +57,9 @@
     /* ── 책 가판대 — 표지를 선반 위에 나란히 진열 ── */
     .shelf{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,4.5vw,42px)}
     .shelfBook{position:relative;display:block;width:clamp(88px,22vw,136px);text-align:center}
+    .bcat{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 1.05rem;border-radius:999px;font-size:14px;font-weight:700;color:#3c485e;background:#fff;border:1px solid rgba(33,58,107,.14);cursor:pointer;transition:all .13s}
+    .bcat span{font-weight:500;opacity:.6}.bcat:hover{border-color:rgba(0,112,74,.45);color:#00704a}
+    .bcat.on{background:#00704a;border-color:#00704a;color:#fff}.bcat.on span{opacity:.85}
     .shelfBook img{display:block;width:100%;height:auto;border-radius:2px;
       box-shadow:0 10px 22px -10px rgba(21,32,58,.45), 0 2px 5px -2px rgba(21,32,58,.3);
       transition:transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s}
@@ -113,8 +116,17 @@
         그리고 공인본문을 저본으로 66권 전권을 새로 옮긴 한영대역 성경 — 열두 권의 책으로 만나실 수 있습니다.
       </p>
 
+      <!-- 책 분류 단추 — 메뉴 「저자의 책 › 종말·예언」 등이 books.html?cat=… 로 들어온다(2026-12-08) -->
+      <nav id="bookCats" class="mt-8 flex flex-wrap gap-2" aria-label="책 분류">
+        <button type="button" data-cat="" class="bcat on">전체 <span>12</span></button>
+        <button type="button" data-cat="end" class="bcat">종말·예언 <span>6</span></button>
+        <button type="button" data-cat="church" class="bcat">교회와 신앙 <span>3</span></button>
+        <button type="button" data-cat="bible" class="bcat">성경 <span>1</span></button>
+        <button type="button" data-cat="essay" class="bcat">에세이·소설 <span>2</span></button>
+      </nav>
+
       <!-- 책 가판대 — 표지를 눌러 각 책 소개로 이동. 새 책은 맨 앞에 두고 shelfNew 배지를 단다 -->
-      <div class="mt-9 md:mt-11">
+      <div class="mt-6 md:mt-8">
         <div class="shelfScroll"><div class="shelfInner">
         <div class="shelf">
           <a href="#millennium" class="shelfBook" aria-label="천년왕국을 아십니까 소개 보기">
@@ -1420,6 +1432,38 @@
     </section>
 
   </main>
+
+  <script>
+  /* 책 분류로 걸러 보기 — ?cat=end|church|bible|essay. 분류는 앱(app-menu 「저자의 책」)과 같은 4묶음.
+     새 책을 넣으면 아래 CAT 에 id 를 더하고, 분류 단추의 권수와 content/site.json 메뉴(저자의 책 › 분류) 에도 넣는다. */
+  (function(){
+    var CAT = { millennium:'end', lastseven:'end', mark:'end', ending:'end', seeyou:'end', devil:'end',
+                engraved:'church', caesar:'church', church:'church', kjv:'bible', mask:'essay', mom:'essay' };
+    var nav = document.getElementById('bookCats'); if(!nav) return;
+    var hint = document.querySelector('.shelfHint');
+    function apply(cat, push){
+      if(cat && !/^(end|church|bible|essay)$/.test(cat)) cat = '';
+      Object.keys(CAT).forEach(function(id){
+        var hide = !!cat && CAT[id] !== cat;
+        var a = document.getElementById(id); if(a) a.style.display = hide ? 'none' : '';
+        document.querySelectorAll('.shelfBook[href="#' + id + '"]').forEach(function(s){ s.style.display = hide ? 'none' : ''; });
+      });
+      // 책 사이 가는 줄은 걸러 볼 때 숨긴다(빈 자리에 줄만 겹쳐 보이지 않게)
+      document.querySelectorAll('main > div.h-px').forEach(function(l){ l.style.display = cat ? 'none' : ''; });
+      if(hint) hint.style.display = cat ? 'none' : '';
+      nav.querySelectorAll('.bcat').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-cat') || '') === cat); });
+      if(push){ var u = new URL(location.href); if(cat) u.searchParams.set('cat', cat); else u.searchParams.delete('cat'); u.hash = ''; history.replaceState(null, '', u.pathname + u.search); }
+    }
+    nav.addEventListener('click', function(e){ var b = e.target.closest('.bcat'); if(b) apply(b.getAttribute('data-cat') || '', true); });
+    // 다른 분류의 책으로 바로 가는 링크(#devil 등)를 누르면 전체로 되돌려 그 책이 보이게
+    addEventListener('hashchange', function(){ var id = location.hash.slice(1), c = new URLSearchParams(location.search).get('cat');
+      if(CAT[id] && c && CAT[id] !== c){ apply('', false); var u = new URL(location.href); u.searchParams.delete('cat'); history.replaceState(null, '', u.pathname + u.hash);
+        var el = document.getElementById(id); if(el) el.scrollIntoView(); } });
+    var c0 = new URLSearchParams(location.search).get('cat') || '';
+    if(c0){ if(location.hash && CAT[location.hash.slice(1)] && CAT[location.hash.slice(1)] !== c0) c0 = '';
+      apply(c0, false); if(c0 && !location.hash) setTimeout(function(){ nav.scrollIntoView({ block:'start' }); scrollBy(0, -90); }, 60); }
+  })();
+  </script>
 
 </body>
 </html>
