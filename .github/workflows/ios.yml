@@ -44,8 +44,9 @@ jobs:
 
       - name: 컴파일 확인 + 화면 사진 (시뮬레이터, 서명 없음)
         if: ${{ !inputs.upload }}
+        shell: bash {0}
         run: |
-          set -o pipefail
+          set +e
           SIM=$(xcrun simctl list devices available | grep -oE 'iPhone 1[5-7]( Pro)? \(' | head -1 | sed 's/ ($//')
           [ -n "$SIM" ] || SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9][^(]*' | head -1 | sed 's/ *$//')
           echo "시뮬레이터: $SIM"
@@ -63,7 +64,8 @@ jobs:
             m=$(echo "$line" | sed -E 's#^.*: error: (.*)$#\1#')
             echo "::error file=ios/$f,line=$l::$m"
           done
-          grep -E 'Test Case .* (passed|failed)|\*\* (TEST|BUILD) ' "$RUNNER_TEMP/build.log" | tail -n 20 || true
+          grep -E 'Test Case .* (passed|failed)|\*\* (TEST|BUILD) |error:' "$RUNNER_TEMP/build.log" | sort -u | tail -n 40
+          echo "::notice::$(grep -cE ': error: ' "$RUNNER_TEMP/build.log") compile errors · $(ls "$TEST_RUNNER_SHOT_DIR" | wc -l) shots"
           ls -la "$TEST_RUNNER_SHOT_DIR" || true
           echo "SHOTS=$TEST_RUNNER_SHOT_DIR" >> "$GITHUB_ENV"
 
@@ -71,8 +73,10 @@ jobs:
         if: ${{ !inputs.upload && always() }}
         working-directory: .
         run: |
+          SHOTS="${SHOTS:-$RUNNER_TEMP/shots}"
           [ -d "$SHOTS" ] || exit 0
-          cp "$RUNNER_TEMP/build.log" "$SHOTS/build.log" 2>/dev/null || true
+          grep -E ': error: |error:|warning: .*deprecated|Test Case|\*\* ' "$RUNNER_TEMP/build.log" | sort -u | head -n 300 > "$SHOTS/errors.txt" 2>/dev/null || true
+          tail -n 400 "$RUNNER_TEMP/build.log" > "$SHOTS/build-tail.log" 2>/dev/null || true
           cd "$SHOTS"
           git init -q -b ios-shots
           git config user.name "github-actions"
