@@ -16,6 +16,7 @@ struct HomeView: View {
                     if let v = bible.verseOfDay() { todayVerse(v) }
                     continueRow
                     newLectures
+                    groupsRow
                     shortcuts
                     Text("성경 본문 · 킹제임스 성경 정본역(正本譯) : 헤리티지 에디션")
                         .font(.system(size: 12)).foregroundColor(Theme.soft)
@@ -41,23 +42,24 @@ struct HomeView: View {
             Text(Date.now.formatted(.dateTime.month(.wide).day().weekday(.wide).locale(Locale(identifier: "ko_KR"))))
                 .font(.system(size: 14, weight: .semibold)).foregroundColor(Theme.gold)
             Text("바이블 인사이트 아카데미")
-                .font(.system(size: 24, weight: .bold, design: .serif)).foregroundColor(Theme.navy)
+                .font(Theme.serif(25, bold: true)).foregroundColor(Theme.navy)
         }
         .padding(.top, 12)
     }
 
     private func todayVerse(_ v: DailyVerse) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             Text("오늘의 말씀").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.gold)
             Text(v.text)
-                .font(.system(size: 21, design: .serif))
+                .font(Theme.serif(21))
                 .lineSpacing(9)
                 .foregroundColor(.white)
+                .shadow(color: .black.opacity(0.25), radius: 6, y: 1)
             HStack {
-                Text(v.ref).font(.system(size: 15, weight: .semibold)).foregroundColor(.white.opacity(0.85))
+                Text(v.ref).font(.system(size: 15, weight: .semibold)).foregroundColor(.white.opacity(0.9))
                 Spacer()
                 Button { share = "\(v.text)\n— \(v.ref) (정본역)" } label: {
-                    Image(systemName: "square.and.arrow.up").foregroundColor(.white.opacity(0.85)).padding(6)
+                    Image(systemName: "square.and.arrow.up").foregroundColor(.white.opacity(0.9)).padding(6)
                 }
                 .accessibilityLabel("말씀 공유")
                 Button { router.openBible(BibleRef(book: v.b, chapter: v.c, verse: v.v)) } label: {
@@ -70,8 +72,43 @@ struct HomeView: View {
             }
         }
         .padding(22)
-        .background(LinearGradient(colors: [Theme.navy, Theme.navy.opacity(0.88)], startPoint: .topLeading, endPoint: .bottomTrailing))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .padding(.top, 70)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            ZStack {
+                Image("art_hero").resizable().scaledToFill()
+                LinearGradient(colors: [Theme.navy.opacity(0.15), Theme.navy.opacity(0.75), Theme.navy.opacity(0.96)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: Theme.navy.opacity(0.18), radius: 14, y: 6)
+    }
+
+    /// 과목 묶음 둘러보기 — 그림 카드
+    @ViewBuilder private var groupsRow: some View {
+        let groups = course.groups.filter { g in course.tracks.contains { ($0.group ?? "그 외") == g && !$0.freeLessons.isEmpty } }
+        if !groups.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(text: "과목 둘러보기", trailing: "전체 강의") { router.tab = .lectures }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(groups, id: \.self) { g in
+                            Button {
+                                router.lectureGroup = g
+                                router.tab = .lectures
+                            } label: {
+                                ArtBanner(image: Theme.groupArt(g), title: g,
+                                          subtitle: "\(course.tracks.filter { ($0.group ?? "그 외") == g }.reduce(0) { $0 + $1.freeLessons.count })강",
+                                          height: 130)
+                                    .frame(width: 230)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @ViewBuilder private var continueRow: some View {
@@ -146,7 +183,9 @@ struct HomeView: View {
                 shortcut("book", "성경 읽기", "정본역 · KJV 한영") { router.tab = .bible }
                 shortcut("character.book.closed", "성경사전", "5,453항목") { router.tab = .dict }
                 shortcut("play.rectangle", "강의 목록", "\(course.allLessons.count)강 무료") { router.tab = .lectures }
-                shortcut("questionmark.bubble", "질의응답", "말씀 질문과 답") { router.openWeb("/qna", title: "질의응답") }
+                shortcut("questionmark.bubble", "질문과 답", "말씀 질문과 답") { router.openWeb("/app-menu?p=qna", title: "질문과 답") }
+                shortcut("square.grid.2x2", "주제별 성경", "주제로 읽는 말씀") { router.openWeb("/app-menu?p=themes", title: "주제별 성경") }
+                shortcut("character.bubble", "바이블 잉글리시", "성경으로 영어") { router.openWeb("/app-menu?p=english", title: "바이블 잉글리시") }
             }
         }
     }

@@ -31,6 +31,7 @@ final class AppRouter: ObservableObject {
     @Published var tab: AppTab = .home
     @Published var bibleTarget: BibleRef?          // 성경 탭에서 열 위치
     @Published var web: WebDestination?            // 홈페이지 화면(시트)
+    @Published var lectureGroup: String?           // 강의 탭에서 펼칠 과목 묶음
 
     private init() {
         // 자동 화면 검사(GitHub Actions)용: 실행 인수 -shotTab bible 처럼 주면 그 탭으로 시작

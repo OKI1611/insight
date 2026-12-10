@@ -45,8 +45,13 @@ struct MyView: View {
                             Text("\(Int(user.fontSize))").foregroundColor(Theme.soft)
                         }
                         Slider(value: $user.fontSize, in: 14...32, step: 1)
+                        Picker("글꼴", selection: $user.serifBible) {
+                            Text("명조체").tag(true)
+                            Text("고딕체").tag(false)
+                        }
+                        .pickerStyle(.segmented)
                         Text("태초에 말씀이 계셨고 그 말씀이 하나님과 함께 계셨으며")
-                            .font(.system(size: user.fontSize))
+                            .font(Theme.bibleFont(user.fontSize))
                             .foregroundColor(Theme.ink)
                     }
                     .padding(.vertical, 4)
@@ -62,11 +67,17 @@ struct MyView: View {
                     }
                 } header: { Text("읽기 · 알림") }
 
-                Section("함께하기") {
-                    webRow("questionmark.bubble", "질의응답", "/qna")
-                    webRow("bubble.left.and.bubble.right", "수강생 질문방", "/qna-board")
-                    webRow("books.vertical", "저자의 책", "/books")
-                }
+                Section {
+                    webRow("questionmark.bubble", "질문과 답", "/app-menu?p=qna")
+                    webRow("bubble.left.and.bubble.right", "수강생 질문방", "/app-menu?p=board")
+                    webRow("square.grid.2x2", "주제별 성경", "/app-menu?p=themes")
+                    webRow("character.bubble", "바이블 잉글리시", "/app-menu?p=english")
+                    webRow("text.book.closed", "성경 번역 이야기", "/app-menu?p=notes")
+                    webRow("folder", "자료실", "/app-menu?p=resources")
+                    webRow("megaphone", "공지사항", "/app-menu?p=notices")
+                    webRow("books.vertical", "저자의 책", "/app-menu?p=books")
+                    webRow("magnifyingglass", "전체 검색", "/app-menu?p=search")
+                } header: { Text("더 많은 코너") }
 
                 Section("앱 정보") {
                     webRow("doc.text", "이용약관", "/terms")

@@ -29,6 +29,10 @@ struct WebView: UIViewRepresentable {
         config.allowsInlineMediaPlayback = true            // 유튜브 강의를 화면 안에서 재생
         config.mediaTypesRequiringUserActionForPlayback = []
         config.websiteDataStore = .default()               // 로그인 유지(localStorage)
+        // 안드로이드 앱용 화면(app-shell)의 위 제목 막대·아래 탭 막대는 아이폰 앱의 탭·제목과 겹치므로 숨긴다
+        let css = "#appTabs,#appBar{display:none!important}:root:root body{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}"
+        let js = "(function(){var s=document.createElement('style');s.textContent='\(css)';(document.head||document.documentElement).appendChild(s);})();"
+        config.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator

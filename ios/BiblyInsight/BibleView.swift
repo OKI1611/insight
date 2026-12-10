@@ -42,6 +42,7 @@ struct BibleView: View {
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
+                        Button { user.serifBible.toggle() } label: { Label(user.serifBible ? "고딕체로 보기" : "명조체로 보기", systemImage: "textformat") }
                         Button { user.fontSize = min(user.fontSize + 2, 32) } label: { Label("글자 크게", systemImage: "textformat.size.larger") }
                         Button { user.fontSize = max(user.fontSize - 2, 14) } label: { Label("글자 작게", systemImage: "textformat.size.smaller") }
                     } label: { Image(systemName: "textformat.size") }
@@ -127,14 +128,14 @@ struct BibleView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     Text(store.title(BibleRef(book: ref.book, chapter: ref.chapter, verse: nil)))
-                        .font(.system(size: 26, weight: .bold, design: .serif))
+                        .font(Theme.serif(26, bold: true))
                         .foregroundColor(Theme.navy)
                         .padding(.bottom, 14)
                     ForEach(0..<count, id: \.self) { i in
                         let v = i + 1
                         if let h = heads[v], user.bibleMode != .english {
                             Text(h)
-                                .font(.system(size: user.fontSize - 2, weight: .bold))
+                                .font(Theme.bibleFont(user.fontSize - 2, bold: true))
                                 .foregroundColor(Theme.gold)
                                 .padding(.top, v == 1 ? 0 : 18)
                                 .padding(.bottom, 8)
@@ -180,7 +181,7 @@ struct BibleView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     if user.bibleMode != .english {
                         Text(kr)
-                            .font(.system(size: user.fontSize))
+                            .font(Theme.bibleFont(user.fontSize))
                             .lineSpacing(user.fontSize * 0.45)
                             .foregroundColor(Theme.ink)
                     }

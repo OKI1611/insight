@@ -119,9 +119,9 @@ struct DictionaryView: View {
     private var home: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("\(store.entries.count.formatted())항목 · 인터넷 없이")
-                        .font(.system(size: 14, weight: .semibold)).foregroundColor(Theme.gold)
+                VStack(alignment: .leading, spacing: 10) {
+                    ArtBanner(image: "art_dict", title: "비블리 성경사전",
+                              subtitle: "\(store.entries.count.formatted())항목 · 인터넷 없이", height: 170)
                     Text("성경의 인물 · 지명 · 용어를 원어와 관련 구절로 풀었습니다. 구절을 누르면 성경이 바로 열립니다.")
                         .font(.system(size: 16)).foregroundColor(Theme.ink.opacity(0.8))
                 }
@@ -174,7 +174,7 @@ struct DictDetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 6) {
                     if let c = entry.category { Text(c).font(.system(size: 13, weight: .bold)).foregroundColor(Theme.gold) }
-                    Text(entry.term).font(.system(size: 30, weight: .bold, design: .serif)).foregroundColor(Theme.navy)
+                    Text(entry.term).font(Theme.serif(30, bold: true)).foregroundColor(Theme.navy)
                     if let en = entry.en, !en.isEmpty { Text(en).font(.system(size: 17)).foregroundColor(Theme.soft) }
                     if let o = entry.original, !o.isEmpty {
                         Text("원어 · \(o)").font(.system(size: 15)).foregroundColor(Theme.ink.opacity(0.75))

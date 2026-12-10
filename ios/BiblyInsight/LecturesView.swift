@@ -4,36 +4,58 @@ import WebKit
 /// 강의 탭 — 과목 목록 → 강의 목록 → 강의 보기(유튜브 재생 · 장면 · 요약 노트 · 확인 문제)
 struct LecturesView: View {
     @StateObject private var course = CourseStore.shared
-    @State private var group: String = "전체"
+    @EnvironmentObject var router: AppRouter
     @State private var path = NavigationPath()
+
+    private var groups: [String] {
+        course.groups.filter { g in course.tracks.contains { ($0.group ?? "그 외") == g && !$0.freeLessons.isEmpty } }
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(["전체"] + course.groups, id: \.self) { g in
-                                Button { group = g } label: {
-                                    Text(g).font(.system(size: 15, weight: .semibold))
-                                        .padding(.horizontal, 14).padding(.vertical, 8)
-                                        .background(group == g ? Theme.navy : Color.white)
-                                        .foregroundColor(group == g ? .white : Theme.ink)
-                                        .clipShape(Capsule())
-                                        .overlay(Capsule().stroke(Theme.line))
-                                }
-                            }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(course.allLessons.count)강 · 모두 무료").font(.system(size: 14, weight: .semibold)).foregroundColor(Theme.gold)
+                            Text("말씀을 차근차근, 과목별로").font(Theme.serif(22, bold: true)).foregroundColor(Theme.navy)
                         }
                         .padding(.horizontal, 20)
-                    }
-                    VStack(spacing: 12) {
-                        ForEach(course.tracks.filter { (group == "전체" || ($0.group ?? "그 외") == group) && !$0.freeLessons.isEmpty }) { t in
-                            NavigationLink(value: t) { trackCard(t) }.buttonStyle(.plain)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(groups, id: \.self) { g in
+                                    Button {
+                                        withAnimation { proxy.scrollTo(g, anchor: .top) }
+                                    } label: {
+                                        Text(g).font(.system(size: 15, weight: .semibold))
+                                            .padding(.horizontal, 14).padding(.vertical, 8)
+                                            .background(Color.white)
+                                            .foregroundColor(Theme.ink)
+                                            .clipShape(Capsule())
+                                            .overlay(Capsule().stroke(Theme.line))
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 20)
                         }
+                        ForEach(groups, id: \.self) { g in
+                            let tracks = course.tracks.filter { ($0.group ?? "그 외") == g && !$0.freeLessons.isEmpty }
+                            VStack(alignment: .leading, spacing: 10) {
+                                ArtBanner(image: Theme.groupArt(g), title: g,
+                                          subtitle: "\(tracks.count)과목 · \(tracks.reduce(0) { $0 + $1.freeLessons.count })강")
+                                ForEach(tracks) { t in
+                                    NavigationLink(value: t) { trackCard(t) }.buttonStyle(.plain)
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                            .id(g)
+                        }
+                        Color.clear.frame(height: 10)
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.vertical, 14)
                 }
-                .padding(.vertical, 14)
+                .onAppear { jump(proxy) }
+                .onChange(of: router.lectureGroup) { _ in jump(proxy) }
             }
             .background(Theme.paper.ignoresSafeArea())
             .navigationTitle("강의")
@@ -42,18 +64,30 @@ struct LecturesView: View {
             .navigationDestination(for: Track.self) { t in TrackView(track: t) }
             .navigationDestination(for: Lesson.self) { l in LessonView(lesson: l) }
         }
-        .onAppear { if course.tracks.isEmpty || !course.refreshing { course.refresh() } }
+        .onAppear { if !course.refreshing { course.refresh() } }
+    }
+
+    private func jump(_ proxy: ScrollViewProxy) {
+        guard let g = router.lectureGroup else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            withAnimation { proxy.scrollTo(g, anchor: .top) }
+            router.lectureGroup = nil
+        }
     }
 
     private func trackCard(_ t: Track) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                if let lv = t.level { Text(lv).font(.system(size: 12, weight: .bold)).foregroundColor(Theme.gold) }
-                Spacer()
-                Text("\(t.freeLessons.count)강").font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.soft)
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
+                if let lv = t.level, !lv.isEmpty { Text(lv).font(.system(size: 12, weight: .bold)).foregroundColor(Theme.gold) }
+                Text(t.name).font(.system(size: 18, weight: .bold)).foregroundColor(Theme.ink)
+                if let d = t.tagline ?? t.desc { Text(d).font(.system(size: 14)).foregroundColor(Theme.ink.opacity(0.65)).lineLimit(2) }
             }
-            Text(t.name).font(.system(size: 19, weight: .bold)).foregroundColor(Theme.ink)
-            if let d = t.tagline ?? t.desc { Text(d).font(.system(size: 15)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(2) }
+            Spacer(minLength: 0)
+            VStack(spacing: 2) {
+                Text("\(t.freeLessons.count)").font(.system(size: 20, weight: .bold, design: .rounded)).foregroundColor(Theme.navy)
+                Text("강").font(.system(size: 12)).foregroundColor(Theme.soft)
+            }
+            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.soft)
         }
         .card()
     }

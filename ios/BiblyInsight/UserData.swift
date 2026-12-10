@@ -44,6 +44,8 @@ final class UserData: ObservableObject {
     @Published var bibleMode: BibleMode = .korean { didSet { save(bibleMode, "bibleMode") } }
     /// 본문 글자 크기(pt). 40~70대 기준으로 19 부터 시작
     @Published var fontSize: Double = 19 { didSet { store.set(fontSize, forKey: "fontSize") } }
+    /// 성경 본문 글꼴: 명조(true) · 고딕(false)
+    @Published var serifBible = true { didSet { store.set(serifBible, forKey: "serifBible") } }
     @Published var reminderOn = false { didSet { store.set(reminderOn, forKey: "reminderOn") } }
     @Published var reminderMinutes = 7 * 60 { didSet { store.set(reminderMinutes, forKey: "reminderMinutes") } }
 
@@ -54,6 +56,7 @@ final class UserData: ObservableObject {
         bibleMode = load(BibleMode.self, "bibleMode") ?? .korean
         let fs = store.double(forKey: "fontSize")
         fontSize = fs > 0 ? fs : 19
+        serifBible = store.object(forKey: "serifBible") == nil ? true : store.bool(forKey: "serifBible")
         reminderOn = store.bool(forKey: "reminderOn")
         let rm = store.integer(forKey: "reminderMinutes")
         reminderMinutes = store.object(forKey: "reminderMinutes") == nil ? 7 * 60 : rm

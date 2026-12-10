@@ -19,6 +19,55 @@ enum Theme {
         "purple": Color(red: 0.84, green: 0.78, blue: 1.0),
     ]
     static let markOrder = ["yellow", "green", "blue", "pink", "purple"]
+
+    /// 성경 본문 · 제목용 명조(Noto Serif KR, 앱에 넣은 무료 공개 글꼴 — OFL). 고딕을 고르면 아이폰 기본 글꼴.
+    static func serif(_ size: CGFloat, bold: Bool = false) -> Font {
+        .custom(bold ? "NotoSerifKR-Bold" : "NotoSerifKR-Regular", size: size)
+    }
+
+    static func bibleFont(_ size: CGFloat, bold: Bool = false) -> Font {
+        UserData.shared.serifBible ? serif(size, bold: bold) : .system(size: size, weight: bold ? .bold : .regular)
+    }
+
+    /// 강의 과목 묶음마다 그림(힉스필드로 만든 글자 없는 그림, Assets 의 art_*)
+    static func groupArt(_ group: String) -> String {
+        let map = ["신앙의 기초": "art_g1", "성경으로 더 깊이": "art_g2", "세계관과 분별": "art_g3",
+                   "종말과 예언": "art_g4", "인물에게 배우다": "art_g5", "삶으로 살아내기": "art_g6",
+                   "그 외": "art_g7", "교양 · 특강": "art_g8"]
+        if let n = map[group] { return n }
+        if group.contains("교양") { return "art_g8" }
+        return "art_g7"
+    }
+}
+
+/// 그림 배너 — 그림 위에 아래쪽으로 어두워지는 막을 깔고 흰 글씨
+struct ArtBanner: View {
+    let image: String
+    let title: String
+    var subtitle: String? = nil
+    var height: CGFloat = 150
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            Image(image)
+                .resizable()
+                .scaledToFill()
+                .frame(height: height)
+                .frame(maxWidth: .infinity)
+                .clipped()
+            LinearGradient(colors: [.clear, Theme.navy.opacity(0.35), Theme.navy.opacity(0.88)],
+                           startPoint: .top, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 4) {
+                if let s = subtitle {
+                    Text(s).font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.gold.opacity(0.95))
+                }
+                Text(title).font(Theme.serif(23, bold: true)).foregroundColor(.white)
+            }
+            .padding(18)
+        }
+        .frame(height: height)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
 }
 
 enum Haptics {
