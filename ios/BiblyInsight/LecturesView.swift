@@ -180,6 +180,8 @@ struct LessonView: View {
             .background(Theme.paper)
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.paper, for: .navigationBar)    // 영상의 검은 바탕이 제목 막대로 번지지 않게
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
