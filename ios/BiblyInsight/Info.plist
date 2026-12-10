@@ -51,5 +51,16 @@
 		<string>NotoSerifKR-Regular.ttf</string>
 		<string>NotoSerifKR-Bold.ttf</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.biblynote.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>biblyinsight</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

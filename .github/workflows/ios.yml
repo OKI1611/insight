@@ -47,7 +47,9 @@ jobs:
         shell: bash {0}
         run: |
           set +e
-          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone 1[5-7]( Pro)? \(' | head -1 | sed 's/ ($//')
+          # App Store 스크린샷 규격(6.9형 1320×2868)에 맞춰 Pro Max 를 먼저 고른다
+          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone 1[6-7] Pro Max \(' | head -1 | sed 's/ ($//')
+          [ -n "$SIM" ] || SIM=$(xcrun simctl list devices available | grep -oE 'iPhone 1[5-7]( Pro)? \(' | head -1 | sed 's/ ($//')
           [ -n "$SIM" ] || SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9][^(]*' | head -1 | sed 's/ *$//')
           echo "시뮬레이터: $SIM"
           export TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots"

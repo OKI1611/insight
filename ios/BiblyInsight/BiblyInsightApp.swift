@@ -85,6 +85,15 @@ struct RootView: View {
             WebScreen(destination: dest)
         }
         .onChange(of: router.tab) { _ in Haptics.tap() }
+        // 위젯을 누르면 biblyinsight://bible?b=John&c=3&v=16 으로 들어와 그 구절을 연다
+        .onOpenURL { url in
+            guard url.scheme == "biblyinsight" else { return }
+            let q = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func val(_ k: String) -> String? { q.first { $0.name == k }?.value }
+            if url.host == "bible", let b = val("b"), let c = val("c").flatMap(Int.init) {
+                router.openBible(BibleRef(book: b, chapter: c, verse: val("v").flatMap(Int.init)))
+            }
+        }
     }
 }
 
