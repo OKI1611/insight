@@ -1,0 +1,91 @@
+import XCTest
+
+/// GitHub Actions 에서 시뮬레이터로 앱을 켜고 탭마다 화면 사진을 찍는다(Mac 없이 화면 확인용).
+/// 사진은 SHOT_DIR(기본 /tmp/bibly-shots)에 PNG 로 저장되고, 작업 흐름이 ios-shots 가지에 올린다.
+final class ScreenTourTests: XCTestCase {
+    private var dir: URL!
+    private let app = XCUIApplication()
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        let path = ProcessInfo.processInfo.environment["SHOT_DIR"] ?? "/tmp/bibly-shots"
+        dir = URL(fileURLWithPath: path, isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        app.launch()
+    }
+
+    private func shot(_ name: String, wait: Double = 1.5) {
+        Thread.sleep(forTimeInterval: wait)
+        let png = XCUIScreen.main.screenshot().pngRepresentation
+        try? png.write(to: dir.appendingPathComponent("\(name).png"))
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func tab(_ label: String) {
+        let b = app.tabBars.buttons[label]
+        if b.waitForExistence(timeout: 8) { b.tap() }
+    }
+
+    func testTour() {
+        shot("01-home", wait: 4)
+        app.swipeUp()
+        shot("02-home-scrolled")
+
+        tab("성경")
+        shot("03-bible")
+        let picker = app.buttons["biblePicker"]
+        if picker.waitForExistence(timeout: 5) {
+            picker.tap()
+            shot("04-bible-picker")
+            app.swipeDown(velocity: .fast)
+        }
+        // 절 하나를 눌러 밑줄 메뉴
+        let verse = app.buttons.containing(NSPredicate(format: "label BEGINSWITH '16'")).firstMatch
+        if verse.waitForExistence(timeout: 3) {
+            verse.tap()
+            shot("05-bible-verse-menu")
+            let close = app.buttons["닫기"]
+            if close.waitForExistence(timeout: 3) { close.tap() }
+        }
+
+        tab("강의")
+        shot("06-lectures", wait: 3)
+        let firstTrack = app.scrollViews.buttons.element(boundBy: 0)
+        let cells = app.buttons.matching(NSPredicate(format: "label CONTAINS '강'"))
+        if cells.count > 1 {
+            cells.element(boundBy: 1).tap()
+            shot("07-track")
+            let lesson = app.cells.element(boundBy: 1)
+            if lesson.waitForExistence(timeout: 5) {
+                lesson.tap()
+                shot("08-lesson", wait: 5)
+                let note = app.buttons["요약 노트"]
+                if note.waitForExistence(timeout: 3) { note.tap(); shot("09-lesson-note", wait: 3) }
+                let quiz = app.buttons["확인 문제"]
+                if quiz.waitForExistence(timeout: 3) { quiz.tap(); shot("10-lesson-quiz", wait: 2) }
+            }
+        } else if firstTrack.exists {
+            firstTrack.tap()
+        }
+
+        tab("사전")
+        shot("11-dictionary", wait: 3)
+        let field = app.searchFields.firstMatch
+        if field.waitForExistence(timeout: 5) {
+            field.tap()
+            field.typeText("휴거")
+            shot("12-dictionary-search")
+            let hit = app.cells.firstMatch
+            if hit.waitForExistence(timeout: 5) {
+                hit.tap()
+                shot("13-dictionary-detail")
+            }
+        }
+
+        tab("MY")
+        shot("14-my")
+    }
+}

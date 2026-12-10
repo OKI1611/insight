@@ -5,12 +5,16 @@ import SafariServices
 final class WebModel: ObservableObject {
     @Published var progress: Double = 0
     @Published var failed = false
+    @Published var title = ""
     weak var webView: WKWebView?
+    let startURL: URL
+
+    init(startURL: URL = AppConfig.startURL) { self.startURL = startURL }
 
     func retry() {
         failed = false
         guard let w = webView else { return }
-        if w.url == nil { w.load(URLRequest(url: AppConfig.startURL)) } else { w.reload() }
+        if w.url == nil { w.load(URLRequest(url: startURL)) } else { w.reload() }
     }
 }
 
@@ -43,7 +47,7 @@ struct WebView: UIViewRepresentable {
 
         context.coordinator.observe(web)
         model.webView = web
-        web.load(URLRequest(url: AppConfig.startURL))
+        web.load(URLRequest(url: model.startURL))
         return web
     }
 
@@ -89,8 +93,7 @@ struct WebView: UIViewRepresentable {
             if let frame = action.targetFrame, !frame.isMainFrame { return decisionHandler(.allow) }
 
             if AppConfig.isAppHost(url.host) {
-                if AppConfig.isBlocked(url) {
-                    webView.load(URLRequest(url: AppConfig.homeURL))
+                if AppConfig.isBlocked(url) {             // 결제·후원 페이지는 앱 안에서 열지 않는다
                     return decisionHandler(.cancel)
                 }
                 if action.targetFrame == nil {            // target=_blank → 같은 화면에서
@@ -113,6 +116,7 @@ struct WebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             model.failed = false
+            model.title = webView.title ?? ""
             webView.scrollView.refreshControl?.endRefreshing()
         }
 
@@ -145,7 +149,7 @@ struct WebView: UIViewRepresentable {
                      windowFeatures: WKWindowFeatures) -> WKWebView? {
             if let url = action.request.url {
                 if AppConfig.isAppHost(url.host) {
-                    webView.load(URLRequest(url: AppConfig.isBlocked(url) ? AppConfig.homeURL : url))
+                    if !AppConfig.isBlocked(url) { webView.load(URLRequest(url: url)) }
                 } else if ["http", "https"].contains((url.scheme ?? "").lowercased()) {
                     openInSafari(url)
                 }

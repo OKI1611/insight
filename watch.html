@@ -512,7 +512,7 @@
           QUIZ_CACHE[id] = quiz;
         }
         if(!quiz || !quiz.length || cur !== at) return;
-        if(!LUSER){ card.innerHTML = lockCard('확인 학습 퀴즈', '강의를 잘 이해했는지 점검하는 퀴즈예요. 로그인(무료)하면 바로 풀 수 있어요.'); card.style.display = ''; return; }
+        if(!LUSER && !window.BIBLY_IOS){ card.innerHTML = lockCard('확인 학습 퀴즈', '강의를 잘 이해했는지 점검하는 퀴즈예요. 로그인(무료)하면 바로 풀 수 있어요.'); card.style.display = ''; return; }
         CURRENT_QUIZ = quiz; CURRENT_PICKS = new Array(quiz.length).fill(null);
         card.innerHTML = quizHTML(quiz); card.style.display = '';
       })();
@@ -600,7 +600,7 @@
           QUIZ_CACHE[id] = quiz;
         }
         if(!quiz || !quiz.length || cur !== at) return;
-        if(!LUSER){ card.innerHTML = lockCard('강의 전 진단평가', '강의 전 5문항으로 학습 동기를 높여요. 로그인(무료)하면 이용할 수 있어요.'); wrap.style.display = ''; return; }
+        if(!LUSER && !window.BIBLY_IOS){ card.innerHTML = lockCard('강의 전 진단평가', '강의 전 5문항으로 학습 동기를 높여요. 로그인(무료)하면 이용할 수 있어요.'); wrap.style.display = ''; return; }
         PRE_QUIZ = quiz.slice(0, 5); PRE_PICKS = new Array(PRE_QUIZ.length).fill(null);
         const prev = loadPre(id);
         card.innerHTML = prev ? preDoneBar(prev) : preHTML(PRE_QUIZ);
@@ -654,12 +654,12 @@
       done.scrollIntoView({ behavior:'smooth', block:'nearest' });
     }
     function toggleNote(){
-      if(!LUSER){ openLogin(); return; }   // 요약노트 열람은 무료 회원 전용
+      if(!LUSER && !window.BIBLY_IOS){ openLogin(); return; }   // 요약노트 열람은 무료 회원 전용(아이폰 앱은 로그인 없이 — App Store 지침 5.1.1(v))
       if(window.showLearnTab) window.showLearnTab('note');
       var t = document.getElementById('learnTabs'); if(t) t.scrollIntoView({ behavior:'smooth', block:'nearest' });
     }
     async function downloadNotePDF(){
-      if(!LUSER){ openLogin(); return; }   // PDF 저장은 회원 전용(추후 수료 과정 전용으로 전환 예정)
+      if(!LUSER && !window.BIBLY_IOS){ openLogin(); return; }   // PDF 저장은 회원 전용(추후 수료 과정 전용으로 전환 예정)
       const card = document.getElementById('noteCard');
       const wasHidden = card.style.display === 'none';
       card.style.display = '';
@@ -789,7 +789,7 @@
 
       const player = document.getElementById('player');
       const id = ytId(l.youtube);
-      if(!LUSER){
+      if(!LUSER && !window.BIBLY_IOS){   // 아이폰 앱은 로그인 없이 시청(App Store 지침 5.1.1(v)), 학습 기록·질문만 로그인
         player.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center text-paper gap-1.5 sm:gap-3 text-center px-5">
           <p class="font-bold text-base sm:text-lg">로그인하고 강의를 시청하세요</p>
           <p class="text-paper/65 text-[0.8rem] sm:text-sm">무료 회원가입만 하면 모든 강의를 무료로 보실 수 있어요.</p>

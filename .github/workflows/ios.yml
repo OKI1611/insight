@@ -15,6 +15,9 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write   # 화면 사진을 ios-shots 가지에 올리기 위해
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -29,19 +32,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 성경·사전 데이터 묶기
+        working-directory: .
+        run: python3 ios/tools/pack_data.py
+
       - name: Xcode 프로젝트 만들기 (XcodeGen)
         run: |
           brew install xcodegen
           xcodegen generate
           xcodebuild -version
 
-      - name: 컴파일 확인 (시뮬레이터, 서명 없음)
+      - name: 컴파일 확인 + 화면 사진 (시뮬레이터, 서명 없음)
         if: ${{ !inputs.upload }}
         run: |
           set -o pipefail
-          xcodebuild -project BiblyInsight.xcodeproj -scheme BiblyInsight \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -n 60
+          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone 1[5-7]( Pro)? \(' | head -1 | sed 's/ ($//')
+          [ -n "$SIM" ] || SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9][^(]*' | head -1 | sed 's/ *$//')
+          echo "시뮬레이터: $SIM"
+          export TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots"
+          mkdir -p "$TEST_RUNNER_SHOT_DIR"
+          if ! xcodebuild -project BiblyInsight.xcodeproj -scheme BiblyInsight \
+                 -destination "platform=iOS Simulator,name=$SIM" \
+                 CODE_SIGNING_ALLOWED=NO test > "$RUNNER_TEMP/build.log" 2>&1; then
+            echo "BUILD_FAILED=1" >> "$GITHUB_ENV"
+          fi
+          # 컴파일 오류는 주석(annotation)으로 남겨 공개 API 로도 읽을 수 있게
+          grep -E ': error: ' "$RUNNER_TEMP/build.log" | sort -u | head -n 40 | while IFS= read -r line; do
+            f=$(echo "$line" | sed -E 's#^.*/ios/([^:]+):([0-9]+):([0-9]+): error: (.*)$#\1#')
+            l=$(echo "$line" | sed -E 's#^.*/ios/([^:]+):([0-9]+):([0-9]+): error: (.*)$#\2#')
+            m=$(echo "$line" | sed -E 's#^.*: error: (.*)$#\1#')
+            echo "::error file=ios/$f,line=$l::$m"
+          done
+          grep -E 'Test Case .* (passed|failed)|\*\* (TEST|BUILD) ' "$RUNNER_TEMP/build.log" | tail -n 20 || true
+          ls -la "$TEST_RUNNER_SHOT_DIR" || true
+          echo "SHOTS=$TEST_RUNNER_SHOT_DIR" >> "$GITHUB_ENV"
+
+      - name: 화면 사진을 ios-shots 가지에 올리기
+        if: ${{ !inputs.upload && always() }}
+        working-directory: .
+        run: |
+          [ -d "$SHOTS" ] || exit 0
+          cp "$RUNNER_TEMP/build.log" "$SHOTS/build.log" 2>/dev/null || true
+          cd "$SHOTS"
+          git init -q -b ios-shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "commit ${GITHUB_SHA} · run ${GITHUB_RUN_NUMBER}" > README.md
+          git add -A
+          git commit -qm "iOS 화면 사진 · ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ios-shots
+
+      - name: 빌드 결과
+        if: ${{ !inputs.upload }}
+        run: |
+          if [ "${BUILD_FAILED:-0}" = "1" ]; then tail -n 80 "$RUNNER_TEMP/build.log"; exit 1; fi
 
       - name: 서명·보관(Archive)·App Store Connect 업로드
         if: ${{ inputs.upload }}
