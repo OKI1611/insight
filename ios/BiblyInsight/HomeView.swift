@@ -47,42 +47,47 @@ struct HomeView: View {
         .padding(.top, 12)
     }
 
+    /// 오늘의 말씀 — 위는 밝은 그림 그대로, 아래는 흰 종이 위에 명조 본문
     private func todayVerse(_ v: DailyVerse) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("오늘의 말씀").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.gold)
-            Text(v.text)
-                .font(Theme.serif(21))
-                .lineSpacing(9)
-                .foregroundColor(.white)
-                .shadow(color: .black.opacity(0.25), radius: 6, y: 1)
-            HStack {
-                Text(v.ref).font(.system(size: 15, weight: .semibold)).foregroundColor(.white.opacity(0.9))
-                Spacer()
-                Button { share = "\(v.text)\n— \(v.ref) (정본역)" } label: {
-                    Image(systemName: "square.and.arrow.up").foregroundColor(.white.opacity(0.9)).padding(6)
-                }
-                .accessibilityLabel("말씀 공유")
-                Button { router.openBible(BibleRef(book: v.b, chapter: v.c, verse: v.v)) } label: {
-                    Text("본문 읽기").font(.system(size: 14, weight: .bold))
-                        .padding(.horizontal, 14).padding(.vertical, 8)
-                        .background(Theme.gold)
-                        .foregroundColor(.white)
-                        .clipShape(Capsule())
-                }
-            }
-        }
-        .padding(22)
-        .padding(.top, 70)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            ZStack {
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topLeading) {
                 Image("art_hero").resizable().scaledToFill()
-                LinearGradient(colors: [Theme.navy.opacity(0.15), Theme.navy.opacity(0.75), Theme.navy.opacity(0.96)],
-                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: 170).frame(maxWidth: .infinity).clipped()
+                Text("오늘의 말씀")
+                    .font(.system(size: 13, weight: .bold))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(Color.white.opacity(0.85))
+                    .foregroundColor(Theme.navy)
+                    .clipShape(Capsule())
+                    .padding(14)
             }
-        )
+            VStack(alignment: .leading, spacing: 14) {
+                Text(v.text)
+                    .font(Theme.serif(20))
+                    .lineSpacing(9)
+                    .foregroundColor(Theme.ink)
+                HStack {
+                    Text(v.ref).font(.system(size: 15, weight: .bold)).foregroundColor(Theme.gold)
+                    Spacer()
+                    Button { share = "\(v.text)\n— \(v.ref) (정본역)" } label: {
+                        Image(systemName: "square.and.arrow.up").foregroundColor(Theme.navy).padding(6)
+                    }
+                    .accessibilityLabel("말씀 공유")
+                    Button { router.openBible(BibleRef(book: v.b, chapter: v.c, verse: v.v)) } label: {
+                        Text("본문 읽기").font(.system(size: 14, weight: .bold))
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(Theme.navy)
+                            .foregroundColor(.white)
+                            .clipShape(Capsule())
+                    }
+                }
+            }
+            .padding(20)
+        }
+        .background(Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: Theme.navy.opacity(0.18), radius: 14, y: 6)
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.line))
+        .shadow(color: Theme.navy.opacity(0.08), radius: 12, y: 5)
     }
 
     /// 과목 묶음 둘러보기 — 그림 카드

@@ -55,13 +55,18 @@ struct ArtBanner: View {
                 .frame(height: height)
                 .frame(maxWidth: .infinity)
                 .clipped()
-            LinearGradient(colors: [.clear, Theme.navy.opacity(0.35), Theme.navy.opacity(0.88)],
+            // 밝은 그림의 색을 살리려고 아래쪽에만 옅은 남색 그늘(글자 자리)
+            LinearGradient(stops: [.init(color: .clear, location: 0.0),
+                                   .init(color: .clear, location: 0.42),
+                                   .init(color: Theme.navy.opacity(0.62), location: 1.0)],
                            startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 4) {
                 if let s = subtitle {
-                    Text(s).font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.gold.opacity(0.95))
+                    Text(s).font(.system(size: 13, weight: .bold)).foregroundColor(.white.opacity(0.92))
+                        .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
                 }
                 Text(title).font(Theme.serif(23, bold: true)).foregroundColor(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 4, y: 1)
             }
             .padding(18)
         }
