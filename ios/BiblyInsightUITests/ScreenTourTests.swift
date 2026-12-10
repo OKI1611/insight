@@ -11,7 +11,12 @@ final class ScreenTourTests: XCTestCase {
         let path = ProcessInfo.processInfo.environment["SHOT_DIR"] ?? "/tmp/bibly-shots"
         dir = URL(fileURLWithPath: path, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        if name.contains("Widget") { app.launchArguments += ["-shotWidget", "YES"] }
         app.launch()
+    }
+
+    func testWidgetPreview() {
+        shot("15-widget", wait: 3)
     }
 
     private func shot(_ name: String, wait: Double = 1.5) {
