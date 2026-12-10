@@ -47,6 +47,9 @@ targets:
       path: BiblyWidget/Info.plist
       properties:
         CFBundleDisplayName: 오늘의 말씀
+        UIAppFonts:
+          - NotoSerifKR-Regular.ttf
+          - NotoSerifKR-Bold.ttf
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
