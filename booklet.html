@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261208a"></script>
+  <script src="/site-header.js?v=20261215a"></script>
   <script src="/section-sidenav.js?v=20261208a"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
   <script src="/note-render.js?v=20261026a"></script>
@@ -173,7 +173,7 @@
           <h3 class="font-bold text-lg mt-3">과정 합본 책자 (PDF 교재)</h3>
           <p class="text-neutral-900/60 text-sm mt-1.5 leading-relaxed flex-1">한 과정의 <b class="text-neutral-900">전 강의 요약노트 + 필기 공간</b>을 한 권으로 엮은 소장용 교재. 낱권 구매 또는 <b class="text-neutral-900">전체 이용권</b>으로 만나보세요.</p>
           <!-- 서비스 제공기간 고지 — 전자결제 심사 필수 항목 -->
-          <p class="text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 결제 확인 즉시 PDF 제공(다운로드본은 영구 소장) · 온라인 열람은 <b class="text-neutral-900/65">12개월(1년)</b></p>
+          <p class="text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 결제 확인 즉시 PDF 제공 · 온라인 열람 <b class="text-neutral-900/65">12개월(1년)</b> · <a href="refund.html#pdf" class="underline">환불 정책</a></p>
           <button onclick="scrollToBooks()" class="self-start inline-flex items-center gap-1 text-gold font-semibold text-sm mt-4 hover:underline">책자 둘러보기 ↓</button>
         </div>
       </div>
@@ -192,7 +192,7 @@
           <div id="passCards" class="grid sm:grid-cols-2 gap-4 mt-5 max-w-2xl mx-auto"></div>
           <p class="text-center text-neutral-900/40 text-[12px] mt-5">결제(입금·송금) 확인 후 <b class="text-neutral-900/55">로그인 계정 기준</b>으로 즉시 이용권이 부여됩니다.</p>
           <!-- 서비스 제공기간 고지 — 전자결제 심사 필수 항목 -->
-          <p class="text-center text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 이용권 부여일로부터 <b class="text-neutral-900/65">12개월(1년)</b> · 기간 중 열람·PDF 다운로드 무제한</p>
+          <p class="text-center text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 이용권 부여일로부터 <b class="text-neutral-900/65">12개월(1년)</b> · 기간 중 열람·PDF 다운로드 무제한 · <a href="refund.html#pass" class="underline">환불 정책</a></p>
         </div>
       </div>
     </section>
@@ -266,7 +266,7 @@
 
           <!-- 약관 동의 -->
           <label class="flex items-start gap-2 text-xs text-neutral-900/65 leading-relaxed px-1">
-            <input id="bAgree" type="checkbox" class="mt-0.5"/> <span>[필수] <a href="store-help.html#refund" class="text-gold underline">구매조건·청약철회·환불 안내</a>와 <a href="privacy.html" class="text-gold underline">개인정보 수집·이용</a>에 동의합니다. (디지털 콘텐츠는 열람·다운로드 시 청약철회가 제한될 수 있습니다.)</span>
+            <input id="bAgree" type="checkbox" class="mt-0.5"/> <span>[필수] <a href="terms.html" class="text-gold underline">이용약관</a>·<a href="refund.html" class="text-gold underline">환불 정책</a>과 <a href="privacy.html" class="text-gold underline">개인정보 수집·이용</a>에 동의합니다. <b class="text-neutral-900/80">PDF 책자는 열람·다운로드하면 청약철회(환불)가 되지 않으며</b>, 내용은 결제 전 무료 요약노트로 미리 보실 수 있습니다. 이용권은 7일 안에 받은 책자 값만 빼고 환불됩니다.</span>
           </label>
           <input id="bHp" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <button id="bSubmit" onclick="placeOrder()" class="w-full bg-gold text-white font-bold py-3.5 rounded-xl hover:opacity-90 transition">결제하기</button>
@@ -777,7 +777,7 @@
       const bizRows=[
         BIZ.name?['상호',BIZ.name]:null, BIZ.ceo?['대표',BIZ.ceo]:null,
         BIZ.reg_no?['사업자등록번호',BIZ.reg_no]:null,
-        (BIZ.ecommerce_no?['통신판매업 신고','제 '+BIZ.ecommerce_no+' 호']:['통신판매업 신고','신고 준비 중']),
+        (BIZ.ecommerce_no?['통신판매업 신고','제 '+BIZ.ecommerce_no+' 호']:['통신판매업 신고','제 2026-서울강남-03869 호']),
         BIZ.address?['주소',BIZ.address]:null, BIZ.phone?['전화',BIZ.phone]:null, BIZ.contact_email?['문의',BIZ.contact_email]:null
       ].filter(Boolean).map(r=>`<tr><td style="padding:3px 0;color:#8a94a8;width:120px;vertical-align:top">${r[0]}</td><td style="padding:3px 0;color:#2a3a55">${esc(r[1])}</td></tr>`).join('');
       const html=`<div style="max-width:640px;margin:0 auto;font-family:'Pretendard',system-ui,sans-serif;color:#1c2b46;padding:8px 4px">

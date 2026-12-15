@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261208a"></script>
+  <script src="/site-header.js?v=20261215a"></script>
   <script src="/section-sidenav.js?v=20261208a"></script>
   <script src="/recent-ticker.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -244,7 +244,8 @@
       </div>
       <div id="pkgGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">불러오는 중…</div>
       <!-- 서비스 제공기간 고지 — 전자결제 심사 필수 항목(구매자가 결제 전 인지 가능해야 함) -->
-      <p class="text-center text-neutral-900/50 text-[12.5px] mt-5"><b class="text-neutral-900/70">서비스 제공기간</b> : 수강권 부여일(입금 확인일)로부터 <b class="text-neutral-900/70">12개월(1년)</b></p>
+      <p class="text-center text-neutral-900/50 text-[12.5px] mt-5"><b class="text-neutral-900/70">서비스 제공기간</b> : 수강권 부여일(카드 결제일 또는 입금 확인일)로부터 <b class="text-neutral-900/70">12개월(1년)</b> · <a href="refund.html#cert" class="underline">환불 정책</a></p>
+      <p class="text-center text-neutral-900/45 text-[12px] mt-1.5">판매자 바이블 인사이트(대표 오광일) · 사업자등록번호 251-07-03623 · 통신판매업 제 2026-서울강남-03869 호</p>
       <p class="text-center text-neutral-900/40 text-xs mt-2"><b class="text-neutral-900/55">카드 결제 또는 계좌이체로 등록하실 수 있어요.</b> 카드로 결제하시면 수강권이 즉시 부여되고, 계좌이체는 입금이 확인되는 대로 열어 드립니다.<br/>문의는 <b class="text-neutral-900/55">contact@biblynote.com</b> · 신청 전 <a href="terms.html" class="text-gold underline">수강 기간·환불·휴학 규정</a>을 확인해 주세요.</p>
     </section>
 
@@ -267,14 +268,19 @@
             <option value="">신청할 패키지를 골라주세요 *</option>
           </select>
           <textarea id="aMotive" rows="3" maxlength="600" placeholder="신청 동기나 듣고 싶은 점이 있다면 적어주세요 (선택)" class="w-full border border-ink/15 rounded-xl px-4 py-3 text-sm outline-none focus:border-gold resize-none"></textarea>
-          <!-- 선교 후원 고지 + 동의 -->
-          <div class="bg-sand/50 border border-gold/25 rounded-xl p-4 text-[13px] text-neutral-900/70 leading-relaxed">
-            <p class="font-bold text-neutral-900 mb-1.5">수강료 사용에 대한 안내</p>
-            <p>본 인증 과정의 수강료는 <b class="text-neutral-900">전액 「오광일의 인사이트 브리핑」 미디어 선교 사역의 후원금으로 사용</b>됩니다. 수강료는 강의·인증 과정 이용에 대한 것이자 사역을 함께 세우는 후원의 성격을 가지며, <b class="text-neutral-900">기부금(세액공제) 영수증은 발행되지 않는 점</b> 너른 양해를 부탁드립니다.</p>
+          <!-- 환불 요약 + 필수 동의 (2026-12-15 환불 정책 정비 — 결제 흐름에서 '후원' 표현 제거) -->
+          <div class="bg-sand/50 border border-gold/25 rounded-xl p-4 text-[13px] text-neutral-900/75 leading-relaxed">
+            <p class="font-bold text-neutral-900 mb-1.5">환불 안내 (요약)</p>
+            <ul class="space-y-1">
+              <li>· 결제 후 <b class="text-neutral-900">7일 안</b>, 시험·1:1 질문·교재 등 유료 기능을 쓰지 않았으면 <b class="text-neutral-900">전액 환불</b></li>
+              <li>· 7일이 지나면 쓴 만큼 빼고 <b class="text-neutral-900">남은 금액의 90%</b> 환불 (무료 강의 시청은 ‘사용’으로 보지 않음)</li>
+              <li>· 카드는 결제 취소, 계좌이체는 입금 계좌로 <b class="text-neutral-900">3영업일 안에</b> 환불</li>
+            </ul>
+            <a href="refund.html#cert" target="_blank" rel="noopener" class="inline-block mt-2 text-gold underline font-semibold">환불 정책 전체 보기 (계산 예시)</a>
           </div>
           <label class="flex items-start gap-2.5 text-[13px] text-neutral-900/75 cursor-pointer">
             <input id="aAgree" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#00704a] shrink-0" />
-            <span>위 안내(수강료의 <b class="text-neutral-900">미디어 선교 후원 사용</b> · 기부금 영수증 미발행)를 확인하였으며 이에 동의합니다. *</span>
+            <span>[필수] <a href="terms.html" target="_blank" rel="noopener" class="text-gold underline">이용약관</a>·<a href="refund.html" target="_blank" rel="noopener" class="text-gold underline">환불 정책</a>과 <a href="privacy.html" target="_blank" rel="noopener" class="text-gold underline">개인정보 수집·이용</a>을 확인했으며 이에 동의합니다. *</span>
           </label>
           <input id="aHp" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <!-- 카드 심사 대기 동안은 계좌이체가 주 결제 수단. CARD_PAY_READY=true 가 되면 카드가 다시 살아난다 -->
@@ -645,7 +651,7 @@
       const interest = document.getElementById('aInterest').value;
       if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = '이메일을 정확히 입력해 주세요.'; return; }
       if (!interest) { msg.textContent = '신청할 패키지를 선택해 주세요.'; return; }
-      if (!document.getElementById('aAgree').checked) { msg.textContent = '수강료 사용·기부금 영수증 안내에 동의해 주세요.'; return; }
+      if (!document.getElementById('aAgree').checked) { msg.textContent = '이용약관·환불 정책에 동의해 주세요.'; return; }
       const btn = document.getElementById('aCard'); const _cl=document.getElementById('aCardLabel'); btn.disabled = true; if(_cl) _cl.textContent = '결제창 여는 중…';
       try {
         let userId=null; try{ const {data}=await sb.auth.getUser(); userId=(data&&data.user&&data.user.id)||null; }catch(e){}
@@ -672,8 +678,8 @@
       const motivation = document.getElementById('aMotive').value.trim();
       if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = '이메일을 정확히 입력해 주세요.'; return; }
       if (!interest) { msg.textContent = '신청할 패키지를 선택해 주세요.'; return; }
-      if (!document.getElementById('aAgree').checked) { msg.textContent = '수강료 사용·기부금 영수증 안내에 동의해 주세요.'; return; }
-      const memo = (motivation ? motivation + ' / ' : '') + '[동의] 수강료 미디어 선교 후원 사용·기부금 영수증 미발행 확인';
+      if (!document.getElementById('aAgree').checked) { msg.textContent = '이용약관·환불 정책에 동의해 주세요.'; return; }
+      const memo = (motivation ? motivation + ' / ' : '') + '[동의] 이용약관·환불 정책(2026-12-15)·개인정보 수집·이용';
       const btn = document.getElementById('aSubmit'); const _bl=document.getElementById('aBankLabel'); btn.disabled = true; if(_bl) _bl.textContent = '신청 중…';
       let error;
       try { const res = await withTimeout(sb.from('course_applications').insert({ name: name || null, email, phone: phone || null, interest: interest || null, motivation: memo }), 9000); error = res.error; }

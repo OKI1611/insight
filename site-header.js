@@ -9,7 +9,7 @@
   try{
     if(!document.documentElement.classList.contains('app')) return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/app.css?v=20261203a'; document.head.appendChild(l);
-    var j = document.createElement('script'); j.src = '/app-shell.js?v=20261208a'; j.defer = true; document.head.appendChild(j);
+    var j = document.createElement('script'); j.src = '/app-shell.js?v=20261215a'; j.defer = true; document.head.appendChild(j);
   }catch(e){}
 })();
 // ── 다국어: 고른 언어를 화면이 그려지기 전에 표시(html[data-ui]) + i18n.js 불러오기 ──
@@ -336,7 +336,7 @@
       + lnk('resources.html', '자료실') + lnk('column.html', '칼럼')
       + lnk('mylearning.html', '내 강의실') + lnk(YT, '유튜브 채널')
       + lnk('support.html', '후원 안내') + lnk(BLOG, '네이버 블로그')
-      + lnk('terms.html', '이용약관·환불 규정')
+      + lnk('terms.html', '이용약관') + lnk('refund.html', '환불 정책')
       + '</nav>'
       + '</div>'
       + '<p class="text-center text-neutral-400 text-xs mt-12 pt-7 border-t border-neutral-200 max-w-6xl mx-auto px-5">© 2026 BIBLY · 바이블 인사이트 (오광일의 인사이트 브리핑). All rights reserved.</p>'

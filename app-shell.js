@@ -184,7 +184,7 @@
       + '<p class="afT">글자 크기</p><div class="afFs">'
       + FONTS.map(function(x){ return '<button type="button" data-px="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('')
       + '</div>'
-      + '<div class="afFoot"><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/about">바이블 인사이트 소개</a></div>';
+      + '<div class="afFoot"><a href="/privacy">개인정보처리방침</a><a href="/terms">이용약관</a><a href="/refund">환불 정책</a><a href="/about">바이블 인사이트 소개</a></div>';
   }
   function buildMenu(){
     if(menuEl) return menuEl;

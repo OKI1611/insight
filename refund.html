@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/app-mode.js?v=20261207d"></script>
+  <script src="/content-loader.js?v=20260703f"></script>
+  <script src="/site-header.js?v=20261215a"></script>
+  <script src="/section-sidenav.js?v=20261208a"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>환불 정책 — BIBLY 바이블 인사이트</title>
+  <meta name="description" content="BIBLY 바이블 인사이트 유료 상품(인증 과정·전체 이용권·PDF 책자)의 청약철회·중도 해지·환불 계산·환불 방법을 한곳에 정리했습니다." />
+  <meta name="theme-color" content="#213a6b" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=8" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=8" />
+  <link rel="icon" href="/favicon.ico?v=8" sizes="any" />
+  <link rel="canonical" href="https://biblynote.com/refund" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIBLY 바이블 인사이트" />
+  <meta property="og:title" content="환불 정책 — BIBLY 바이블 인사이트" />
+  <meta property="og:description" content="인증 과정·전체 이용권·PDF 책자의 청약철회와 환불 기준을 한눈에 확인하세요." />
+  <meta property="og:url" content="https://biblynote.com/refund" />
+  <meta property="og:image" content="https://biblynote.com/images/og-cover.png?v=8" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BIBLY" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { ink:'#213a6b', navy:'#182c54', gold:'#00704a', sand:'#eaf0f8', paper:'#ffffff' },
+      fontFamily: { sans:['Pretendard','system-ui','sans-serif'], display:['Pretendard','system-ui','sans-serif'] },
+      boxShadow: { soft:'0 2px 10px -4px rgba(21,32,58,.10)', card:'0 14px 40px -18px rgba(21,32,58,.22)' }
+    }}}
+  </script>
+  <style>
+    h1,h2,h3{font-family:'Pretendard',system-ui,sans-serif}
+    html{scroll-behavior:smooth}
+    section[id]{scroll-margin-top:80px}
+    .doc h2{font-size:1.15rem;font-weight:800;color:#171717;margin:0 0 .8rem}
+    .doc h3{font-size:1rem;font-weight:700;color:#171717;margin:1.3rem 0 .5rem}
+    .doc p,.doc li{color:#3a4254;line-height:1.85;font-size:1rem}
+    .doc ul{padding-left:1.1rem;list-style:disc}
+    .doc ol{padding-left:1.2rem;list-style:decimal}
+    .doc li{margin-bottom:.35rem}
+    .doc b{color:#171717}
+    .tbl{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.95rem}
+    .tbl th,.tbl td{border:1px solid #213a6b1f;padding:.65rem .7rem;text-align:left;vertical-align:top;line-height:1.6}
+    .tbl th{background:#213a6b08;font-weight:700;color:#171717}
+    .tbl td.num{text-align:right;white-space:nowrap}
+    .card{background:#fff;border:1px solid #213a6b14;border-radius:1.5rem;box-shadow:0 2px 10px -4px rgba(21,32,58,.10);padding:1.5rem}
+    @media (min-width:768px){.card{padding:2rem}}
+    .formula{background:#00704a0d;border:1px solid #00704a33;border-radius:1rem;padding:1rem 1.1rem;font-size:1rem;line-height:1.8;color:#171717}
+    .note{font-size:.88rem;color:#5b6475}
+    .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    @media (max-width:640px){
+      .stack thead{display:none}
+      .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
+      .stack th,.stack td{min-width:0!important}
+      .stack tr{border:1px solid #213a6b1f;border-radius:.9rem;margin:0 0 .7rem;overflow:hidden}
+      .stack td{border:0;border-top:1px solid #213a6b12;padding:.55rem .85rem}
+      .stack td:first-child{border-top:0;background:#213a6b08}
+      .stack td[data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:700;color:#00704a;margin-bottom:.15rem}
+      .stack td.num{text-align:left}
+    }
+  </style>
+</head>
+<body class="font-sans bg-paper text-neutral-900 antialiased min-h-screen">
+
+  <div id="siteHeader" data-active=""></div>
+
+  <section class="bg-white text-neutral-900">
+    <div class="max-w-3xl mx-auto px-5 pt-12 pb-6 md:pt-16">
+      <p class="text-gold text-xs font-bold tracking-[0.3em] uppercase mb-3">BIBLY · Refund Policy</p>
+      <h1 class="text-2xl md:text-3xl font-bold leading-snug">환불 정책</h1>
+      <p class="text-neutral-900/65 text-[15px] mt-4 leading-relaxed">바이블 인사이트에서 파는 <b>유료 상품 세 가지</b>(인증 과정 · 전체 이용권 · PDF 책자)의 청약철회와 환불 기준을 한곳에 모았습니다. 결제 전에 꼭 읽어 주세요. 누구나 무료로 보는 강의 영상·요약노트에는 결제가 없으므로 해당하지 않습니다.</p>
+      <p class="text-neutral-900/45 text-xs mt-3">시행일 2026년 12월 15일 · 이전 결제분도 이 정책이 더 유리하면 이 정책을 적용합니다.</p>
+    </div>
+  </section>
+
+  <main class="max-w-3xl mx-auto px-5 pb-14 space-y-6 doc">
+
+    <!-- 한눈에 보기 -->
+    <section id="summary" class="card">
+      <h2>한눈에 보기</h2>
+      <div class="tw">
+      <table class="tbl stack">
+        <thead><tr><th style="min-width:6.5rem">상품</th><th style="min-width:9rem">결제 후 7일 이내</th><th style="min-width:11rem">그 이후</th></tr></thead>
+        <tbody>
+          <tr><td><b>인증 과정</b><br/><span class="note">5급~1급 · 12개월</span></td><td data-l="결제 후 7일 이내">유료 기능을 쓰지 않았으면 <b>전액 환불</b><br/><span class="note">썼다면 쓴 만큼만 빼고 환불(위약금 없음)</span></td><td data-l="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
+          <tr><td><b>전체 이용권</b><br/><span class="note">1년 · 29,000원</span></td><td data-l="결제 후 7일 이내">책자를 열람·다운로드하지 않았으면 <b>전액 환불</b><br/><span class="note">받았다면 받은 책자 값만 빼고 환불</span></td><td data-l="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
+          <tr><td><b>PDF 책자</b><br/><span class="note">권별 구매</span></td><td data-l="결제 후 7일 이내">열람·다운로드 전이면 <b>전액 환불</b></td><td data-l="그 이후">열람·다운로드 후에는 <b>환불 불가</b><br/><span class="note">파일 불량·잘못 청구는 언제든 전액 환불</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="mt-3">
+        <li>환불은 신청을 확인한 날부터 <b>3영업일 안에</b> 처리합니다.</li>
+        <li><b>카드 결제</b>는 결제 취소(전액·부분)로, <b>계좌이체</b>는 입금하신 계좌로 돌려드립니다. 환불 수수료는 받지 않습니다.</li>
+        <li>신청: <a href="mailto:contact@biblynote.com?subject=%5BBIBLY%5D%20%ED%99%98%EB%B6%88%20%EC%8B%A0%EC%B2%AD" class="text-gold underline font-semibold">contact@biblynote.com</a> 또는 오른쪽 아래 상담 단추(채널톡) — 주문번호·이름·결제 수단을 적어 주세요.</li>
+      </ul>
+    </section>
+
+    <!-- 공통 원칙 -->
+    <section id="common" class="card">
+      <h2>1. 모든 상품에 공통으로</h2>
+      <h3>‘이용을 시작했다’는 기준</h3>
+      <p>강의 영상과 요약노트는 원래 누구나 무료로 보실 수 있어서, <b>영상을 보신 것은 ‘이용’으로 치지 않습니다.</b> 아래처럼 <b>돈을 내고 얻는 기능</b>을 쓰신 때부터 이용을 시작한 것으로 봅니다.</p>
+      <ul>
+        <li>인증 과정: 시험 응시, 강사 1:1 질문 등록, PDF 교재 열람·다운로드, 수료증 발급</li>
+        <li>전체 이용권·PDF 책자: 책자 PDF 열람 또는 다운로드</li>
+      </ul>
+      <p class="note">이용 기록(시험 응시·다운로드·열람 시각)은 서버에 자동으로 남고, 환불 계산에 그대로 씁니다. 무료 강의·요약노트로 내용을 먼저 확인하실 수 있게 해 두었습니다(전자상거래법 제17조 제6항).</p>
+
+      <h3>① 청약철회 — 결제 후 7일 이내</h3>
+      <p>카드 결제일 또는 계좌이체 입금 확인일로부터 <b>7일 안에</b> 신청하시면 <b>위약금 없이</b> 돌려드립니다.</p>
+      <div class="formula">
+        유료 기능을 쓰지 않았다면 → <b>전액 환불</b><br/>
+        유료 기능을 썼다면 → 환불 금액 = 결제 금액 − <b>이용 금액</b>
+      </div>
+
+      <h3>② 중도 해지 — 7일이 지난 뒤</h3>
+      <p>제공 기간 안에는 언제든 해지하실 수 있습니다.</p>
+      <div class="formula">
+        환불 금액 = (결제 금액 − <b>이용 금액</b>) × 90%<br/>
+        <span class="note">10%는 중도 해지에 따른 위약금으로, 남은 금액에만 매깁니다(공정거래위원회 「소비자분쟁해결기준」 인터넷콘텐츠업).</span>
+      </div>
+
+      <h3>‘이용 금액’ 정하는 법</h3>
+      <ul>
+        <li><b>기간분</b> = 결제 금액 × 쓴 날수 ÷ 365 — 쓴 날수는 결제일(입금 확인일) 다음 날부터 환불 신청일까지이며, 일시정지한 날은 뺍니다.</li>
+        <li><b>인증 과정</b>: 기간분과 <b>수료분</b>(수료증을 받은 급수의 정가 × 실제 결제 금액 ÷ 결제한 패키지 정가) 가운데 <b>큰 금액</b>에, 받은 <b>PDF 교재의 판매가</b>를 더합니다.</li>
+        <li><b>전체 이용권</b>: 기간분과 <b>받은 책자의 판매가 합계</b> 가운데 <b>큰 금액</b>입니다. 7일 안에 철회하실 때는 받은 책자의 판매가 합계만 뺍니다.</li>
+        <li>결제 금액은 할인·얼리버드가 적용된 <b>실제로 내신 금액</b>입니다. 원 단위 미만은 버리고, 이용 금액이 결제 금액보다 크면 환불 금액은 0원입니다.</li>
+      </ul>
+
+      <h3>환불하지 않는 경우</h3>
+      <ul>
+        <li><b>PDF 책자를 열람·다운로드한 뒤</b>의 청약철회 — 복제할 수 있는 디지털 콘텐츠이기 때문입니다(전자상거래법 제17조 제2항 제5호). 책자 내용은 결제 전에 무료 요약노트로 미리 보실 수 있고, 결제 단계에서 이 내용에 따로 동의를 받습니다.</li>
+        <li>계산한 환불 금액이 0원인 경우(예: 결제한 급수를 이미 수료한 경우)</li>
+      </ul>
+      <p class="note">결제 금액이 어떤 곳에 쓰이든(사역 운영 등) 위 환불 권리에는 영향이 없습니다.</p>
+    </section>
+
+    <!-- 인증 과정 -->
+    <section id="cert" class="card">
+      <h2>2. 인증 과정 (5급 Associate ~ 1급 Laureate)</h2>
+      <ul>
+        <li><b>제공 기간</b>: 카드 결제일 또는 계좌이체 입금 확인일부터 <b>12개월</b></li>
+        <li><b>포함</b>: 시험 응시, 강사 1:1 질의응답, 수료증 발급, PDF 교재(3급 이상)</li>
+        <li><b>7일 이내</b>: 위 기능을 하나도 쓰지 않았으면 전액, 썼다면 이용 금액만 빼고 환불(위약금 없음)</li>
+        <li><b>7일이 지난 뒤</b>: (결제 금액 − 이용 금액) × 90%</li>
+        <li><b>이용 금액</b>: 기간분과 수료분 가운데 큰 금액 + 받은 PDF 교재의 판매가 (위 ‘이용 금액 정하는 법’)</li>
+        <li><b>일시정지(휴학)</b>: 질병·입대·출산·해외 체류 등으로 수강 기간 중 <b>1회, 최대 3개월</b> 멈출 수 있고, 멈춘 기간만큼 기간이 늘어나며 환불 계산에서도 빠집니다.</li>
+      </ul>
+    </section>
+
+    <!-- 이용권 -->
+    <section id="pass" class="card">
+      <h2>3. 전체 이용권 (1년 · 29,000원)</h2>
+      <ul>
+        <li><b>제공 기간</b>: 결제일(입금 확인일)부터 <b>12개월</b> — 모든 책자 PDF 열람·다운로드</li>
+        <li><b>7일 이내</b>: 책자를 하나도 열람·다운로드하지 않았으면 전액, 받았다면 <b>받은 책자의 판매가 합계만</b> 빼고 환불(위약금 없음)</li>
+        <li><b>7일이 지난 뒤</b>: (결제 금액 − 이용 금액) × 90% — 이용 금액은 기간분과 받은 책자 판매가 합계 가운데 큰 금액</li>
+      </ul>
+    </section>
+
+    <!-- PDF 책자 -->
+    <section id="pdf" class="card">
+      <h2>4. PDF 책자 (권별 구매)</h2>
+      <ul>
+        <li>결제 후 <b>열람·다운로드 전</b>이면 7일 안에 전액 환불합니다.</li>
+        <li><b>열람·다운로드한 뒤</b>에는 청약철회가 되지 않습니다. 책자 내용은 무료 요약노트로 미리 확인하실 수 있습니다.</li>
+        <li>단, <b>파일이 손상되어 열리지 않거나</b>, 광고·설명과 내용이 다르거나, <b>결제 금액이 잘못 청구된</b> 경우에는 정상 파일을 다시 드리거나 전액 환불합니다. 내용이 광고와 다른 경우는 받으신 날부터 3개월 안에, 그 사실을 아신 날부터 30일 안에 신청하실 수 있습니다(전자상거래법 제17조 제3항).</li>
+        <li>다운로드한 파일은 계속 소장하실 수 있고, 사이트 안 온라인 열람은 12개월 동안 됩니다.</li>
+      </ul>
+    </section>
+
+    <!-- 계산 예시 -->
+    <section id="example" class="card">
+      <h2>5. 계산 예시</h2>
+      <p class="note">일시정지는 없었다고 가정한 예시입니다.</p>
+      <div class="tw">
+      <table class="tbl stack">
+        <thead><tr><th style="min-width:10rem">경우</th><th style="min-width:14rem">계산</th><th>환불 금액</th></tr></thead>
+        <tbody>
+          <tr><td>인증 과정·이용권<br/><span class="note">5일째 · 아무 기능도 안 씀</span></td><td data-l="계산">청약철회</td><td data-l="환불 금액" class="num"><b>전액</b></td></tr>
+          <tr><td>3급 119,000원<br/><span class="note">3일째 · 교재 1권(12,900원) 받음</span></td><td data-l="계산">청약철회: 기간분 978원 + 교재 12,900원 = 이용 금액 13,878원<br/>위약금 없음</td><td data-l="환불 금액" class="num"><b>105,122원</b></td></tr>
+          <tr><td>5급 정가 39,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-l="계산">기간분 6,410원 → 남은 금액 32,590원 × 90%</td><td data-l="환불 금액" class="num"><b>29,331원</b></td></tr>
+          <tr><td>5급 얼리버드 29,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-l="계산">기간분 4,767원 → 남은 금액 24,233원 × 90%</td><td data-l="환불 금액" class="num"><b>21,809원</b></td></tr>
+          <tr><td>5급 39,000원<br/><span class="note">60일째 · 5급 수료증 받음</span></td><td data-l="계산">수료분 39,000원(기간분보다 큼) → 남은 금액 0원</td><td data-l="환불 금액" class="num"><b>0원</b></td></tr>
+          <tr><td>3급 119,000원<br/><span class="note">60일째 · 교재 1권(12,900원) 받음</span></td><td data-l="계산">기간분 19,561원 + 교재 12,900원 → 남은 금액 86,539원 × 90%</td><td data-l="환불 금액" class="num"><b>77,885원</b></td></tr>
+          <tr><td>1급 229,000원<br/><span class="note">200일째 · 4급까지 수료</span></td><td data-l="계산">기간분 125,479원 &gt; 수료분 79,000원 → 남은 금액 103,521원 × 90%</td><td data-l="환불 금액" class="num"><b>93,168원</b></td></tr>
+          <tr><td>전체 이용권 29,000원<br/><span class="note">60일째 · 책자 2권(4,900원·7,900원) 받음</span></td><td data-l="계산">책자 12,800원 &gt; 기간분 4,767원 → 남은 금액 16,200원 × 90%</td><td data-l="환불 금액" class="num"><b>14,580원</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note mt-2">※ 결제 금액 × 90% 계산에서 원 단위 미만은 버립니다.</p>
+    </section>
+
+    <!-- 환불 방법 -->
+    <section id="how" class="card">
+      <h2>6. 환불 신청과 처리</h2>
+      <ol>
+        <li><b>신청</b> — 이메일 <a href="mailto:contact@biblynote.com" class="text-gold underline">contact@biblynote.com</a> 또는 채널톡으로 <b>주문번호, 이름, 결제 수단(카드/계좌이체)</b>을 알려 주세요. 주문번호는 <a href="orders.html" class="text-gold underline">주문 내역</a>에서 보실 수 있습니다.</li>
+        <li><b>확인</b> — 이용 기록을 확인해 환불 금액을 이메일로 안내드립니다.</li>
+        <li><b>환불</b> — 확인한 날부터 <b>3영업일 안에</b> 처리합니다.
+          <ul style="list-style:circle;margin-top:.3rem">
+            <li>카드 결제: 결제를 취소합니다(일부만 환불하면 부분 취소). 카드사 사정에 따라 카드 명세서에 반영되기까지 영업일 3~7일이 더 걸릴 수 있습니다.</li>
+            <li>계좌이체: 입금하신 분의 계좌로 보내 드립니다. 이체 수수료는 저희가 부담합니다.</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="note mt-2">저희 사정으로 환불이 늦어지면 늦어진 날수만큼 법에서 정한 지연 이자를 더해 드립니다(전자상거래법 제18조).</p>
+    </section>
+
+    <!-- 이용 제한 -->
+    <section id="limit" class="card">
+      <h2>7. 이용 규칙을 어긴 경우</h2>
+      <p>강의·교재·시험을 무단으로 복제·녹화·배포하거나 계정을 다른 사람과 함께 쓰면, 미리 알린 뒤 이용을 멈출 수 있습니다. 이때도 환불은 이 정책대로 계산하되, 그 행위로 생긴 손해는 환불 금액에서 빼거나 따로 청구할 수 있습니다.</p>
+    </section>
+
+    <!-- 분쟁 -->
+    <section id="dispute" class="card">
+      <h2>8. 문의와 분쟁 해결</h2>
+      <p>환불에 이견이 있으면 먼저 <a href="mailto:contact@biblynote.com" class="text-gold underline">contact@biblynote.com</a>로 말씀해 주세요. 해결되지 않으면 한국소비자원(국번 없이 1372) 또는 콘텐츠분쟁조정위원회에 조정을 신청하실 수 있습니다. 이 정책에 없는 내용은 「전자상거래 등에서의 소비자보호에 관한 법률」, 「약관의 규제에 관한 법률」, 공정거래위원회 「소비자분쟁해결기준」을 따릅니다.</p>
+      <p class="note mt-2">수강 기간·일시정지·저작권 등 그 밖의 이용 조건은 <a href="terms.html" class="text-gold underline">이용약관</a>, PDF 주문·발송은 <a href="store-help.html" class="text-gold underline">북스토어 고객센터</a>에 있습니다.</p>
+    </section>
+
+    <!-- 사업자 정보(법적 필수) -->
+    <div class="bg-ink/[0.03] border border-ink/8 rounded-2xl p-5 text-xs text-neutral-900/60 leading-relaxed">
+      <p class="font-semibold text-neutral-900/70 mb-2">판매자(사업자) 정보</p>
+      <ul class="space-y-1" style="list-style:none;padding-left:0">
+        <li style="font-size:.8rem"><span class="text-neutral-900/45">상호</span> · 바이블 인사이트 · <span class="text-neutral-900/45">대표자</span> · 오광일</li>
+        <li style="font-size:.8rem"><span class="text-neutral-900/45">사업자등록번호</span> · 251-07-03623</li>
+        <li style="font-size:.8rem"><span class="text-neutral-900/45">통신판매업 신고번호</span> · 제 2026-서울강남-03869 호</li>
+        <li style="font-size:.8rem"><span class="text-neutral-900/45">사업장 주소</span> · 서울특별시 강남구 논현로10길 30, 505-S264호</li>
+        <li style="font-size:.8rem"><span class="text-neutral-900/45">전화</span> · 010-2296-0817 · <span class="text-neutral-900/45">이메일</span> · contact@biblynote.com</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+  <script src="auth-header.js?v=20261203a"></script>
+</body>
+</html>
