@@ -129,11 +129,13 @@
       <nav class="hidden sm:flex items-center gap-0.5 text-sm text-neutral-900/60 ml-2">
         <button onclick="goStore('pass')" class="px-2.5 py-1 rounded hover:bg-ink/5">이용권</button>
         <button onclick="goStore('books')" class="px-2.5 py-1 rounded hover:bg-ink/5">책자</button>
+        <button onclick="goStore('guide')" class="px-2.5 py-1 rounded hover:bg-ink/5">수강·결제·환불</button>
         <a href="orders.html" class="px-2.5 py-1 rounded hover:bg-ink/5">주문내역</a>
         <a href="store-help.html" class="px-2.5 py-1 rounded hover:bg-ink/5">고객센터</a>
       </nav>
       <div class="ml-auto flex items-center gap-1.5">
-        <a href="orders.html" class="text-neutral-900/70 text-sm font-semibold px-2 py-2 hover:text-gold sm:hidden">주문내역</a>
+        <button onclick="goStore('guide')" class="text-neutral-900/70 text-sm font-semibold px-1.5 py-2 hover:text-gold sm:hidden">이용안내</button>
+        <a href="orders.html" class="text-neutral-900/70 text-sm font-semibold px-1.5 py-2 hover:text-gold sm:hidden">주문내역</a>
         <button onclick="showView('cart')" aria-label="장바구니" class="relative inline-flex items-center gap-1.5 bg-gold text-white text-sm font-bold pl-3.5 pr-4 py-2 rounded-full hover:opacity-90 transition">
           <span>장바구니</span>
           <span id="cartCount" class="bg-white/20 text-white text-[12px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
@@ -154,6 +156,7 @@
         <div class="flex flex-wrap justify-center gap-2.5 mt-6 text-sm">
           <span class="bg-ink/5 border border-ink/10 rounded-full px-4 py-1.5">표지·목차·전 강의 노트</span>
           <span class="bg-ink/5 border border-ink/10 rounded-full px-4 py-1.5">강의 들으며 필기</span>
+          <button onclick="goStore('guide')" class="bg-gold/10 border border-gold/30 text-gold font-semibold rounded-full px-4 py-1.5 hover:bg-gold/15 transition">수강·결제·환불 안내 ↓</button>
           <a href="store-help.html" class="bg-gold/10 border border-gold/30 text-gold font-semibold rounded-full px-4 py-1.5 hover:bg-gold/15 transition">고객센터 →</a>
         </div>
       </div>
@@ -209,6 +212,60 @@
       </div>
       <div id="catGrid" class="space-y-14">불러오는 중…</div>
     </div>
+
+    <!-- 이용 안내 — 인강 수강·결제·환불 (2026-12-15) -->
+    <section id="guideSection" class="max-w-5xl mx-auto px-5 pb-14 scroll-mt-24">
+      <div class="text-center mb-7">
+        <p class="text-gold text-xs font-bold tracking-[0.25em] uppercase mb-1">Guide</p>
+        <h2 class="text-xl md:text-2xl font-bold">이용 안내 — 수강 · 결제 · 환불</h2>
+        <p class="text-neutral-900/55 text-[15px] mt-2">처음 이용하시는 분도 이것만 보시면 됩니다.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4 text-[15px] leading-relaxed">
+        <div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-6 flex flex-col">
+          <p class="text-[13px] font-bold text-gold">① 인강 수강</p>
+          <h3 class="font-bold text-lg mt-1">강의는 무료, 인증 과정은 유료</h3>
+          <ul class="mt-3 space-y-2 text-neutral-900/75 flex-1">
+            <li>· 모든 <b class="text-neutral-900">강의 영상은 누구나 무료</b>로 보실 수 있어요.</li>
+            <li>· <b class="text-neutral-900">급수 인증 과정(5급~1급)</b>을 등록하면 시험 응시·1:1 질의응답·수료증·교재(3급 이상)가 열립니다.</li>
+            <li>· 수강 순서: <b class="text-neutral-900">로그인 → 급수 과정에서 패키지 선택 → 결제 → 내 강의실</b></li>
+            <li>· 개강일 없이 바로 시작, <b class="text-neutral-900">12개월(1년)</b> 동안 이용합니다.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <a href="academy.html#apply" class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-gold text-white text-sm font-bold hover:opacity-90">급수 과정 등록 →</a>
+            <a href="mylearning.html" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-ink/15 text-sm font-semibold hover:border-gold/60 hover:text-gold">내 강의실</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-6 flex flex-col">
+          <p class="text-[13px] font-bold text-gold">② 결제</p>
+          <h3 class="font-bold text-lg mt-1">카드 또는 계좌이체</h3>
+          <ul class="mt-3 space-y-2 text-neutral-900/75 flex-1">
+            <li>· <b class="text-neutral-900">신용·체크카드</b>(토스페이먼츠): 결제하면 수강권·PDF가 <b class="text-neutral-900">바로</b> 열립니다.</li>
+            <li>· <b class="text-neutral-900">계좌이체</b>: 결제 화면에 나오는 계좌로 보내 주시면 <b class="text-neutral-900">입금 확인 후</b> 열어 드려요. 입금자명은 신청자 이름으로 해 주세요.</li>
+            <li>· 결제한 내역과 주문번호는 <b class="text-neutral-900">주문내역</b>에서 확인합니다.</li>
+            <li>· 결제 전 [필수] 이용약관·환불 정책 동의가 필요합니다.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <a href="orders.html" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-ink/15 text-sm font-semibold hover:border-gold/60 hover:text-gold">주문내역 →</a>
+            <a href="terms.html" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-ink/15 text-sm font-semibold hover:border-gold/60 hover:text-gold">이용약관</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gold/30 ring-1 ring-gold/10 shadow-soft p-6 flex flex-col">
+          <p class="text-[13px] font-bold text-gold">③ 환불</p>
+          <h3 class="font-bold text-lg mt-1">쓴 만큼만 빼고 돌려드려요</h3>
+          <ul class="mt-3 space-y-2 text-neutral-900/75 flex-1">
+            <li>· <b class="text-neutral-900">인증 과정</b>: 7일 안에 유료 기능을 안 썼으면 <b class="text-neutral-900">전액</b>. 그 뒤에는 쓴 만큼 빼고 남은 금액의 90%.</li>
+            <li>· <b class="text-neutral-900">전체 이용권</b>: 7일 안에는 받은 책자 값만 빼고 환불.</li>
+            <li>· <b class="text-neutral-900">PDF 책자</b>: 열람·다운로드한 뒤에는 환불되지 않아요(파일 불량·잘못 결제는 전액).</li>
+            <li>· 신청: 이메일 contact@biblynote.com 또는 채널톡에 주문번호·이름·결제 수단을 알려 주세요. <b class="text-neutral-900">3영업일 안에</b> 카드는 결제 취소, 계좌이체는 입금 계좌로 보내 드립니다(수수료 없음).</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <a href="refund.html" class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-gold text-white text-sm font-bold hover:opacity-90">환불 정책 전체 보기 →</a>
+            <a href="refund.html#example" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-ink/15 text-sm font-semibold hover:border-gold/60 hover:text-gold">계산 예시</a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-neutral-900/55 mt-6">더 궁금한 점은 <a href="store-help.html" class="text-gold font-semibold hover:underline">고객센터</a>에서 확인하세요.</p>
+    </section>
   </main>
 
   <!-- ===================== 장바구니 ===================== -->
@@ -359,6 +416,7 @@
         if(hash==='cart') showView('cart');
         else if(hash==='pass') goStore('pass');
         else if(hash==='books') goStore('books');
+        else if(hash==='guide') goStore('guide');
         else showView('catalog');
       }
     }
@@ -376,7 +434,7 @@
     }
     function goCatalog(){ if(IS_APP){ location.href='/app-menu?p=store'; return; } showView('catalog'); }
     function scrollToBooks(){ const el=$('booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
-    function goStore(t){ showView('catalog'); setTimeout(()=>{ const el=$(t==='pass'?'passSection':'booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },70); }
+    function goStore(t){ showView('catalog'); setTimeout(()=>{ const el=$(t==='pass'?'passSection':t==='guide'?'guideSection':'booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },70); }
 
     /* ---------------- 장바구니 ---------------- */
     // 장바구니는 이 기기(localStorage)에 보관. 항목마다 sel(체크) 상태를 두고, 체크한 것만 주문한다.

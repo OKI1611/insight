@@ -406,7 +406,13 @@
           <p class="sec-h">과목별 요약노트 책자 <span class="pill" style="margin-left:6px">PDF</span></p>
           <p class="sub" style="margin:-4px 0 10px">강의 요약노트를 한 권으로 묶은 PDF 책자입니다. 누르면 구매 화면이 열립니다.</p>
           <div class="list">` + tracks.map(t => `<a class="row press" href="/booklet?buy=${encodeURIComponent(t.name)}#order"><span class="t">${esc(t.name)}<br/><span style="font-size:12.5px;color:#4b5563;font-weight:600">${(t.lessons||[]).length}강 · 약 ${pages(t)}쪽</span></span><span class="m" style="color:#1f3a68;font-weight:800;font-size:15px">${won(price(t))}</span>${CHEV}</a>`).join('') + `</div>
-          <a class="btn" style="margin-top:14px" href="/mylearning">내가 산 교재 보기</a>`;
+          <a class="btn" style="margin-top:14px" href="/mylearning">내가 산 교재 보기</a>
+          <p class="sec-h" id="guide">이용 안내 — 수강 · 결제 · 환불</p>
+          <div class="card"><p class="ct">① 인강 수강</p><p class="cs" style="line-height:1.65">강의 영상은 누구나 무료예요. <b style="color:#111827">급수 인증 과정(5급~1급)</b>을 등록하면 시험·1:1 질의응답·수료증·교재(3급 이상)가 열립니다. 로그인 → 급수 과정에서 패키지 선택 → 결제 → 내 강의실 순서로, 등록일부터 <b style="color:#111827">12개월</b> 이용합니다.</p></div>
+          <div class="card"><p class="ct">② 결제</p><p class="cs" style="line-height:1.65"><b style="color:#111827">신용·체크카드</b>는 결제하면 바로 열리고, <b style="color:#111827">계좌이체</b>는 입금 확인 후 열어 드려요(입금자명은 신청자 이름). 결제 내역·주문번호는 주문내역에서 봅니다.</p></div>
+          <div class="card"><p class="ct">③ 환불</p><p class="cs" style="line-height:1.65">인증 과정은 7일 안에 유료 기능을 안 썼으면 <b style="color:#111827">전액</b>, 그 뒤엔 쓴 만큼 빼고 남은 금액의 90%. 이용권은 7일 안에 받은 책자 값만 빼고 환불. PDF 책자는 열람·다운로드 뒤엔 환불되지 않아요(불량·잘못 결제는 전액). 이메일 contact@biblynote.com 또는 채널톡으로 신청하면 <b style="color:#111827">3영업일 안에</b> 카드 취소·계좌 환불(수수료 없음).</p></div>
+          <a class="btn grn" href="/refund">환불 정책 전체 보기</a>
+          <a class="btn" href="/orders">주문내역</a>`;
       },
       // ── 급수 과정 ──
       async academy(){
