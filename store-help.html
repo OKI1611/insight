@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261215a"></script>
-  <script src="/section-sidenav.js?v=20261208a"></script>
+  <script src="/site-header.js?v=20261215b"></script>
+  <script src="/section-sidenav.js?v=20261215a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>고객센터 · 주문·배송·반품 안내 — BIBLY 북스토어</title>
+  <title>고객센터 · 결제·수강권·취소·환불 안내 — BIBLY 스토어</title>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="BIBLY" />
@@ -48,13 +48,15 @@
 
   <!-- 스토어 상단바 (booklet과 통일 — 고객센터에서도 스토어 메뉴 유지) -->
   <div class="sticky top-14 z-30 bg-white/95 backdrop-blur border-b border-ink/8 shadow-soft">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center gap-2">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1">
       <a href="booklet.html" class="font-bold text-sm shrink-0">BIBLY <span class="text-gold">스토어</span></a>
-      <nav class="hidden sm:flex items-center gap-0.5 text-sm text-neutral-900/60 ml-2">
-        <a href="booklet.html#pass" class="px-2.5 py-1 rounded hover:bg-ink/5">이용권</a>
-        <a href="booklet.html#books" class="px-2.5 py-1 rounded hover:bg-ink/5">책자</a>
-        <a href="orders.html" class="px-2.5 py-1 rounded hover:bg-ink/5">주문내역</a>
-        <span class="px-2.5 py-1 rounded bg-ink/[0.06] text-neutral-900 font-semibold">고객센터</span>
+      <nav class="order-last sm:order-none w-full sm:w-auto flex items-center gap-0.5 text-sm text-neutral-900/70 sm:ml-2 overflow-x-auto whitespace-nowrap -mx-1 sm:mx-0" style="scrollbar-width:none">
+        <a href="booklet.html#academy" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5 font-semibold text-gold">인증과정</a>
+        <a href="booklet.html#pass" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">이용권</a>
+        <a href="booklet.html#books" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">책자</a>
+        <a href="orders.html" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">주문내역</a>
+        <a href="#refund" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">취소·환불</a>
+        <span class="px-2.5 py-2 sm:py-1 rounded bg-ink/[0.06] text-neutral-900 font-semibold">고객센터</span>
       </nav>
       <div class="ml-auto flex items-center gap-1.5">
         <a href="booklet.html" class="text-neutral-900/55 text-sm px-1.5 hover:text-gold">← 스토어</a>
@@ -71,13 +73,15 @@
     <div class="max-w-3xl mx-auto px-5 py-12 md:py-14 text-center">
       <p class="text-gold text-xs font-bold tracking-[0.3em] uppercase mb-3">Customer Center</p>
       <h1 class="text-2xl md:text-3xl font-bold">고객센터 · 이용안내</h1>
-      <p class="text-neutral-900/60 text-sm mt-3">주문 · 결제 · 발송/배송 · 교환/반품/환불을 한눈에 확인하세요.</p>
+      <p class="text-neutral-900/60 text-[15px] mt-3">인증과정 수강권 · PDF 책자 · 이용권의 주문 · 결제 · 이용 시작 · 취소/환불을 한눈에 확인하세요.</p>
       <div class="flex flex-wrap justify-center gap-2 mt-5 text-sm">
-        <a href="#order" class="border border-ink/12 rounded-full px-4 py-1.5 hover:bg-ink/5">주문 방법</a>
-        <a href="#pay" class="border border-ink/12 rounded-full px-4 py-1.5 hover:bg-ink/5">결제</a>
-        <a href="#ship" class="border border-ink/12 rounded-full px-4 py-1.5 hover:bg-ink/5">발송·배송</a>
-        <a href="#refund" class="border border-ink/12 rounded-full px-4 py-1.5 hover:bg-ink/5">교환·반품·환불</a>
-        <a href="#faq" class="border border-ink/12 rounded-full px-4 py-1.5 hover:bg-ink/5">FAQ</a>
+        <a href="#order" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">주문 방법</a>
+        <a href="#academy" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">인증과정 수강권</a>
+        <a href="#pay" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">결제</a>
+        <a href="#ship" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">이용 시작</a>
+        <a href="#refund" class="bg-gold/10 border border-gold/40 text-gold font-semibold rounded-full px-4 py-2 hover:bg-gold/15">취소·환불</a>
+        <a href="#faq" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">FAQ</a>
+        <a href="refund.html" class="border border-ink/12 rounded-full px-4 py-2 hover:bg-ink/5">환불 정책 전문 →</a>
       </div>
     </div>
   </section>
@@ -88,11 +92,27 @@
     <section id="order" class="scroll-mt-20">
       <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">①</span> 주문 방법</h2>
       <div class="grid sm:grid-cols-3 gap-3">
-        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">1. 책 고르기</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed"><a href="booklet.html" class="text-gold underline">북스토어</a>에서 과정을 고르고 ‘미리보기’로 내용을 확인하세요.</p></div>
-        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">2. 담기 또는 바로구매</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed">여러 권은 ‘담기’로 장바구니에 모아 체크한 것만 한 번에, 한 권은 ‘바로구매’로 바로 주문서로 갑니다.</p></div>
-        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">3. 결제 · 내역 확인</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed">카드·무통장입금·카카오페이로 결제하면 끝! 결제 기록·영수증은 <a href="orders.html" class="text-gold underline">주문·결제 내역</a>에서 언제든 확인하세요.</p></div>
+        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">1. 상품 고르기</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed"><a href="booklet.html" class="text-gold underline">스토어</a>에서 <b class="text-neutral-900/80">인증과정 수강권</b>(5급~1급), 전체 이용권, PDF 책자 가운데 고르세요. 책자는 ‘미리보기’로 내용을 확인할 수 있어요.</p></div>
+        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">2. 신청 · 주문서</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed">수강권은 ‘등록·결제하기’로 신청 화면이, 책자는 ‘담기’(장바구니) 또는 ‘바로구매’로 주문서가 열립니다. 이용약관·환불 정책에 동의해 주세요.</p></div>
+        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5"><p class="text-2xl mb-2"></p><p class="font-bold">3. 결제 · 내역 확인</p><p class="text-sm text-neutral-900/60 mt-1.5 leading-relaxed">카드(즉시) 또는 계좌이체(입금 확인 후)로 결제하면 끝! 결제 기록은 <a href="orders.html" class="text-gold underline">주문·결제 내역</a>에서 언제든 확인하세요.</p></div>
       </div>
       <a href="orders.html" class="mt-4 flex items-center justify-between bg-white rounded-2xl border border-gold/30 shadow-soft px-5 h-14 hover:border-gold transition"><span class="font-bold">내 주문·결제 내역 보기 <span class="text-neutral-900/45 font-normal text-sm">· 입금 상태·영수증·구매한 자료</span></span><span class="text-gold font-bold">→</span></a>
+    </section>
+
+    <!-- 아카데미 인증과정 수강권 -->
+    <section id="academy" class="scroll-mt-28">
+      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">②</span> 아카데미 인증과정 수강권</h2>
+      <div class="bg-white rounded-2xl border border-gold/30 shadow-soft p-6 text-[15px] leading-relaxed text-neutral-900/75">
+        <p>강의 영상은 누구나 무료입니다. <b class="text-neutral-900">급수 인증과정(5급~1급)</b> 수강권을 결제하면 <b class="text-neutral-900">시험 응시 · 1:1 질의응답 · 수료증 · 교재(3급 이상)</b>가 열립니다. 상위 급수는 하위 과정을 모두 포함합니다.</p>
+        <div id="acadPrices" class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-sm"></div>
+        <ol class="mt-4 space-y-1.5">
+          <li><b class="text-neutral-900">1.</b> <a href="booklet.html#academy" class="text-gold font-semibold underline">스토어 › 인증과정</a>에서 급수를 고르고 「등록·결제하기」</li>
+          <li><b class="text-neutral-900">2.</b> 이름·이메일 입력, [필수] 이용약관·환불 정책 동의</li>
+          <li><b class="text-neutral-900">3.</b> 카드 결제(즉시 개설) 또는 계좌이체(입금 확인 후 개설)</li>
+          <li><b class="text-neutral-900">4.</b> <a href="mylearning.html" class="text-gold font-semibold underline">내 강의실</a>에서 바로 시작 — 개강일 없이, 등록일부터 <b class="text-neutral-900">12개월</b></li>
+        </ol>
+        <a href="booklet.html#academy" class="mt-5 flex items-center justify-center min-h-[48px] rounded-xl bg-gold text-white font-bold hover:opacity-90">인증과정 수강권 결제하러 가기 →</a>
+      </div>
     </section>
 
     <!-- 전체 이용권 안내 -->
@@ -110,11 +130,11 @@
 
     <!-- 결제 -->
     <section id="pay" class="scroll-mt-20">
-      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">②</span> 결제 안내</h2>
+      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">③</span> 결제 안내</h2>
       <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-6 space-y-4 text-sm leading-relaxed">
         <div>
           <p class="font-bold text-neutral-900 mb-1">신용·체크카드</p>
-          <p class="text-neutral-900/70">주문서에서 「신용·체크카드」를 선택하면 토스페이먼츠 결제창이 열립니다. 결제가 승인되면 이용 권한이 즉시 부여됩니다.</p>
+          <p class="text-neutral-900/70">주문서(인증과정은 신청 화면)에서 「카드」를 선택하면 토스페이먼츠 결제창이 열립니다. 결제가 승인되면 수강권·책자가 즉시 열립니다.</p>
         </div>
         <div class="border-t border-ink/8 pt-4">
           <p class="font-bold text-neutral-900 mb-1">무통장입금(계좌이체)</p>
@@ -136,14 +156,21 @@
 
     <!-- 발송·배송 -->
     <section id="ship" class="scroll-mt-20">
-      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">③</span> 발송 · 배송 안내</h2>
-      <div class="grid sm:grid-cols-2 gap-3">
+      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">④</span> 이용 시작 · 받는 방법</h2>
+      <div class="grid sm:grid-cols-3 gap-3">
         <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
-          <p class="font-bold flex items-center gap-1.5">PDF 자료집</p>
+          <p class="font-bold flex items-center gap-1.5">인증과정 수강권</p>
           <ul class="text-sm text-neutral-900/65 mt-2 space-y-1.5 leading-relaxed">
-            <li>· 결제(입금·송금) <b class="text-neutral-900/80">확인 즉시</b> 입력하신 이메일로 발송</li>
-            <li>· 보통 영업시간 기준 수 시간 내(최대 1일)</li>
-            <li>· 다운로드 후 개인 소장용으로 자유롭게 보관·인쇄</li>
+            <li>· 카드는 <b class="text-neutral-900/80">결제 즉시</b>, 계좌이체는 <b class="text-neutral-900/80">입금 확인 후</b> 로그인 계정에 수강권이 열립니다.</li>
+            <li>· <a href="mylearning.html" class="text-gold underline">내 강의실</a>에서 시험·질문·교재를 이용하세요.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
+          <p class="font-bold flex items-center gap-1.5">PDF 책자 · 이용권</p>
+          <ul class="text-sm text-neutral-900/65 mt-2 space-y-1.5 leading-relaxed">
+            <li>· 결제(입금) <b class="text-neutral-900/80">확인 즉시</b> 로그인 계정에서 열람·다운로드</li>
+            <li>· 계좌이체는 보통 수 시간 안(최대 1영업일)</li>
+            <li>· 개인 소장용으로 보관·인쇄 가능</li>
           </ul>
         </div>
         <div class="bg-sand/40 rounded-2xl border border-ink/8 shadow-soft p-5">
@@ -159,8 +186,24 @@
 
     <!-- 교환·반품·환불·청약철회 -->
     <section id="refund" class="scroll-mt-20">
-      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">④</span> 교환 · 반품 · 환불 · 청약철회</h2>
+      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">⑤</span> 결제 취소 · 환불</h2>
       <div class="space-y-3">
+        <div class="bg-white rounded-2xl border border-gold/30 shadow-soft p-5">
+          <p class="font-bold text-neutral-900 mb-2">결제 직후 취소하고 싶을 때</p>
+          <ul class="text-sm text-neutral-900/70 space-y-1.5 leading-relaxed">
+            <li>· <b class="text-neutral-900/85">계좌이체 신청 후 아직 입금 전</b>이면 입금하지 않으시면 자동으로 취소됩니다.</li>
+            <li>· 결제했더라도 <b class="text-neutral-900/85">7일 안에, 유료 기능을 쓰기 전</b>(시험·1:1 질문·교재·수료증·책자 열람)이면 <b class="text-neutral-900/85">전액 취소</b>됩니다. 카드는 승인 취소, 계좌이체는 입금 계좌로 돌려드립니다.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
+          <p class="font-bold text-neutral-900 mb-2">아카데미 인증과정 수강권 (5급~1급 · 12개월)</p>
+          <ul class="text-sm text-neutral-900/70 space-y-1.5 leading-relaxed">
+            <li>· <b class="text-neutral-900/85">7일 이내</b>: 유료 기능을 안 썼으면 전액, 썼으면 이용 금액만 빼고 환불(위약금 없음)</li>
+            <li>· <b class="text-neutral-900/85">7일 이후</b>: (결제 금액 − 이용 금액) × 90%</li>
+            <li>· 이용 금액 = 쓴 기간만큼의 금액(결제 금액 × 쓴 날수 ÷ 365)과 이미 수료한 급수 금액 가운데 큰 금액 + 받은 교재 판매가</li>
+            <li>· 무료 강의를 본 것은 이용으로 보지 않습니다. <a href="refund.html#example" class="text-gold underline">계산 예시 보기</a></li>
+          </ul>
+        </div>
         <div class="bg-white rounded-2xl border border-ink/8 shadow-soft p-5">
           <p class="font-bold text-neutral-900 mb-2">PDF 책자 (권별 구매)</p>
           <ul class="text-sm text-neutral-900/70 space-y-1.5 leading-relaxed">
@@ -186,11 +229,13 @@
 
     <!-- FAQ -->
     <section id="faq" class="scroll-mt-20">
-      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">⑤</span> 자주 묻는 질문</h2>
+      <h2 class="text-xl font-bold mb-5 flex items-center gap-2"><span class="text-gold">⑥</span> 자주 묻는 질문</h2>
       <div class="space-y-3">
+        <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">아카데미 인증과정은 어디서 결제하나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed"><a href="booklet.html#academy" class="text-gold underline">스토어 › 인증과정</a>에서 급수를 고르고 「등록·결제하기」를 누르세요. 카드로 결제하면 바로, 계좌이체는 입금 확인 후 <a href="mylearning.html" class="text-gold underline">내 강의실</a>에서 시작할 수 있습니다.</p></details>
+        <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">인증과정을 듣다가 그만두면 환불되나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">네. 7일 안이고 유료 기능을 쓰지 않았으면 전액, 그 뒤에는 쓴 만큼 빼고 남은 금액의 90%를 돌려드립니다. 예) 5급 39,000원을 60일 쓰고 그만두면 29,331원. 자세한 기준은 <a href="refund.html#cert" class="text-gold underline">환불 정책</a>을 보세요.</p></details>
         <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">강의 노트는 무료라던데, 책자는 왜 유료인가요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">강의와 노트는 앞으로도 무료로 보실 수 있어요. 책자는 한 과정의 노트를 <b class="text-neutral-900/75">표지·목차와 함께 한 권으로 편집·합본</b>해, 소장·인쇄·선물하기 좋게 만든 제작물입니다. 그 편집·제작에 대한 비용입니다.</p></details>
         <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">결제하면 언제 받나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">카드로 결제하시면 바로, 입금·송금은 확인되는 대로(보통 수 시간 안) 내 서재에서 PDF를 열람·다운로드하실 수 있습니다. 실물 제본·배송은 현재 준비 중입니다.</p></details>
-        <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">주문 내역/진행 상황은 어디서 보나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">주문 시 받으신 <b class="text-neutral-900/75">주문번호</b>와 이메일로 안내드리며, 진행 상황이 궁금하시면 주문번호와 함께 문의해 주세요.</p></details>
+        <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">주문 내역/진행 상황은 어디서 보나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">로그인 후 <a href="orders.html" class="text-gold underline">주문·결제 내역</a>에서 주문번호·입금 상태를 볼 수 있습니다. 궁금한 점은 주문번호와 함께 문의해 주세요.</p></details>
         <details class="bg-white rounded-xl border border-ink/8 p-4"><summary class="font-semibold cursor-pointer text-sm">세금계산서·현금영수증이 되나요?</summary><p class="text-sm text-neutral-900/60 mt-2.5 leading-relaxed">발행해 드릴 수 있습니다. 필요하시면 주문 시 메모로 알려주세요.</p></details>
       </div>
     </section>
@@ -268,5 +313,14 @@
 
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
   <script src="auth-header.js?v=20261203a"></script>
+<script>
+  (function(){ var b=document.getElementById('acadPrices'); if(!b) return;
+    fetch('/content/program.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      var dl=d.cohort&&d.cohort.deadline, early=dl&&Date.now()<=new Date(dl+'T23:59:59+09:00').getTime();
+      b.innerHTML=(d.ranks||[]).map(function(r){ var eb=early&&typeof r.earlybird==='number'&&r.earlybird<r.price;
+        return '<a href="/academy?apply='+encodeURIComponent(r.name+' ('+r.rank+')')+'&src=store-help#apply" class="block rounded-xl border border-ink/10 bg-paper px-2 py-3 hover:border-gold"><span class="block font-bold text-neutral-900">'+r.rank+' '+r.name+'</span><span class="block mt-1 font-bold text-ink">'+(eb?r.earlybird:r.price).toLocaleString('ko-KR')+'원</span>'+(eb?'<span class="block text-[12px] text-neutral-900/45 line-through">'+r.price.toLocaleString('ko-KR')+'원</span>':'')+'</a>'; }).join('');
+    }).catch(function(){});
+  })();
+  </script>
 </body>
 </html>

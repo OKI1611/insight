@@ -22,7 +22,7 @@
     var q = new URLSearchParams(location.search).get('lang');
     if(q && ok[q]) l = q; else { var s = localStorage.getItem('bibly_lang'); if(s && ok[s]) l = s; }
     document.documentElement.setAttribute('data-ui', l);
-    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261208a'; document.head.appendChild(j); }
+    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261215a'; document.head.appendChild(j); }
     // 수강생 질문방 새 글 알림(🔔 + N)
     if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261207b'; qb.defer = true; document.head.appendChild(qb); }
   }catch(e){}
@@ -112,10 +112,12 @@
       { label:'칼럼', href:'column.html' }
     ]},
     { label:'스토어', href:'booklet.html', children:[
+      { label:'인증과정 수강권', href:'booklet.html#academy' },
       { label:'PDF 책자·이용권', href:'booklet.html' },
       { label:'장바구니', href:'booklet.html#cart' },
       { label:'주문·결제 내역', href:'orders.html' },
-      { label:'고객센터(주문·배송·반품)', href:'store-help.html' }
+      { label:'고객센터(결제·환불)', href:'store-help.html' },
+      { label:'환불 정책', href:'refund.html' }
     ]},
     { label:'저자의 책', href:'books.html', cols:2, children:[
       { label:'저자의 책 전체', href:'books.html' },

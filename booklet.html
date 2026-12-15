@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261207d"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261215a"></script>
-  <script src="/section-sidenav.js?v=20261208a"></script>
+  <script src="/site-header.js?v=20261215b"></script>
+  <script src="/section-sidenav.js?v=20261215a"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
   <script src="/note-render.js?v=20261026a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -124,18 +124,17 @@
 
   <!-- 스토어 상단바 (항상 보이는 장바구니·탭) -->
   <div id="storeBar" class="hidden sticky top-14 z-30 bg-white/95 backdrop-blur border-b border-ink/8 shadow-soft">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center gap-2">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-x-2 gap-y-1">
       <button onclick="showView('catalog')" class="font-bold text-sm shrink-0">BIBLY <span class="text-gold">스토어</span></button>
-      <nav class="hidden sm:flex items-center gap-0.5 text-sm text-neutral-900/60 ml-2">
-        <button onclick="goStore('pass')" class="px-2.5 py-1 rounded hover:bg-ink/5">이용권</button>
-        <button onclick="goStore('books')" class="px-2.5 py-1 rounded hover:bg-ink/5">책자</button>
-        <button onclick="goStore('guide')" class="px-2.5 py-1 rounded hover:bg-ink/5">수강·결제·환불</button>
-        <a href="orders.html" class="px-2.5 py-1 rounded hover:bg-ink/5">주문내역</a>
-        <a href="store-help.html" class="px-2.5 py-1 rounded hover:bg-ink/5">고객센터</a>
+      <nav class="order-last sm:order-none w-full sm:w-auto flex items-center gap-0.5 text-sm text-neutral-900/70 sm:ml-2 overflow-x-auto whitespace-nowrap -mx-1 sm:mx-0" style="scrollbar-width:none">
+        <button onclick="goStore('academy')" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5 font-semibold text-gold">인증과정</button>
+        <button onclick="goStore('pass')" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">이용권</button>
+        <button onclick="goStore('books')" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">책자</button>
+        <a href="orders.html" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">주문내역</a>
+        <a href="store-help.html#refund" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">취소·환불</a>
+        <a href="store-help.html" class="px-2.5 py-2 sm:py-1 rounded hover:bg-ink/5">고객센터</a>
       </nav>
       <div class="ml-auto flex items-center gap-1.5">
-        <button onclick="goStore('guide')" class="text-neutral-900/70 text-sm font-semibold px-1.5 py-2 hover:text-gold sm:hidden">이용안내</button>
-        <a href="orders.html" class="text-neutral-900/70 text-sm font-semibold px-1.5 py-2 hover:text-gold sm:hidden">주문내역</a>
         <button onclick="showView('cart')" aria-label="장바구니" class="relative inline-flex items-center gap-1.5 bg-gold text-white text-sm font-bold pl-3.5 pr-4 py-2 rounded-full hover:opacity-90 transition">
           <span>장바구니</span>
           <span id="cartCount" class="bg-white/20 text-white text-[12px] font-bold rounded-full min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center">0</span>
@@ -148,14 +147,15 @@
   <main id="catalogView" class="hidden">
     <section class="bg-white border-b border-ink/8">
       <div class="max-w-4xl mx-auto px-5 py-14 md:py-16 text-center">
-        <p class="text-gold text-xs font-bold tracking-[0.3em] uppercase mb-4">BIBLY Bookstore · 북스토어</p>
-        <h1 class="text-2xl md:text-[34px] font-bold leading-[1.35]">한 과정을, <span class="text-gold">한 권의 책</span>으로</h1>
+        <p class="text-gold text-xs font-bold tracking-[0.3em] uppercase mb-4">BIBLY Store · 스토어</p>
+        <h1 class="text-2xl md:text-[34px] font-bold leading-[1.35]">인증과정 수강권과 <span class="text-gold">교재</span>를 한곳에서</h1>
         <p class="text-neutral-900/65 text-[15px] md:text-base mt-5 leading-relaxed max-w-xl mx-auto">
-          과정별 <b class="text-neutral-900">요약노트(대학원 강의안 수준)</b>에 <b class="text-neutral-900">필기 공간</b>까지 더한 소장용 PDF 교재입니다. 강의를 들으며 메모하고 두고두고 참고하세요.
+          <b class="text-neutral-900">아카데미 인증과정(5급~1급) 수강권</b>, 과정별 요약노트에 필기 공간을 더한 <b class="text-neutral-900">PDF 교재</b>와 <b class="text-neutral-900">전체 이용권</b>을 여기서 결제하세요.
         </p>
         <div class="flex flex-wrap justify-center gap-2.5 mt-6 text-sm">
           <span class="bg-ink/5 border border-ink/10 rounded-full px-4 py-1.5">표지·목차·전 강의 노트</span>
           <span class="bg-ink/5 border border-ink/10 rounded-full px-4 py-1.5">강의 들으며 필기</span>
+          <button onclick="goStore('academy')" class="bg-gold text-white font-semibold rounded-full px-4 py-1.5 hover:opacity-90 transition">아카데미 인증과정 수강권 ↓</button>
           <button onclick="goStore('guide')" class="bg-gold/10 border border-gold/30 text-gold font-semibold rounded-full px-4 py-1.5 hover:bg-gold/15 transition">수강·결제·환불 안내 ↓</button>
           <a href="store-help.html" class="bg-gold/10 border border-gold/30 text-gold font-semibold rounded-full px-4 py-1.5 hover:bg-gold/15 transition">고객센터 →</a>
         </div>
@@ -179,6 +179,21 @@
           <p class="text-neutral-900/45 text-[12px] mt-2"><b class="text-neutral-900/65">서비스 제공기간</b> : 결제 확인 즉시 PDF 제공 · 온라인 열람 <b class="text-neutral-900/65">12개월(1년)</b> · <a href="refund.html#pdf" class="underline">환불 정책</a></p>
           <button onclick="scrollToBooks()" class="self-start inline-flex items-center gap-1 text-gold font-semibold text-sm mt-4 hover:underline">책자 둘러보기 ↓</button>
         </div>
+      </div>
+    </section>
+
+    <!-- 아카데미 인증과정 수강권 — 급수 등록·결제 (program.json 단일 출처, 2026-12-15) -->
+    <section id="academySection" class="max-w-5xl mx-auto px-5 pt-12 scroll-mt-24">
+      <div class="text-center mb-6">
+        <p class="text-gold text-xs font-bold tracking-[0.25em] uppercase mb-1">Academy</p>
+        <h2 class="text-xl md:text-2xl font-bold">아카데미 인증과정 수강권</h2>
+        <p class="text-neutral-900/60 text-[15px] mt-2 leading-relaxed">5급~1급 급수 과정 — 시험 응시 · 1:1 질의응답 · 수료증 · 교재(3급 이상)<br class="hidden sm:block"/> 상위 급수는 하위 과정을 모두 포함합니다. 등록일부터 <b class="text-neutral-900">12개월</b> 이용.</p>
+        <p id="acadEarly" class="hidden mt-3 inline-block text-[13px] font-bold text-gold bg-gold/10 px-3 py-1 rounded-full"></p>
+      </div>
+      <div id="acadCards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">불러오는 중…</div>
+      <div class="mt-5 bg-white rounded-2xl border border-ink/10 p-5 text-[15px] leading-relaxed text-neutral-900/75">
+        <p><b class="text-neutral-900">결제 방법</b> — 「등록·결제」를 누르면 신청 화면이 열립니다. 이름·이메일을 적고 동의한 뒤 <b class="text-neutral-900">카드(즉시 개설)</b> 또는 <b class="text-neutral-900">계좌이체(입금 확인 후 개설)</b>를 고르세요. 결제하신 수강권은 <a href="mylearning.html" class="text-gold font-semibold underline">내 강의실</a>에서 바로 시작합니다.</p>
+        <p class="mt-2"><b class="text-neutral-900">취소·환불</b> — 7일 안에 유료 기능(시험·1:1 질문·교재·수료증)을 쓰지 않았으면 <b class="text-neutral-900">전액</b>, 그 뒤에는 쓴 만큼 빼고 남은 금액의 90%를 3영업일 안에 돌려드립니다. <a href="refund.html#cert" class="text-gold font-semibold underline">인증과정 환불 기준 자세히</a></p>
       </div>
     </section>
 
@@ -231,7 +246,7 @@
             <li>· 개강일 없이 바로 시작, <b class="text-neutral-900">12개월(1년)</b> 동안 이용합니다.</li>
           </ul>
           <div class="flex flex-wrap gap-2 mt-5">
-            <a href="academy.html#apply" class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-gold text-white text-sm font-bold hover:opacity-90">급수 과정 등록 →</a>
+            <button onclick="goStore('academy')" class="inline-flex items-center min-h-[44px] px-4 rounded-full bg-gold text-white text-sm font-bold hover:opacity-90">수강권 고르기 ↑</button>
             <a href="mylearning.html" class="inline-flex items-center min-h-[44px] px-4 rounded-full border border-ink/15 text-sm font-semibold hover:border-gold/60 hover:text-gold">내 강의실</a>
           </div>
         </div>
@@ -417,6 +432,7 @@
         else if(hash==='pass') goStore('pass');
         else if(hash==='books') goStore('books');
         else if(hash==='guide') goStore('guide');
+        else if(hash==='academy') goStore('academy');
         else showView('catalog');
       }
     }
@@ -434,7 +450,27 @@
     }
     function goCatalog(){ if(IS_APP){ location.href='/app-menu?p=store'; return; } showView('catalog'); }
     function scrollToBooks(){ const el=$('booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
-    function goStore(t){ showView('catalog'); setTimeout(()=>{ const el=$(t==='pass'?'passSection':t==='guide'?'guideSection':'booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },70); }
+    function goStore(t){ showView('catalog'); setTimeout(()=>{ const el=$(t==='pass'?'passSection':t==='guide'?'guideSection':t==='academy'?'academySection':'booksSection'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },70); }
+
+    /* ---------------- 아카데미 인증과정 수강권 카드 (content/program.json) ---------------- */
+    (function renderAcademyCards(){
+      const box=document.getElementById('acadCards'); if(!box) return;
+      const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+      fetch('/content/program.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+        const dl=d.cohort&&d.cohort.deadline, early=dl && Date.now() <= new Date(dl+'T23:59:59+09:00').getTime();
+        if(early){ const m=dl.split('-'); const e=document.getElementById('acadEarly'); if(e){ e.textContent='얼리버드 할인 · '+(+m[1])+'월 '+(+m[2])+'일까지'; e.classList.remove('hidden'); } }
+        box.innerHTML=(d.ranks||[]).map(r=>{
+          const eb=early && typeof r.earlybird==='number' && r.earlybird<r.price;
+          const pkg=r.name+' ('+r.rank+')';
+          return '<div class="bg-white rounded-2xl border border-ink/10 shadow-soft p-5 flex flex-col" style="border-left:5px solid '+(r.color||'#c7b07a')+'">'
+            +'<div class="flex items-center gap-2"><span class="text-[13px] font-bold bg-ink/5 px-2.5 py-0.5 rounded-full">'+r.rank+'</span><span class="font-bold text-lg">'+r.name+'</span></div>'
+            +'<p class="text-neutral-900/60 text-sm mt-1.5 leading-relaxed flex-1">'+(r.tagline||'')+'</p>'
+            +'<p class="mt-3"><b class="text-xl text-ink">'+won(eb?r.earlybird:r.price)+'</b>'+(eb?' <s class="text-neutral-900/40 text-sm ml-1">'+won(r.price)+'</s>':'')+'</p>'
+            +'<a href="/academy?apply='+encodeURIComponent(pkg)+'&src=store#apply" class="mt-3 inline-flex items-center justify-center min-h-[48px] rounded-xl bg-gold text-white font-bold hover:opacity-90">등록·결제하기 →</a>'
+            +'</div>';
+        }).join('');
+      }).catch(()=>{ box.innerHTML='<p class="text-sm text-neutral-900/60">과정 정보를 불러오지 못했어요. <a href="academy.html#apply" class="text-gold underline">아카데미 등록 화면</a>에서 결제하실 수 있습니다.</p>'; });
+    })();
 
     /* ---------------- 장바구니 ---------------- */
     // 장바구니는 이 기기(localStorage)에 보관. 항목마다 sel(체크) 상태를 두고, 체크한 것만 주문한다.
