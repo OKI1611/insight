@@ -1,7 +1,7 @@
 // 오광일 인사이트 브리핑 — 서비스 워커 (PWA)
 // 전략: HTML은 항상 네트워크(최신 유지), 정적자원만 캐시. 오프라인 시 폴백.
-const CACHE = 'bibleinsight-v482';
-const SHELL = ['/manifest.json', '/app', '/app.html', '/app-menu', '/app-menu.html', '/content/app-books.json', '/app.css?v=20261203a', '/app-shell.js?v=20261215c', '/app-mode.js?v=20261207d', '/content/app-verses.json', '/bible/books.json', '/images/icon-192.png?v=8'];
+const CACHE = 'bibleinsight-v483';
+const SHELL = ['/manifest.json', '/app', '/app.html', '/app-menu', '/app-menu.html', '/content/app-books.json', '/app.css?v=20261203a', '/app-shell.js?v=20261215a', '/app-mode.js?v=20261207d', '/content/app-verses.json', '/bible/books.json', '/images/icon-192.png?v=8'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
@@ -38,9 +38,6 @@ self.addEventListener('fetch', (e) => {
 
   // 결제·데이터 API는 절대 캐시하지 않음
   if (url.pathname.startsWith('/api/')) return;
-
-  // 음원은 구간 요청(Range)으로 나뉘어 오므로 브라우저에 맡긴다 (캐시에 넣으면 아이폰에서 재생이 끊김)
-  if (url.pathname.startsWith('/audio/')) return;
 
   // HTML/문서: 네트워크 우선(조건부 요청 허용 → 304면 빠름), 4초 안에 안 오면 캐시로 즉시 — 오프라인 폴백 포함
   const isDoc = req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
