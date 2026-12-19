@@ -112,7 +112,7 @@ html.afLock, html.afLock body{ overflow:hidden !important; }
 #appFull .afLang{ min-height:44px; display:flex; align-items:center; }
 #appFull .afFoot{ display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:24px; padding-top:14px; border-top:1px solid #eef0f4; }
 #appFull .afFoot a{ font-size:13px; color:#6b7280; text-decoration:none; min-height:40px; display:inline-flex; align-items:center; }
-@media (min-width:600px){ #appFull .afTop, #appFull .afScroll{ max-width:640px; width:100%; margin:0 auto; } }
+@media (min-width:600px){ #appFull .afTop, #appFull .afScroll{ max-width:860px; width:100%; margin:0 auto; } }
 
 /* ── 앱 공용 컴포넌트(앱 홈·앱 모드 페이지에서 사용) ── */
 html.app .ap-card{ background:var(--ap-card); border-radius:16px; border:1px solid var(--ap-line); }
@@ -157,11 +157,11 @@ html.app .text-xl{ font-size:1.12rem !important; }
 }
 @media (min-width:600px){
   html.app{ font-size:17px !important; }
-  /* 상단바·탭바·본문을 가운데 640px 안에 — 태블릿·폴더블에서 요소가 좌우로 흩어지지 않게 */
-  #appBar .ab{ max-width:640px; margin:0 auto; }
-  #appTabs{ left:50%; right:auto; width:100%; max-width:640px; transform:translateX(-50%); border-left:1px solid var(--ap-line); border-right:1px solid var(--ap-line); border-radius:18px 18px 0 0; }
-  html.app .max-w-7xl, html.app .max-w-6xl, html.app .max-w-5xl, html.app .max-w-4xl{ max-width:640px !important; padding-left:20px !important; padding-right:20px !important; }
-  html.app #biblyFab > div:last-child{ right:calc(50% - 320px + 12px) !important; }
+  /* 상단바·탭바·본문을 가운데 860px 안에(폴드 펼친 화면 673~884px 를 채우고, 태블릿에서만 여백) — 태블릿·폴더블에서 요소가 좌우로 흩어지지 않게 */
+  #appBar .ab{ max-width:860px; margin:0 auto; }
+  #appTabs{ left:50%; right:auto; width:100%; max-width:860px; transform:translateX(-50%); border-left:1px solid var(--ap-line); border-right:1px solid var(--ap-line); border-radius:18px 18px 0 0; }
+  html.app .max-w-7xl, html.app .max-w-6xl, html.app .max-w-5xl, html.app .max-w-4xl{ max-width:860px !important; padding-left:20px !important; padding-right:20px !important; }
+  html.app #biblyFab > div:last-child{ right:max(12px, calc(50% - 430px + 12px)) !important; }
 }
 @media (max-height:450px){
   html.app{ --ap-tab:50px; --ap-bar:42px; }
@@ -214,7 +214,7 @@ html.app #freeContent .mb-5{ margin-bottom:12px !important; }
 #apSheet{ position:fixed; inset:0; z-index:85; display:none; }
 #apSheet.open{ display:block; }
 #apSheet .apShBg{ position:absolute; inset:0; background:rgba(11,21,48,.5); }
-#apSheet .apShBox{ position:absolute; left:50%; transform:translateX(-50%); width:100%; max-width:640px; bottom:0; background:#fff; border-radius:22px 22px 0 0; max-height:82dvh; display:flex; flex-direction:column; padding-bottom:var(--ap-safe-b); }
+#apSheet .apShBox{ position:absolute; left:50%; transform:translateX(-50%); width:100%; max-width:860px; bottom:0; background:#fff; border-radius:22px 22px 0 0; max-height:82dvh; display:flex; flex-direction:column; padding-bottom:var(--ap-safe-b); }
 #apSheet .apShGrab{ width:40px; height:4px; border-radius:2px; background:#dfe3ea; margin:10px auto 6px; }
 #apSheet .apShTitle{ font-size:15px; font-weight:800; padding:4px 18px 10px; color:var(--ap-text); }
 #apSheet .apShTitle span{ font-size:12px; font-weight:600; color:var(--ap-sub); margin-left:6px; }

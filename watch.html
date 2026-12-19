@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <script src="/app-mode.js?v=20261207d"></script>
+  <script src="/app-mode.js?v=20261220a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261215b"></script>
+  <script src="/site-header.js?v=20261220a"></script>
   <script src="/pager.js?v=1"></script>
   <script src="/section-sidenav.js?v=20261215a"></script>
   <link rel="stylesheet" href="/note.css?v=20261026a" />
@@ -88,7 +88,7 @@
   <main class="max-w-7xl mx-auto px-4 py-6 grid lg:grid-cols-[1fr_360px] gap-6">
 
     <!-- 플레이어 영역 -->
-    <section>
+    <section class="min-w-0">
       <!-- 멤버십 이용권 상태/만료 안내 -->
       <div id="accessBanner" class="mb-4"></div>
 
@@ -168,7 +168,7 @@
     </section>
 
     <!-- 강의 목차 사이드바 -->
-    <aside class="lg:sticky lg:top-20 h-fit">
+    <aside class="lg:sticky lg:top-20 h-fit min-w-0">
       <!-- 요약 노트 목차 (요약 노트 탭에서만, 스크롤 따라 현재 절 강조) -->
       <div id="noteTocBox" class="hidden lg:block bg-white rounded-2xl border border-ink/8 shadow-soft overflow-hidden mb-4">
         <div class="px-5 py-3.5 border-b border-ink/8 flex items-center justify-between">

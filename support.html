@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <script src="/app-mode.js?v=20261207d"></script>
+  <script src="/app-mode.js?v=20261220a"></script>
   <script src="/i18n.js?v=20261215a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,22 +60,25 @@
     .ovs-notes li{margin-bottom:.35rem}
     .ovs-copy{background:rgba(23,23,23,.06);font-size:12px;font-weight:700;padding:.35rem .6rem;border-radius:.4rem;min-height:30px}
     .ovs-copy:hover{background:rgba(23,23,23,.12)}
+    /* 좁은 갤럭시(280~360px)·글자 크게 설정에서 머리글이 화면을 넘지 않게(2026-12-20) */
+    @media (max-width:479px){.spRow{padding-left:14px!important;padding-right:14px!important;gap:10px!important}.spRow #biblyLangBtn .lt{display:none}.spRow .spHome{font-size:14px!important}}
+    @media (max-width:339px){.spRow .spHome{display:none}}
   </style>
 </head>
 
 <body class="font-sans text-neutral-900 bg-paper antialiased">
   <!-- 헤더 (가볍게) -->
   <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-ink/8">
-    <nav class="max-w-3xl mx-auto px-5 h-16 flex items-center gap-3">
+    <nav class="spRow max-w-3xl mx-auto px-5 h-16 flex items-center gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
         <img src="/images/bible-insight-emblem.png?v=2" alt="" aria-hidden="true" style="height:30px;width:auto;flex:none" />
         <span class="leading-none">
           <span class="block font-extrabold tracking-tight text-[18px] text-[#1d3c5e]">Bible Insight</span>
-          <span class="block text-[12px] text-neutral-900/50 tracking-[0.04em] mt-1">말씀으로 시대를 읽다</span>
+          <span class="spSub block text-[12px] text-neutral-900/50 tracking-[0.04em] mt-1 whitespace-nowrap">말씀으로 시대를 읽다</span>
         </span>
       </a>
       <span id="biblyLangSlot" class="ml-auto"></span>
-      <a href="index.html" class="text-sm text-neutral-900/55 hover:text-gold whitespace-nowrap">← 홈으로</a>
+      <a href="index.html" class="spHome text-sm text-neutral-900/55 hover:text-gold whitespace-nowrap">← 홈으로</a>
     </nav>
   </header>
 
@@ -132,8 +135,8 @@
                 </svg>
                 <span class="font-semibold text-sm">계좌이체로 후원하기</span>
               </div>
-              <div class="flex items-center justify-between gap-3 px-4 py-3.5">
-                <div class="min-w-0">
+              <div class="flex items-center flex-wrap justify-between gap-3 px-4 py-3.5">
+                <div class="min-w-0 max-w-full">
                   <p id="bankLabel" class="text-neutral-500 text-xs mb-1">계좌이체 · 우리은행</p>
                   <p id="bankAccount" class="text-[17px] font-bold tracking-tight text-neutral-900">1006-301-266177 <span class="text-neutral-500 text-xs font-normal">예금주 오광일</span></p>
                 </div>

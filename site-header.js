@@ -8,7 +8,7 @@
 (function(){
   try{
     if(!document.documentElement.classList.contains('app')) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/app.css?v=20261203a'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/app.css?v=20261220a'; document.head.appendChild(l);
     var j = document.createElement('script'); j.src = '/app-shell.js?v=20261215a'; j.defer = true; document.head.appendChild(j);
   }catch(e){}
 })();
@@ -188,9 +188,9 @@
   // 휴대폰에서는 오른쪽 버튼 묶음(검색·바로 수강·메뉴) 때문에 한 줄에 13자가 안 들어간다.
   // → sm 미만에서만 '아카데미'를 아랫줄로 내리고 영문 줄을 대신 감춘다(같은 남색·같은 굵기).
   var LOGO =
-    '<a href="index.html" onclick="return __biblyHome(event)" class="flex items-center gap-2.5 shrink-0" aria-label="바이블 인사이트 아카데미 홈">'
+    '<a href="index.html" onclick="return __biblyHome(event)" class="bhLogo flex items-center gap-2.5 shrink-0" aria-label="바이블 인사이트 아카데미 홈">'
     + '<img src="/images/icon-192.png?v=8" alt="바이블 인사이트 아카데미 모노그램" class="w-9 h-9 md:w-10 md:h-10 rounded-lg shadow-soft shrink-0" />'
-    + '<span class="leading-none"><span class="block font-display text-[17px] md:text-[19px] font-extrabold tracking-tight whitespace-nowrap" style="color:#182c54">바이블 인사이트<span class="hidden sm:inline"> 아카데미</span></span>'
+    + '<span class="leading-none"><span class="bhName block font-display text-[17px] md:text-[19px] font-extrabold tracking-tight whitespace-nowrap" style="color:#182c54">바이블 인사이트<span class="hidden sm:inline"> 아카데미</span></span>'
     + '<span class="mt-[3px] block sm:hidden font-display text-[12px] font-extrabold tracking-tight" style="color:#182c54">아카데미</span>'
     + '<span class="mt-1 hidden sm:block text-[12px] font-bold tracking-[0.22em]" style="color:#00704a">BIBLE INSIGHT</span></span></a>';
 
@@ -235,9 +235,9 @@
 
   // 메인 헤더 우측 CTA — 두란노식 강조 '바로 수강' + 내 강의실(로그인/로그아웃은 상단 퀵바)
   function mainCtaHTML(){
-    return '<a href="search.html" aria-label="스마트 검색" title="스마트 검색" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-ink/5 text-neutral-900/70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg></a>'
+    return '<a href="search.html" aria-label="스마트 검색" title="스마트 검색" class="bhSearch inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-ink/5 text-neutral-900/70"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg></a>'
       // 색은 초록(주 버튼) 하나만 — 후원·내 강의실은 무채색 테두리 버튼으로(2026-09-18 정돈)
-      + '<a href="watch.html" class="inline-flex items-center gap-1 bg-gold text-white font-bold px-3.5 py-1.5 rounded-full hover:opacity-90 transition text-xs whitespace-nowrap shadow-soft">▶ 바로 수강</a>'
+      + '<a href="watch.html" class="bhCta inline-flex items-center gap-1 bg-gold text-white font-bold px-3.5 py-1.5 rounded-full hover:opacity-90 transition text-xs whitespace-nowrap shadow-soft">▶ 바로 수강</a>'
       + '<a href="support.html" class="hidden md:inline-flex items-center gap-1.5 border border-neutral-300 bg-white text-neutral-700 font-bold px-4 py-1.5 rounded-full hover:border-neutral-500 hover:text-neutral-900 transition text-xs whitespace-nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e11d48" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> 후원하기</a>'
       + '<a href="mylearning.html" class="hidden 2xl:inline-flex items-center gap-1 border border-neutral-300 bg-white text-neutral-700 font-semibold px-3 py-1.5 rounded-full hover:border-neutral-500 hover:text-neutral-900 transition text-xs whitespace-nowrap">내 강의실</a>';
   }
@@ -292,13 +292,13 @@
   function headerHTML(menu){
     return topbarHTML()
       + '<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-ink/8">'
-      + '<div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-2 sm:gap-3">'
+      + '<div class="bhRow max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-2 sm:gap-3">'
       + LOGO
       // 1280px(xl) 화면에서 로고+메뉴 9개+버튼이 가로로 넘치지 않게, 2xl 미만에서는 간격·글자를 좁힌다
       + '<nav id="navmenu" class="hidden xl:flex items-center gap-3 2xl:gap-5 text-[13.5px] 2xl:text-[14.5px] font-medium text-neutral-900 whitespace-nowrap pl-1">' + menuHTML(menu) + '</nav>'
       // 360px 폭(갤럭시 계열)에서 메뉴 버튼이 화면 밖으로 7px 밀려나지 않게 sm 미만의 여백·간격을 줄인다
       + '<div class="ml-auto flex items-center gap-1 sm:gap-3 text-sm shrink-0">' + mainCtaHTML()
-      + '<button id="biblyHamb" aria-label="메뉴 열기" onclick="__biblyToggleMenu()" class="xl:hidden w-9 h-9 -mr-1 flex items-center justify-center rounded-lg hover:bg-ink/5 text-neutral-900/70"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'
+      + '<button id="biblyHamb" aria-label="메뉴 열기" onclick="__biblyToggleMenu()" class="bhHamb xl:hidden w-9 h-9 -mr-1 flex items-center justify-center rounded-lg hover:bg-ink/5 text-neutral-900/70"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'
       + '</div>'
       + '</div>'
       + '<div id="biblyMobMenu" class="xl:hidden hidden border-t border-ink/8 bg-paper/95 backdrop-blur shadow-sm max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain">' + mobileMenuHTML(menu) + '</div>'
@@ -371,7 +371,23 @@
       + '.bibly-topbar a,.bibly-topbar button{color:rgba(247,249,252,.72);white-space:nowrap;transition:color .15s}'
       + '.bibly-topbar a:hover,.bibly-topbar button:hover{color:#ffffff}'
       + '.bibly-topbar .sep{color:rgba(247,249,252,.22)}'
-      + '.bibly-topbar>div{scrollbar-width:none}.bibly-topbar>div::-webkit-scrollbar{display:none}';
+      + '.bibly-topbar>div{scrollbar-width:none}.bibly-topbar>div::-webkit-scrollbar{display:none}'
+      // 휴대폰 폭 맞춤(2026-12-20) — 갤럭시 화면 폭은 280(폴드 바깥)·320·344·360·384·412px로 제각각이고, 글자 크기를 키우면 rem 치수도 함께 커진다.
+      // 머리글이 화면보다 넓어지면 폰이 페이지 전체를 축소해 보여 주므로, 머리글만은 px로 고정하고 좁을수록 덜 중요한 단추부터 감춘다(감춘 것은 메뉴 안에 있다).
+      + '.bibly-topbar>div{justify-content:flex-start!important}.bibly-topbar>div>:first-child{margin-left:auto}.bibly-topbar>div>*{flex-shrink:0}'
+      + '.bibly-topbar,.bhRow{-webkit-text-size-adjust:100%;text-size-adjust:100%}'
+      + 'input.flex-1,textarea.flex-1,select.flex-1{min-width:0}'
+      + '@media (max-width:639px){'
+      +   '.bibly-topbar>div{font-size:12.5px;height:38px!important;padding-left:12px!important;padding-right:12px!important;column-gap:9px!important}'
+      +   '.bhRow{height:56px!important;padding-left:12px!important;padding-right:8px!important;gap:6px!important}'
+      +   '.bhRow .bhLogo{gap:8px!important}.bhRow .bhLogo img{width:36px!important;height:36px!important}.bhRow .bhName{font-size:17px!important}'
+      +   '.bhRow .bhSearch{width:40px!important;height:44px!important}.bhRow .bhHamb{width:44px!important;height:44px!important;margin-right:0!important}'
+      +   '.bhRow .bhCta{font-size:12.5px!important;padding:0 12px!important;height:36px!important}'
+      + '}'
+      + '@media (max-width:389px){.bhRow .bhLogo img{width:34px!important;height:34px!important}.bhRow .bhName{font-size:16px!important}.bhRow .bhCta{font-size:12px!important;padding:0 9px!important}.bhRow .bhSearch{width:34px!important}}'
+      + '@media (max-width:359px){.bhRow .bhSearch{display:none!important}}'
+      + '@media (max-width:389px){.bibly-topbar a[href="notices.html"]{display:none}}@media (max-width:319px){.bibly-topbar a[href="event.html"]{display:none}}'
+      + '@media (max-width:309px){.bhRow .bhCta{display:none!important}}';
     document.head.appendChild(st);
   }
   function build(){
@@ -422,7 +438,7 @@
             +     '<a href="' + blogUrl + '" target="_blank" rel="noopener" aria-label="네이버 블로그" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#00704a">' + blogSvg + '</a>'
             +   '</div>'
             + '</div>'
-            + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 34px">'
+            + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px 34px">'
             +   cell('상호', biz.name)
             +   cell('대표', biz.ceo)
             +   cell('사업자등록번호', biz.reg_no)

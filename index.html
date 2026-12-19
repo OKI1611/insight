@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="ePoQhpRI_U9FHknceSegrMcQqU0yJ_MZCevD-10C4AM" />
   <meta name="naver-site-verification" content="154ec5de3c19670f42623f5224d43fa2b4a030d6" />
-  <script src="/app-mode.js?v=20261207d"></script>
+  <script src="/app-mode.js?v=20261220a"></script>
   <script src="/i18n.js?v=20261215a"></script>
   <script src="/qna-notify.js?v=20261207b" defer></script>
   <script src="/content-loader.js?v=20260703f"></script>
@@ -167,13 +167,26 @@
 
 <body class="font-sans text-neutral-900 bg-paper antialiased">
 
-  <style>.biShine{color:#00704a}</style>
+  <style>.biShine{color:#00704a}
+    /* 휴대폰 폭 맞춤(2026-12-20) — 갤럭시 폭 280~412px·글자 크게 설정에서도 머리글이 화면보다 넓어지지 않게 px로 고정(하위 페이지는 site-header.js 에 같은 규칙) */
+    .hmTop>*{flex-shrink:0}
+    .hmTop,.hmRow{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    @media (max-width:639px){
+      .hmTop{font-size:12.5px;padding-left:14px!important;padding-right:14px!important;column-gap:12px!important}
+      .hmRow{padding-left:14px!important;padding-right:8px!important;gap:8px!important}
+      .hmRow .hmLogo{gap:10px!important}.hmRow .hmLogo img{width:44px!important;height:44px!important}
+      .hmRow .hmHamb{width:44px!important;height:44px!important}
+    }
+    @media (max-width:479px){.hmTop .hmTag{display:none}.hmTop>#biblyLangSlot{margin-right:auto}}
+    @media (max-width:343px){.hmRow{padding-left:12px!important;padding-right:4px!important;gap:4px!important}.hmRow .hmLogo{gap:8px!important}.hmRow .hmLogo img{width:38px!important;height:38px!important}.hmRow .hmName{font-size:18px!important}}
+    @media (max-width:309px){.hmRow .hmName{font-size:16px!important}.hmRow .hmSub{display:none}}
+  </style>
 
 
   <!-- ===== 상단 유틸바 ===== -->
   <div class="bg-ink text-paper/70 text-[13px]">
-    <div class="max-w-6xl mx-auto px-5 h-11 flex items-center justify-end gap-4 sm:gap-6 overflow-x-auto" style="scrollbar-width:none">
-      <span class="flex items-center gap-1.5 mr-auto whitespace-nowrap">
+    <div class="hmTop max-w-6xl mx-auto px-5 h-11 flex items-center gap-4 sm:gap-6 overflow-x-auto" style="scrollbar-width:none">
+      <span class="hmTag flex items-center gap-1.5 mr-auto whitespace-nowrap">
         <span class="relative flex h-1.5 w-1.5 shrink-0"><span class="absolute inline-flex h-full w-full rounded-full bg-gold/70 opacity-75 animate-ping"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold"></span></span>
         <span class="font-semibold tracking-wide text-gold">미디어 선교 전문 채널</span>
         <span class="hidden sm:inline text-paper/25">·</span>
@@ -190,13 +203,13 @@
   <!-- ===== 헤더 (바이블 인사이트 ACADEMY · 가운데 로고 + 메뉴 줄) ===== -->
   <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-ink/8">
     <!-- 로고(좌) + 검색 + 대형 후원 배너(우) — 브래드TV식 배치 -->
-    <div class="max-w-7xl mx-auto px-5 pt-3 pb-2.5 flex items-center gap-4">
-      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="바이블 인사이트 아카데미">
+    <div class="hmRow max-w-7xl mx-auto px-5 pt-3 pb-2.5 flex items-center gap-4">
+      <a href="#top" class="hmLogo flex items-center gap-3 shrink-0" aria-label="바이블 인사이트 아카데미">
         <img src="/images/icon-192.png?v=8" alt="바이블 인사이트 아카데미 모노그램" class="w-11 h-11 md:w-[52px] md:h-[52px] rounded-xl shadow-soft shrink-0" />
         <span class="leading-none">
           <!-- 이름이 13자라 화면 폭에 맞춰 글자 크기를 단계로 줄인다(좁은 휴대폰에서 줄바꿈 방지) -->
-          <span class="block font-display text-[21px] min-[390px]:text-[23px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight text-navy whitespace-nowrap">바이블 인사이트 아카데미</span>
-          <span class="mt-1.5 block text-[12px] md:text-[13px] font-bold text-gold tracking-tight whitespace-nowrap">오광일의 인사이트 브리핑 공식 사이트</span>
+          <span class="hmName block font-display text-[21px] min-[390px]:text-[23px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight text-navy whitespace-nowrap">바이블 인사이트 아카데미</span>
+          <span class="hmSub mt-1.5 block text-[12px] md:text-[13px] font-bold text-gold tracking-tight whitespace-nowrap">오광일의 인사이트 브리핑 공식 사이트</span>
         </span>
       </a>
 
@@ -218,7 +231,7 @@
         </span>
       </a>
 
-      <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden ml-auto lg:ml-2 w-10 h-10 flex items-center justify-center text-neutral-900 shrink-0" aria-label="메뉴 열기">
+      <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="hmHamb xl:hidden ml-auto lg:ml-2 w-10 h-10 flex items-center justify-center text-neutral-900 shrink-0" aria-label="메뉴 열기">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -763,9 +776,9 @@
 
   <!-- BIBLY 브랜드 약속 (슬림 라이트 스트립) -->
   <div class="bg-paper border-b border-ink/8">
-    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-col sm:flex-row items-center justify-center gap-x-7 gap-y-3 text-center">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-col md:flex-row items-center justify-center gap-x-7 gap-y-3 text-center">
       <p class="text-sm text-neutral-900/60 shrink-0"><b class="text-neutral-900 text-base">BIBLY</b> <span class="text-neutral-900/35">=</span> Bible <span class="text-gold font-bold">+</span> Daily <span class="text-neutral-900/45 text-xs ml-1">· 날마다 말씀 곁에</span></p>
-      <div class="hidden sm:block w-px self-stretch bg-ink/10"></div>
+      <div class="hidden md:block w-px self-stretch bg-ink/10"></div>
       <div class="flex items-end gap-4 sm:gap-7">
         <div><span class="biShine font-display text-xl sm:text-2xl font-bold leading-none">B</span><span class="block text-[12px] text-neutral-900/55 mt-0.5">Bible</span></div>
         <div><span class="biShine font-display text-xl sm:text-2xl font-bold leading-none">I</span><span class="block text-[12px] text-neutral-900/55 mt-0.5">Insight</span></div>
@@ -830,7 +843,7 @@
             <li class="flex gap-2"><span class="text-gold mt-0.5">✓</span> 강의 → 시험 → 학점 → 수료증·휘장</li>
             <li class="flex gap-2"><span class="text-gold mt-0.5">✓</span> 5급부터 1급까지 5단계 급수</li>
             <li class="flex gap-2"><span class="text-gold mt-0.5">✓</span> 합격 80점 · 단계마다 공인 인증</li>
-            <li class="flex gap-2"><span class="text-gold mt-0.5">✓</span> 지금 가입하면 <b class="text-paper">1기 창립 멤버</b> — 창립 번호 · 향후 특별가 혜택</li>
+            <li class="flex gap-2"><span class="text-gold mt-0.5">✓</span> <span>지금 가입하면 <b class="text-paper">1기 창립 멤버</b> — 창립 번호 · 향후 특별가 혜택</span></li>
           </ul>
           <a href="curriculum.html?tab=academy" class="relative mt-6 inline-flex items-center justify-center gap-1.5 bg-gold text-white text-sm font-bold px-5 py-3 rounded-full hover:opacity-90 transition">인증 과정 자세히 보기 →</a>
           <a href="founding.html" class="relative mt-2.5 text-center text-[12.5px] text-paper/60 hover:text-paper transition">1기 창립 멤버 혜택 보기 →</a>
@@ -1087,7 +1100,7 @@
     </div>
     <div class="max-w-6xl mx-auto px-5 mt-10 pt-8 border-t border-neutral-200">
       <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center flex-wrap gap-2.5">
           <img src="/images/logo-heritage-wide.png?v=3" alt="바이블 인사이트" class="h-7 w-auto"/>
           <span class="font-bold text-[14px] text-neutral-800 tracking-tight">BIBLY <span class="text-gold">·</span> 바이블 인사이트</span>
           <span class="inline-flex items-center gap-1 rounded-full bg-gold/10 border border-gold/20 px-2.5 py-0.5 text-[12px] font-semibold tracking-wide text-gold">서울 강남 본부</span>
