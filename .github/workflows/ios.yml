@@ -23,7 +23,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  key-check:   # 맥 서버를 기다리기 전에 비밀 값부터 확인(값은 출력하지 않음)
+    if: ${{ inputs.upload }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: App Store Connect 비밀 값 확인
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install 'pyjwt==2.8.0' cryptography
+          "$RUNNER_TEMP/v/bin/python" ios/tools/check_asc_key.py
+
   build:
+    needs: key-check
+    if: ${{ !cancelled() && needs.key-check.result != 'failure' }}
     runs-on: macos-26   # App Store Connect 는 Xcode 26(iOS 26 SDK) 이상으로 만든 앱만 받는다
     timeout-minutes: 40
     defaults:
@@ -102,6 +120,11 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           set -eo pipefail
+          # 붙여넣을 때 딸려 온 빈칸·줄바꿈 제거
+          TEAM_ID=$(printf '%s' "$TEAM_ID" | tr -d '[:space:]')
+          ASC_KEY_ID=$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')
+          ASC_ISSUER_ID=$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')
+          ASC_KEY_P8=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r')
           for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
             if [ -z "${!v}" ]; then echo "::error::저장소 Secret $v 가 비어 있습니다"; exit 1; fi
           done
