@@ -137,7 +137,8 @@ enum AppConfig {
     /// 홈페이지 app-mode.js 도 같은 주소를 막는다(이중 안전장치).
     static let blockedPaths: Set<String> = [
         "/academy", "/support", "/booklet", "/orders", "/consult", "/start",
-        "/pay-success", "/pay-fail", "/level"
+        "/pay-success", "/pay-fail", "/level",
+        "/counsel"    // 신앙상담: 생년월일·상담 내용 등 민감한 정보를 받으므로 아이폰 앱에서는 열지 않는다
     ]
     static let blockedAppMenu: Set<String> = ["academy", "support", "store"]
 

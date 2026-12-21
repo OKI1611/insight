@@ -137,7 +137,7 @@
   // 아이폰 앱: 결제·후원이 있는 분류(스토어·아카데미)와 그 링크는 메뉴에서 뺀다(App Store 지침 3.1.1·3.2.2)
   function iosNav(nav){
     if(!window.BIBLY_IOS) return nav;
-    var BAD = /^(booklet|academy|support|orders|store-help)(\.html)?([?#]|$)/;
+    var BAD = /^(booklet|academy|support|orders|store-help|counsel)(\.html)?([?#]|$)/;
     function ok(x){ return !BAD.test((x.href || '').replace(/^\//, '')); }
     return nav.filter(ok).map(function(g){
       var c = (g.children || []).filter(ok).map(function(x){ return x.children ? Object.assign({}, x, { children: x.children.filter(ok) }) : x; });

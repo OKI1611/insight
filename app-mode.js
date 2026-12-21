@@ -52,7 +52,7 @@
   // 아이폰 앱 안에서는 유료 과정 결제·교재(디지털) 스토어·후원·가격 안내·구글/카카오 로그인을 보이지 않는다.
   // 웹(브라우저)과 안드로이드 앱에는 아무 영향이 없다(html.ios 일 때만 동작). 막힌 주소면 true(앱 홈으로 이동).
   function iosGuard(){
-    var BLOCK = /^\/(academy|support|booklet|orders)(\.html)?$/;
+    var BLOCK = /^\/(academy|support|booklet|orders|counsel)(\.html)?$/;
     var path = location.pathname.replace(/\/+$/, '') || '/';
     var pq = new URLSearchParams(location.search || '');
     if(BLOCK.test(path) || (/^\/app-menu(\.html)?$/.test(path) && /^(academy|support|store)$/.test(pq.get('p') || ''))){
@@ -60,7 +60,7 @@
     }
     var css = 'html.ios .ios-hide,html.ios a[href*="academy"],html.ios a[href*="support"],html.ios a[href*="booklet"],'
       + 'html.ios a[href*="p=store"],html.ios a[href*="orders"],html.ios a[href*="paypal"],html.ios a[href*="kakaopay"],'
-      + 'html.ios a[href*="toss"],html.ios [data-ios-hide]{display:none!important}';
+      + 'html.ios a[href*="toss"],html.ios a[href*="counsel"],html.ios [data-ios-hide]{display:none!important}';
     try{ var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); }catch(e){}
     var LINK = 'a[href*="academy"],a[href*="support"],a[href*="booklet"],a[href*="p=store"],a[href*="orders"]';
     var PRICE = /\d[\d,]*\s*원|후원|무료체험|얼리버드|결제|수강료|인증과정|급수 과정/;
