@@ -19,7 +19,7 @@ for k, (pat, desc) in shape.items():
     elif val[k] != raw[k]:
         say("warning", f"{k}: 앞뒤에 빈칸이나 줄바꿈이 있었습니다(자동으로 지우고 씁니다)")
 if val["APPLE_TEAM_ID"] and val["APPLE_TEAM_ID"] == val["ASC_KEY_ID"]:
-    say("error", "APPLE_TEAM_ID 와 ASC_KEY_ID 에 같은 값이 들어 있습니다"); bad = True
+    say("warning", "APPLE_TEAM_ID 와 ASC_KEY_ID 에 같은 값이 들어 있습니다 — 아래 결과로 어느 쪽이 틀렸는지 가립니다")
 key = None
 try:
     key = load_pem_private_key((val["ASC_KEY_P8"] + "\n").encode(), None)
@@ -50,7 +50,7 @@ if st == 200:
         say("error", f"인증은 되지만 서명에 필요한 권한이 없습니다(응답 {st2}). 키의 역할이 「앱 관리」나 「관리」여야 합니다"); sys.exit(1)
     teams = {b["attributes"].get("seedId") for b in d2["data"]}
     if teams and val["APPLE_TEAM_ID"] not in teams:
-        say("error", "APPLE_TEAM_ID 가 이 계정의 팀 ID 와 다릅니다"); sys.exit(1)
+        say("error", "ASC_KEY_ID 는 맞고, APPLE_TEAM_ID 만 이 계정의 팀 ID 와 다릅니다"); sys.exit(1)
     say("notice", "권한·팀 ID 확인 완료"); sys.exit(0)
 if call("/v1/apps?limit=1", individual=True)[0] == 200:
     say("error", "개인용 키입니다. 「팀 키」로 새로 만들어야 합니다"); sys.exit(1)
