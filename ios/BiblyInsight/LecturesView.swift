@@ -149,6 +149,10 @@ struct LessonView: View {
     @State private var quiz: [QuizItem]?
     @State private var noteFailed = false
 
+    /// 장면 정보가 없는 강의는 「장면」 칸을 빼고 요약 노트를 먼저 보인다(빈 화면 방지).
+    private var hasScenes: Bool { !(lesson.summary ?? "").isEmpty || !(lesson.chapters ?? []).isEmpty }
+    private var shownTab: Int { tab == 0 && !hasScenes ? 1 : tab }
+
     private var track: String { CourseStore.shared.lesson(lesson.videoId)?.track.name ?? "" }
 
     var body: some View {
@@ -163,13 +167,13 @@ struct LessonView: View {
                             .font(.system(size: 13, weight: .semibold)).foregroundColor(Theme.gold)
                         Text(lesson.title).font(.system(size: 21, weight: .bold)).foregroundColor(Theme.ink)
                     }
-                    Picker("", selection: $tab) {
-                        Text("장면").tag(0)
+                    Picker("", selection: Binding(get: { shownTab }, set: { tab = $0 })) {
+                        if hasScenes { Text("장면").tag(0) }
                         Text("요약 노트").tag(1)
                         Text("확인 문제").tag(2)
                     }
                     .pickerStyle(.segmented)
-                    switch tab {
+                    switch shownTab {
                     case 0: scenes
                     case 1: noteView
                     default: quizView

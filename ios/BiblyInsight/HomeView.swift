@@ -27,6 +27,10 @@ struct HomeView: View {
                 .padding(.top, 8)
             }
             .background(Theme.paper.ignoresSafeArea())
+            // 화면을 올렸을 때 글이 시계·배터리 표시와 겹치지 않게 위쪽에 바탕을 깐다
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Color.clear.frame(height: 0).background(Theme.paper, ignoresSafeAreaEdges: .top)
+            }
             .navigationBarHidden(true)
             .refreshable { course.refresh() }
             .navigationDestination(for: Lesson.self) { l in LessonView(lesson: l) }
