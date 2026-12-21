@@ -19,12 +19,12 @@ permissions:
   contents: write   # 화면 사진을 ios-shots 가지에 올리기 위해
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.ref }}-${{ inputs.upload && 'upload' || 'check' }}
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26   # App Store Connect 는 Xcode 26(iOS 26 SDK) 이상으로 만든 앱만 받는다
     timeout-minutes: 40
     defaults:
       run:
@@ -111,11 +111,13 @@ jobs:
           BUILD_NO=$(( 100 + GITHUB_RUN_NUMBER ))
           AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY_PATH -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
 
+          # 보관은 서명 없이, 서명은 내보내기에서 배포용으로 한 번만
+          # (보관 때 자동 서명하면 개발용 프로파일을 만들려다 「등록된 기기 없음」으로 막힌다)
           xcodebuild -project BiblyInsight.xcodeproj -scheme BiblyInsight -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Bibly.xcarchive" \
             DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD_NO" \
-            $AUTH archive | tail -n 60
+            CODE_SIGNING_ALLOWED=NO archive | tail -n 60
 
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
