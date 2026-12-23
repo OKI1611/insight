@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261221a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261221a"></script>
+  <script src="/site-header.js?v=20261223a"></script>
   <script src="/section-sidenav.js?v=20261215a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>바이블 잉글리시 · 학습 — BIBLY 바이블 인사이트</title>
@@ -302,8 +302,8 @@
       if($('wtestBtn'))$('wtestBtn').textContent='🎯 단어 테스트 하기'; if($('wscore'))$('wscore').textContent=''; if($('wtestHint'))$('wtestHint').classList.add('hidden');
       $('words').innerHTML=arr.map(function(x,i){
         var opts=quizFor(i);
-        var front='<div class="wface wfront"><button onclick="speak(\''+x[0].replace(/'/g,"")+'\')" class="w-full h-full text-left px-4 py-3 flex flex-col"><div class="flex items-center gap-1.5"><span class="en font-bold text-[16px] text-ink leading-none">'+esc(x[0])+'</span><span class="text-[12px] font-semibold text-gold/80 bg-gold/10 rounded px-1.5 py-0.5">'+esc(x[3])+'</span><span class="ml-auto text-gold/45 text-[13px]">🔊</span></div><div class="flex items-baseline gap-1.5 mt-1.5"><span class="ipa text-gold text-[13px]">'+esc(x[1])+'</span><span class="text-[12px] text-neutral-900/35">'+esc(x[2])+'</span></div><p class="text-[14px] font-semibold text-neutral-900/85 mt-1">'+esc(x[4])+'</p><p class="text-[12px] text-neutral-900/40 en leading-snug mt-auto pt-1">'+esc(x[5])+'</p></button></div>';
-        var back='<div class="wface wback"><div class="px-3.5 py-2.5 h-full flex flex-col"><p class="text-[12px] text-neutral-900/45">이 단어의 뜻은?</p><p class="en font-bold text-[16px] text-ink mb-1.5">'+esc(x[0])+'</p><div class="grid gap-1 mt-auto">'+opts.map(function(o){return '<button onclick="qPick('+i+',this,\''+o.replace(/'/g,"")+'\')" class="qopt text-left border border-ink/15 rounded-lg px-2.5 py-1 text-[12.5px] font-semibold hover:border-gold hover:text-gold transition">'+esc(o)+'</button>';}).join('')+'</div></div></div>';
+        var front='<div class="wface wfront"><button onclick="speak(\''+x[0].replace(/'/g,"")+'\')" class="w-full h-full text-left px-4 py-3 flex flex-col"><div class="flex items-center gap-1.5"><span class="en font-bold text-[16px] text-ink leading-none">'+esc(x[0])+'</span><span class="text-[12px] font-semibold text-gold/80 bg-gold/10 rounded px-1.5 py-0.5">'+esc(x[3])+'</span><span class="ml-auto text-gold/45 text-[13px]">🔊</span></div><div class="flex items-baseline gap-1.5 mt-1.5"><span class="ipa text-gold text-[13px]" data-noi18n="1">'+esc(x[1])+'</span><span class="text-[12px] text-neutral-900/35">'+esc(x[2])+'</span></div><p class="text-[14px] font-semibold text-neutral-900/85 mt-1" data-noi18n="1">'+esc(x[4])+'</p><p class="text-[12px] text-neutral-900/40 en leading-snug mt-auto pt-1">'+esc(x[5])+'</p></button></div>';
+        var back='<div class="wface wback"><div class="px-3.5 py-2.5 h-full flex flex-col"><p class="text-[12px] text-neutral-900/45">이 단어의 뜻은?</p><p class="en font-bold text-[16px] text-ink mb-1.5">'+esc(x[0])+'</p><div class="grid gap-1 mt-auto">'+opts.map(function(o){return '<button onclick="qPick('+i+',this,\''+o.replace(/'/g,"")+'\')" data-noi18n="1" class="qopt text-left border border-ink/15 rounded-lg px-2.5 py-1 text-[12.5px] font-semibold hover:border-gold hover:text-gold transition">'+esc(o)+'</button>';}).join('')+'</div></div></div>';
         return '<div class="wcard" data-i="'+i+'" data-ans="'+esc(x[4])+'"><div class="wcard-inner">'+front+back+'</div></div>';
       }).join(''); }
     function setLevel(n,id){ LEVEL=n; ['lv15','lv25'].forEach(function(x){$(x).classList.toggle('on',x===id);}); renderWords(); }

@@ -22,9 +22,9 @@
     var q = new URLSearchParams(location.search).get('lang');
     if(q && ok[q]) l = q; else { var s = localStorage.getItem('bibly_lang'); if(s && ok[s]) l = s; }
     document.documentElement.setAttribute('data-ui', l);
-    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261215a'; document.head.appendChild(j); }
+    if(!window.__biblyI18n){ var j = document.createElement('script'); j.src = '/i18n.js?v=20261223a'; document.head.appendChild(j); }
     // 수강생 질문방 새 글 알림(🔔 + N)
-    if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261207b'; qb.defer = true; document.head.appendChild(qb); }
+    if(!window.__biblyQnaBell){ var qb = document.createElement('script'); qb.src = '/qna-notify.js?v=20261223a'; qb.defer = true; document.head.appendChild(qb); }
   }catch(e){}
 })();
 (function(){

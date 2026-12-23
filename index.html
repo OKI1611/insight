@@ -5,8 +5,8 @@
   <meta name="google-site-verification" content="ePoQhpRI_U9FHknceSegrMcQqU0yJ_MZCevD-10C4AM" />
   <meta name="naver-site-verification" content="154ec5de3c19670f42623f5224d43fa2b4a030d6" />
   <script src="/app-mode.js?v=20261221a"></script>
-  <script src="/i18n.js?v=20261215a"></script>
-  <script src="/qna-notify.js?v=20261207b" defer></script>
+  <script src="/i18n.js?v=20261223a"></script>
+  <script src="/qna-notify.js?v=20261223a" defer></script>
   <script src="/content-loader.js?v=20260703f"></script>
   <script src="/notice-bar.js?v=4" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -279,7 +279,7 @@
     <!-- 대표 성경구절 (상단 좌측 소형) -->
     <div class="max-w-6xl mx-auto px-5 pt-2.5">
       <p class="text-[12.5px] md:text-[12px] leading-snug" style="font-family:'Noto Serif KR',serif"><span class="text-gold font-semibold">여호와를 경외함이 지혜의 근본이라</span><span class="text-neutral-900/40"> — 잠언 9:10 · 시편 111:10</span></p>
-      <p class="text-[12px] md:text-[12.5px] text-neutral-900/40 italic leading-snug mt-0.5" style="font-family:Georgia,'Times New Roman',serif">The fear of the LORD is the beginning of knowledge</p>
+      <p class="hvEn text-[12px] md:text-[12.5px] text-neutral-900/40 italic leading-snug mt-0.5" style="font-family:Georgia,'Times New Roman',serif">The fear of the LORD is the beginning of wisdom</p>
     </div>
     <div class="max-w-6xl mx-auto px-5 pt-3 pb-2 text-center">
       <!-- 첫 방문자가 5초 안에 '무엇을 하는 곳인지·무료인지·누가 운영하는지·무엇부터 누를지' 알 수 있게 (2026-11-16 전수조사 반영) -->
@@ -2309,7 +2309,7 @@
           +   '</div>'
           +   '<p class="font-bold leading-snug text-[15.5px] group-hover:text-gold transition" data-noi18n="1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(ttl)+'</p>'
           +   (body?'<p class="text-[13px] text-neutral-900/55 leading-relaxed mt-2" data-noi18n="1" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(body)+'</p>':'')
-          +   '<p class="text-[12.5px] text-neutral-900/45 mt-3" data-noi18n="1">'+esc(p.author_name||'회원')+'</p>'
+          +   '<p class="text-[12.5px] text-neutral-900/45 mt-3" data-noi18n="1">'+esc(p.author_name||((window.__biblyI18n&&window.__biblyI18n.t)?window.__biblyI18n.t('회원'):'회원'))+'</p>'
           + '</a>';
       }).join('');
       var c=document.getElementById('qnaNewCnt');

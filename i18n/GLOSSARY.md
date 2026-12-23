@@ -163,3 +163,26 @@
 - **강사 학력(일본어 주의)**: 성균관대 '박사과정 수료'는 일본어로 「博士課程 単位取得」. 「博士課程修了」는 일본에서 학위 취득으로 읽히므로 쓰지 않는다.
   중국어는 「博士班 修畢課程」, 영어 "doctoral coursework", 스페인어 "doctorado … cursado".
 - 성경 약칭(고전·살전 등): es 1 Co·1 Ts, ja Ⅰコリ·Ⅰテサ, zh 林前·帖前 식.
+
+## 7. 결제·환불 용어와 새 책 제목 (2026-12-23 영어 빈 곳 채우기에서 확정)
+
+다른 언어는 그 언어를 번역할 때 채운다(빈칸으로 두지 말고 확정한 뒤 쓴다). 환불 기준의 단일 출처는 `refund.html`.
+
+| 한국어 | English | 메모 |
+|---|---|---|
+| 환불 정책 | Refund Policy | |
+| 청약철회 | order cancellation | 결제 후 7일 안 |
+| 중도 해지 | ending early (안내문) / early termination (약관) | |
+| 이용 금액 | amount used | "the larger of A and B, **plus** C" — 쉼표와 plus 를 빼면 계산이 달라 보인다 |
+| 기간분 / 수료분 | time portion / completion portion | |
+| 위약금 | penalty | |
+| 유료 기능 | paid features | |
+| 전체 이용권 | All-Access Pass | |
+| 책자 / 교재 | booklet / textbook | 섞어 쓰지 않는다 |
+| 일시정지(휴학) | pause (leave of absence) | |
+| 간편결제 | quick pay | |
+| 1기 | Cohort 1 | |
+| 교양(단계) | General Studies | 기초 단계 = Foundations |
+| 무엇이든 물어보세요 / 질문방 | Ask anything / Student Questions | |
+| 라스트 세븐 · 새겨진 이름 · THE MARK 더 마크 | The Last Seven · Engraved · The Mark | 한국어 책임을 알 수 있게 목록에는 (Korean) 을 붙인다 |
+| 사고팔 수 없는 날 | the day when you cannot buy or sell | 계 13:17 은 '표가 없는 자'에 한정 → no one 으로 옮기지 않는다 |
