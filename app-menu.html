@@ -243,6 +243,7 @@
             ${b.quote ? `<div class="dt-q">${esc(b.quote)}</div>` : ''}
             ${(st.paper||[]).length ? `<p class="dt-lbl">📘 종이책 구매</p><div class="btns2">${st.paper.map((s,k) => btn(s, k===0?'pri':'')).join('')}</div>` : ''}
             ${(st.ebook||[]).length ? `<p class="dt-lbl">📱 전자책 구매</p><div class="btns2">${st.ebook.map(s => btn(s,'')).join('')}</div>` : ''}
+            ${(st.intl||[]).length ? `<p class="dt-lbl">🌎 해외판 (Kindle 전자책)</p><div class="btns2">${st.intl.map(s => btn(s,'')).join('')}</div>` : ''}
             ${!(st.paper||[]).length && !(st.ebook||[]).length ? `<p class="sub" style="margin-top:14px">판매처 준비 중입니다.</p>` : ''}
             <a class="btn" style="margin-top:14px" href="/books#${esc(b.id)}">자세한 소개 보기</a>`);
         };
