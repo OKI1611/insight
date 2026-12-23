@@ -93,12 +93,14 @@
     }
     paint();
   }
+  // 외국어 화면이면 번역된 글자로(i18n.js 가 아직 없으면 한국어 그대로)
+  function T(k){ var i = window.__biblyI18n; return i && i.t ? i.t(k) : k; }
   var painting = false;
   function paint(){
     painting = true;
     var n = newCount(), nq = newCount('qna'), na = newCount('ask');
     var bs = document.querySelectorAll('.qBell');
-    for(var i = 0; i < bs.length; i++){ bs[i].classList.toggle('has', n > 0); bs[i].title = n ? '질문 새 글 ' + n + '개' : '질문 새 글'; }
+    for(var i = 0; i < bs.length; i++){ bs[i].classList.toggle('has', n > 0); bs[i].title = T(n ? '질문 새 글 ' + n + '개' : '질문 새 글'); }
     // 앱 홈 「질문방」 카드
     var card = document.querySelector('a.promo[href*="p=board"] .bd2');
     if(card){ var t = card.querySelector('.qNB'); if(nq && !t){ t = document.createElement('span'); t.className = 'qNB'; t.textContent = 'N'; card.appendChild(t); } if(t) t.style.display = nq ? 'inline-block' : 'none'; }
@@ -114,7 +116,7 @@
       if(/(^|\/)ask(\.html)?(\?|#|$)/.test(h)) b = 'ask'; else if(/(^|\/)qna-board(\.html)?(\?|#|$)/.test(h)) b = 'qna';
       if(!b) continue;
       var m = a.querySelector('.qNM'), txt = (a.textContent || '').replace(/N$/, '').trim();
-      if(txt !== BOARD_NAME[b]){ continue; }
+      if(txt !== BOARD_NAME[b] && txt !== T(BOARD_NAME[b])){ continue; }
       var on = b === 'ask' ? na : nq;
       if(on && !m){ m = document.createElement('span'); m.className = 'qNM'; m.textContent = 'N'; m.setAttribute('aria-label', '새 글'); m.setAttribute('data-noi18n', '1'); a.appendChild(m); }
       else if(!on && m) m.remove();
@@ -137,7 +139,7 @@
     var items = posts.map(function(p){
       var nw = isNew(p, before), b = bd(p);
       return '<a class="qi' + (nw ? ' nw' : '') + '" href="' + esc(link(p)) + '"><div class="qt">' + (nw ? '<i>N</i>' : '') + '<span data-noi18n="1">' + esc(title(p)) + '</span></div>'
-        + '<div class="qm"><span class="qb ' + b + '">' + (b === 'ask' ? '무엇이든' : '질문방') + '</span><span data-noi18n="1">' + esc(p.author_name || '회원') + '</span> · <span>' + esc(ago(p.created_at)) + '</span>' + (p.answered ? ' · <em>' + (b === 'ask' ? '강사 답변' : '답변 완료') + '</em>' : '') + '</div></a>';
+        + '<div class="qm"><span class="qb ' + b + '">' + (b === 'ask' ? '무엇이든' : '질문방') + '</span><span data-noi18n="1">' + esc(p.author_name || T('회원')) + '</span> · <span>' + esc(ago(p.created_at)) + '</span>' + (p.answered ? ' · <em>' + (b === 'ask' ? '강사 답변' : '답변 완료') + '</em>' : '') + '</div></a>';
     }).join('');
     panel.innerHTML = '<div class="qh"><b>질문 새 글</b><button type="button" aria-label="닫기">×</button></div>'
       + '<div class="ql">' + (items || '<div class="qe">아직 올라온 글이 없어요.</div>') + '</div>'

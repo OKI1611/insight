@@ -29,14 +29,14 @@
     { c:'zh', n:'中文(繁體)',  b:'中', h:'zh-Hant' }
   ];
   // 사전 파일이 있는 페이지(없는 페이지는 요청하지 않는다)
-  var PAGES = ['about', 'academy', 'app', 'app-menu', 'bible', 'bible-english', 'bible-english-unit', 'bible-plan', 'booklet', 'books', 'booktalk-program', 'cohort', 'column', 'community', 'consult', 'counsel', 'curriculum', 'curriculum-guide', 'daily', 'dictionary', 'event', 'exam', 'find', 'founding', 'gift', 'guide', 'heresy', 'index', 'kjv-preface', 'level', 'meditation', 'memorize', 'mylearning', 'notices', 'orders', 'pay-fail', 'pay-success', 'prayers', 'preachers', 'privacy', 'qa', 'qa-book', 'qna', 'qna-board', 'qna-write', 'request', 'reset', 'resources', 'search', 'seminar', 'start', 'store-help', 'support', 'terms', 'themes', 'translation', 'translation-notes', 'watch', 'webster', 'welcome'];
+  var PAGES = ['about', 'academy', 'app', 'app-menu', 'ask', 'bible', 'bible-english', 'bible-english-unit', 'bible-plan', 'booklet', 'books', 'booktalk-program', 'cohort', 'column', 'community', 'consult', 'counsel', 'curriculum', 'curriculum-guide', 'daily', 'dictionary', 'event', 'exam', 'find', 'founding', 'gift', 'guide', 'heresy', 'index', 'kjv-preface', 'level', 'meditation', 'memorize', 'mylearning', 'notices', 'orders', 'pay-fail', 'pay-success', 'prayers', 'preachers', 'privacy', 'qa', 'qa-book', 'qna', 'qna-board', 'qna-write', 'refund', 'request', 'reset', 'resources', 'search', 'seminar', 'start', 'store-help', 'support', 'terms', 'tester', 'tester-gift', 'themes', 'translation', 'translation-notes', 'watch', 'webster', 'welcome'];
   // 번역을 마친 화면(안내 띠 '아직 번역 중'을 띄우지 않음). app-menu 는 화면(p=)별로 적는다.
   var DONE = ['index', 'support', 'rapture', 'app-menu:support', 'about'];
   // 언어별로 화면 글자 번역을 마친 페이지(긴 본문이 아직 한국어인 코너는 넣지 않는다 → 안내 띠가 뜬다)
-  var DONE_LANG = { es: ['guide', 'welcome'], ja: ['guide', 'welcome'], zh: ['guide', 'welcome'], en: ['academy', 'app', 'bible-plan', 'bible', 'booklet', 'books', 'booktalk-program', 'cohort', 'consult', 'counsel', 'curriculum-guide', 'curriculum', 'event', 'exam', 'find', 'founding', 'gift', 'guide', 'kjv-preface', 'level', 'mylearning', 'orders', 'pay-fail', 'pay-success', 'privacy', 'qna-write', 'request', 'reset', 'search', 'seminar', 'start', 'store-help', 'terms', 'translation', 'welcome', 'app-menu:search', 'app-menu:academy', 'app-menu:store', 'app-menu:books'] };
+  var DONE_LANG = { es: ['guide', 'welcome'], ja: ['guide', 'welcome'], zh: ['guide', 'welcome'], en: ['academy', 'app', 'ask', 'bible', 'bible-plan', 'booklet', 'books', 'booktalk-program', 'cohort', 'consult', 'counsel', 'curriculum', 'curriculum-guide', 'event', 'exam', 'find', 'founding', 'gift', 'guide', 'kjv-preface', 'level', 'mylearning', 'orders', 'pay-fail', 'pay-success', 'privacy', 'qna-write', 'refund', 'request', 'reset', 'search', 'seminar', 'start', 'store-help', 'terms', 'tester', 'tester-gift', 'translation', 'welcome', 'app-menu:search', 'app-menu:academy', 'app-menu:store', 'app-menu:books'] };
   // 강의 목록(제목·요약·과목명) 사전 i18n/course.json 을 함께 불러오는 페이지
   var COURSE_PAGES = ['app', 'index', 'curriculum', 'curriculum-guide', 'watch', 'find', 'search', 'mylearning', 'level', 'welcome', 'app-menu', 'academy', 'exam', 'booklet', 'cohort'];
-  var VER = '20261215a';
+  var VER = '20261223a';
 
   function valid(c){ for(var i=0;i<LANGS.length;i++) if(LANGS[i].c===c) return LANGS[i]; return null; }
   var lang = 'ko';
@@ -82,6 +82,18 @@
     if(lang === 'ja') css += '@media(max-width:520px){html[data-ui="ja"] header a .font-display{font-size:15.5px!important;letter-spacing:-.04em}}';
     if(lang === 'ja') css += 'html[data-ui="ja"] body,html[data-ui="ja"] body *:not(svg):not(path):not(code){font-family:Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif}';
     if(lang === 'zh') css += 'html[data-ui="zh"] body,html[data-ui="zh"] body *:not(svg):not(path):not(code){font-family:Pretendard,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}';
+    // 외국어 메뉴는 한국어보다 길다 → 머리글을 화면 폭까지 넓히고, 그래도 한 줄에 안 들어가면 ☰ 단추로 접는다(fitHeader)
+    if(lang !== 'ko') css += '@media(min-width:1280px){html[data-ui] .bhRow{max-width:none!important}html[data-ui] #navmenu{gap:.75rem!important;font-size:13.5px!important}}'
+      // slim=「내 강의실」 단추를 뺌(왼쪽 메뉴에 있음) · fold=메뉴를 ☰ 로 접음 · tight=돋보기까지 뺌(좁은 휴대폰)
+      + 'html[data-nav="slim"] .bhRow > div > a[href="mylearning.html"],html[data-nav="tight"] .bhRow .bhSearch{display:none!important}'
+      + 'html[data-nav="fold"] #navmenu,html[data-nav="tight"] #navmenu{display:none!important}'
+      + 'html[data-nav="fold"] #biblyHamb,html[data-nav="tight"] #biblyHamb{display:flex!important}'
+      + 'html[data-nav="fold"] #biblyMobMenu:not(.hidden),html[data-nav="tight"] #biblyMobMenu:not(.hidden){display:block!important}'
+      // 홈은 메뉴 줄이 따로 있다(index.html #mainmenu) — tight=간격·글자를 좁힘 · slim=「내 강의실」 단추를 뺌 · fold=☰ 로 접음
+      + 'html[data-hnav] #mainmenu{gap:.7rem!important;font-size:14px!important}'
+      + 'html[data-hnav="slim"] #mainmenu + div a[href="mylearning.html"],html[data-hnav="fold"] #mainmenu{display:none!important}'
+      + 'html[data-hnav="fold"] #mobileMenuBtn{display:flex!important}html[data-hnav="fold"] #mobileMenu:not(.hidden){display:block!important}';
+    if(lang === 'en') css += '.hvEn{display:none!important}';   // 홈 성구의 영문 한 줄 — 영어 화면에서는 윗줄과 같은 말이라 숨긴다
     var st = document.createElement('style'); st.id = 'biblyI18nCss'; st.textContent = css;
     (document.head || root).appendChild(st);
   })();
@@ -143,7 +155,7 @@
   window.addEventListener('scroll', function(){ if(Math.abs(window.scrollY - openY) > 30) closeMenu(); }, { passive:true });
 
   // ── 사전 번역(한국어가 아닐 때만) ──
-  var DICT = {}, HDICT = {}, PATS = [], busy = false, pending = [];
+  var DICT = {}, HDICT = {}, SDICT = {}, SPATS = [], PATS = [], busy = false, pending = [];
   // 1) 그대로 일치  2) 앞뒤 기호(└ · ▶ → 등)를 떼고 일치  3) 숫자 자리 {n} 이 있는 키(예: "최근 30일 새 강의 {n}편")
   var EDGE = /^([\s└·•▶►→←↑↓※✓✔★☆▲▼○●◆◇■□#\-–—]*)([\s\S]*?)([\s→←↑↓▶►›»]*)$/;
   function exact(k){ var e = DICT[k]; return e && e[lang] ? e[lang] : null; }
@@ -159,42 +171,78 @@
   function pat(k){
     for(var i=0;i<PATS.length;i++){
       var p = PATS[i], r = k.match(p.re);
-      if(r){ var n = 0; return p.out.replace(/\{n\}/g, function(){ n++; return fmt(r[n]); }); }
+      if(r) return fill(p, r);
     }
     return null;
   }
-  function fmt(x){ return x; }
+  // 바뀌는 자리: {n} 숫자 · {s} 이름·검색어처럼 그대로 두는 글 · {t} 다시 사전에서 찾아 옮기는 글(강의 제목·급수 등)
+  // 옮긴 글에서만 쓰는 {m}: 숫자로 받은 달을 그 언어의 달 이름으로(12 → Dec). 12/31 처럼 쓰면 나라마다 읽는 순서가 다르다
+  var SLOT = /\{([nst])\}/g, OUT = /\{([nstm])\}/g;
+  function month(x){ try{ return new Intl.DateTimeFormat(lang, { month:'short', timeZone:'UTC' }).format(new Date(Date.UTC(2026, x - 1, 15))); }catch(e){ return x; } }
+  function slotRe(k){
+    return new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{([nst])\\\}/g, function(_, c){ return c === 'n' ? '([\\d][\\d,.]*)' : '([^<>]*?)'; }) + '$');
+  }
+  function slotPat(k, out){ return { re: slotRe(k), out: out, kinds: (k.match(SLOT) || []), fix: k.replace(SLOT, '').length }; }
+  function fill(p, r){
+    var used = [];
+    return p.out.replace(OUT, function(tok, c){
+      if(c === 'm') tok = '{n}';
+      for(var i=0;i<p.kinds.length;i++) if(!used[i] && p.kinds[i] === tok){ used[i] = 1; var x = r[i + 1]; return c === 't' ? (tr(x.trim()) || x) : c === 'm' ? month(x) : x; }
+      return '';
+    });
+  }
   function fmtMan(x, plus){
     var n = parseFloat(String(x).replace(/,/g,'')) * 10000;
     if(lang === 'ja' || lang === 'zh') return x + '万' + plus;
     try{ return new Intl.NumberFormat(lang, { notation:'compact', maximumFractionDigits:1 }).format(n) + plus; }catch(e){ return n.toLocaleString() + plus; }
   }
   function compile(){
-    PATS = []; HDICT = {};
+    PATS = []; HDICT = {}; SDICT = {}; SPATS = [];
+    var late = [];   // {s}·{t} 가 든 키는 넓게 맞으므로 숫자만 바뀌는 키보다 나중에 본다
     Object.keys(DICT).forEach(function(k){
       var e = DICT[k]; if(!e || !e[lang]) return;
+      var slot = /\{[nst]\}/.test(k);
+      if(/<1\/?>/.test(k)){ if(slot) SPATS.push(slotPat(k, e[lang])); else SDICT[k] = e[lang]; return; }
       if(k.indexOf('<') >= 0) HDICT[k] = e[lang];
-      if(k.indexOf('{n}') >= 0){
-        var src = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{n\\\}/g, '([\\d][\\d,.]*)');
-        PATS.push({ re: new RegExp('^' + src + '$'), out: e[lang] });
-      }
+      if(slot) (/\{[st]\}/.test(k) ? late : PATS).push(slotPat(k, e[lang]));
     });
+    // 고정된 글자가 많은(더 꼭 맞는) 키부터
+    function tight(a, b){ return b.fix - a.fix; }
+    SPATS.sort(tight); PATS = PATS.concat(late.sort(tight));
   }
   // 자동으로 바뀌는 숫자 자리(<span data-stat="…">384편</span>)는 비우고 비교한다 → 바꾼 뒤 숫자를 되돌려 넣는다
   function norm(s){ return s.replace(/(<span data-stat="[^"]*">)[^<]*(<\/span>)/g, '$1$2').replace(/\s+/g, ' ').trim(); }
   var BLOCKS = 'div,p,section,article,ul,ol,li,table,h1,h2,h3,h4,h5,h6,header,footer,nav,form,button,img';
+  // 스크립트가 그리는 문장은 꾸밈(class·href)이 자주 바뀐다 → 태그를 <1>…</1>·<2/> 번호로 바꾼 꼴로 견주고, 옮긴 뒤 원래 태그를 되돌려 넣는다
+  var TAG = /<svg\b[\s\S]*?<\/svg>|<(\/?)([a-z][\w-]*)(?:"[^"]*"|[^">])*>/gi;
+  function skel(h){
+    var open = [], shut = [], st = [];
+    var s = h.replace(TAG, function(m, c, nm){
+      if(c){ var i = st.pop(); if(!i) return m; shut[i] = m; return '</' + i + '>'; }
+      open.push(m); var n = open.length;
+      if(!nm || /^(br|img|input|wbr)$/i.test(nm)) return '<' + n + '/>';
+      st.push(n); return '<' + n + '>';
+    });
+    return { s: s.replace(/\s+/g, ' ').trim(), back: function(v){
+      return v.replace(/<(\/?)(\d+)\/?>/g, function(_, c, n){ return (c ? shut[n] : open[n - 1]) || ''; });
+    } };
+  }
+  function bySkel(h){
+    var k = skel(h), v = SDICT[k.s];
+    for(var i=0; !v && i<SPATS.length; i++){ var r = k.s.match(SPATS[i].re); if(r) v = fill(SPATS[i], r); }
+    return v ? k.back(v) : null;
+  }
   // 태그가 섞인 문장: 요소의 innerHTML(공백 정리) 전체가 사전 키와 같으면 통째로 바꾼다
   function applyHtml(root){
-    if(!Object.keys(HDICT).length) return;
     var list = [root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
     list.forEach(function(el){
-      if(!el.children || !el.children.length || el.hasAttribute('data-i18n-done') || skip(el)) return;
+      if(!el.children || !el.children.length || skip(el)) return;
       var tx = el.textContent; if(tx.length > 1500 || !/[가-힣]/.test(tx)) return;
       if(el.querySelector(BLOCKS)) return;
-      var v = HDICT[norm(el.innerHTML)];
+      var v = HDICT[norm(el.innerHTML)] || bySkel(el.innerHTML);
       if(v){
         var keep = {}; el.querySelectorAll('[data-stat]').forEach(function(x){ keep[x.getAttribute('data-stat')] = x.textContent; });
-        el.innerHTML = v; el.setAttribute('data-i18n-done', '1');
+        el.innerHTML = v;
         el.querySelectorAll('[data-stat]').forEach(function(x){ var t = keep[x.getAttribute('data-stat')]; if(t != null){ x.textContent = t; apply(x.firstChild); } });
       }
     });
@@ -209,7 +257,7 @@
     }
     return false;
   }
-  var ATTRS = ['placeholder','title','aria-label','alt'];
+  var ATTRS = ['placeholder','title','aria-label','alt','data-th'];   // data-th: 휴대폰에서 표 칸 위에 붙는 제목(환불 정책 표)
   function apply(node){
     if(!node) return;
     if(node.nodeType === 3){
@@ -230,21 +278,59 @@
     var tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null, false), t, arr = [];
     while((t = tw.nextNode())) arr.push(t);
     arr.forEach(apply);
-    var els = [node].concat(Array.prototype.slice.call(node.querySelectorAll('[placeholder],[title],[aria-label],[alt]')));
-    els.forEach(function(el){
-      if(skip(el)) return;
-      ATTRS.forEach(function(a){
-        var x = el.getAttribute && el.getAttribute(a); if(!x) return;
-        var k = x.trim(); if(!/[가-힣]/.test(k)) return;
-        var v = tr(k); if(v) el.setAttribute(a, v);
-      });
+    var els = [node].concat(Array.prototype.slice.call(node.querySelectorAll('[placeholder],[title],[aria-label],[alt],[data-th]')));
+    els.forEach(attrs);
+  }
+  function attrs(el){
+    if(skip(el.nodeName === 'TEXTAREA' ? el.parentNode : el)) return;   // 여러 줄 입력칸은 쓴 글은 그대로 두고 안내 글만 바꾼다
+    ATTRS.forEach(function(a){
+      var x = el.getAttribute && el.getAttribute(a); if(!x) return;
+      var k = x.trim(); if(!/[가-힣]/.test(k)) return;
+      var v = tr(k); if(v && v !== k) el.setAttribute(a, v);
     });
   }
+  // 머리글 메뉴가 한 줄에 다 들어가는지 재어 보고, 넘치면 접는다(오른쪽 단추가 화면 밖으로 밀리지 않게)
+  function fitHeader(){
+    if(lang === 'ko') return;
+    var nav = document.getElementById('navmenu'), hm = document.getElementById('mainmenu');
+    if(nav) fit(document.querySelector('.bhRow'), 'data-nav', ['slim', 'fold', 'tight']);
+    if(hm) fit(hm.parentElement, 'data-hnav', ['tight', 'slim', 'fold']);
+  }
+  function fit(row, attr, steps){
+    if(!row) return;
+    root.removeAttribute(attr);
+    steps.some(function(step){
+      if(row.scrollWidth <= row.clientWidth) return true;
+      root.setAttribute(attr, step);
+    });
+  }
+  // 머리글이나 로그인 단추가 번역보다 늦게 그려지면 다시 넘칠 수 있다 → 넘친 때만 다시 잰다
+  function refit(){
+    if(lang === 'ko') return;
+    var hm = document.getElementById('mainmenu'), a = document.querySelector('.bhRow'), b = hm && hm.parentElement;
+    if((a && a.scrollWidth > a.clientWidth) || (b && b.scrollWidth > b.clientWidth)) fitHeader();
+  }
+  window.addEventListener('resize', fitHeader);
+  window.addEventListener('load', function(){ refit(); setTimeout(refit, 1200); });
+  // 알림창·확인창(alert·confirm·prompt)의 글 — 줄마다 사전에서 찾고, 없으면 한국어 그대로
+  function dialogs(){
+    ['alert','confirm','prompt'].forEach(function(n){
+      var o = window[n]; if(!o) return;
+      window[n] = function(){
+        var a = Array.prototype.slice.call(arguments);
+        if(a[0] != null) a[0] = String(a[0]).split('\n').map(function(l){ var k = l.trim(); return /[가-힣]/.test(k) ? (tr(k) || l) : l; }).join('\n');
+        return o.apply(window, a);
+      };
+    });
+  }
+  // 스크립트가 나중에 바꾸는 탭 제목(강의 제목 · 책 이름 등)
+  function docTitle(){ var t = document.title, v = /[가-힣]/.test(t) ? tr(t.trim()) : null; if(v && v !== t) document.title = v; }
   function flush(){
     busy = false;
     var p = pending; pending = [];
     p.forEach(function(n){ if(n.isConnected !== false) apply(n); });
     mountButtons();
+    refit();
   }
   // 화면 갱신(rAF)이 멈춘 상태(백그라운드 탭·앱이 잠깐 가려짐)에서도 번역이 밀리지 않도록 짧은 타이머를 함께 건다 — 먼저 오는 쪽이 처리
   function queue(n){ pending.push(n); if(!busy){ busy = true; if(window.requestAnimationFrame) requestAnimationFrame(function(){ if(busy) flush(); }); setTimeout(function(){ if(busy) flush(); }, 60); } }
@@ -269,6 +355,7 @@
   function note(){
     try{ if(sessionStorage.getItem('bibly_lang_note') === lang) return; }catch(e){}
     if(document.querySelector('.rp[data-l="' + lang + '"]')) return; // 이 페이지는 번역본이 있음
+    if(lang === 'en' && document.body.getAttribute('data-l10n') === 'done') return; // 404 처럼 주소로 알 수 없는 페이지
     var nm = pageName(); if(nm === 'app-menu'){ try{ nm += ':' + (new URLSearchParams(location.search).get('p') || ''); }catch(e){} }
     if(DONE.indexOf(nm) >= 0 || (DONE_LANG[lang] || []).indexOf(nm) >= 0) return;
     var d = document.createElement('div'); d.id = 'biblyLangNote'; d.setAttribute('data-noi18n','1');
@@ -296,19 +383,23 @@
       if(lang === 'ko'){ mountButtons(); return; }
       ms.forEach(function(m){
         if(m.type === 'characterData') queue(m.target);
+        else if(m.type === 'attributes'){ if(/[가-힣]/.test(m.target.getAttribute(m.attributeName) || '')) attrs(m.target); }
         else for(var i=0;i<m.addedNodes.length;i++) queue(m.addedNodes[i]);
       });
-    }).observe(document.body, { childList:true, subtree:true, characterData: lang !== 'ko' });
+    }).observe(document.body, { childList:true, subtree:true, characterData: lang !== 'ko', attributes: lang !== 'ko', attributeFilter: lang !== 'ko' ? ATTRS : undefined });
     if(lang === 'ko') return;
     meta(); note();
     var name = pageName(), jobs = [load('/i18n/common.json?v=' + VER)];
-    if(PAGES.indexOf(name) >= 0) jobs.push(load('/i18n/pages/' + name + '.json?v=' + VER));
+    // 강의 목록 사전을 먼저, 페이지 사전을 나중에 — 같은 글자가 양쪽에 있으면 페이지 쪽 뜻이 이긴다(예: 「주의 날」)
     if(COURSE_PAGES.indexOf(name) >= 0) jobs.push(load('/i18n/course.json?v=' + VER));
+    if(PAGES.indexOf(name) >= 0) jobs.push(load('/i18n/pages/' + name + '.json?v=' + VER));
     Promise.all(jobs).then(function(ds){
       ds.forEach(function(d){ for(var k in d) if(k.charAt(0) !== '_') DICT[k] = d[k]; });
       compile();
       apply(document.body);
-      var t = document.title; if(DICT[t] && DICT[t][lang]) document.title = DICT[t][lang];
+      fitHeader(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
+      dialogs(); docTitle();
+      var te = document.querySelector('title'); if(te) new MutationObserver(docTitle).observe(te, { childList:true, characterData:true, subtree:true });
     });
   }
   if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);

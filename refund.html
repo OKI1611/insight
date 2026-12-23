@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="/app-mode.js?v=20261221a"></script>
   <script src="/content-loader.js?v=20260703f"></script>
-  <script src="/site-header.js?v=20261221a"></script>
+  <script src="/site-header.js?v=20261223a"></script>
   <script src="/section-sidenav.js?v=20261215a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>환불 정책 — BIBLY 바이블 인사이트</title>
@@ -61,7 +61,7 @@
       .stack tr{border:1px solid #213a6b1f;border-radius:.9rem;margin:0 0 .7rem;overflow:hidden}
       .stack td{border:0;border-top:1px solid #213a6b12;padding:.55rem .85rem}
       .stack td:first-child{border-top:0;background:#213a6b08}
-      .stack td[data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:700;color:#00704a;margin-bottom:.15rem}
+      .stack td[data-th]::before{content:attr(data-th);display:block;font-size:.8rem;font-weight:700;color:#00704a;margin-bottom:.15rem}
       .stack td.num{text-align:left}
     }
   </style>
@@ -88,9 +88,9 @@
       <table class="tbl stack">
         <thead><tr><th style="min-width:6.5rem">상품</th><th style="min-width:9rem">결제 후 7일 이내</th><th style="min-width:11rem">그 이후</th></tr></thead>
         <tbody>
-          <tr><td><b>인증 과정</b><br/><span class="note">5급~1급 · 12개월</span></td><td data-l="결제 후 7일 이내">유료 기능을 쓰지 않았으면 <b>전액 환불</b><br/><span class="note">썼다면 쓴 만큼만 빼고 환불(위약금 없음)</span></td><td data-l="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
-          <tr><td><b>전체 이용권</b><br/><span class="note">1년 · 29,000원</span></td><td data-l="결제 후 7일 이내">책자를 열람·다운로드하지 않았으면 <b>전액 환불</b><br/><span class="note">받았다면 받은 책자 값만 빼고 환불</span></td><td data-l="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
-          <tr><td><b>PDF 책자</b><br/><span class="note">권별 구매</span></td><td data-l="결제 후 7일 이내">열람·다운로드 전이면 <b>전액 환불</b></td><td data-l="그 이후">열람·다운로드 후에는 <b>환불 불가</b><br/><span class="note">파일 불량·잘못 청구는 언제든 전액 환불</span></td></tr>
+          <tr><td><b>인증 과정</b><br/><span class="note">5급~1급 · 12개월</span></td><td data-th="결제 후 7일 이내">유료 기능을 쓰지 않았으면 <b>전액 환불</b><br/><span class="note">썼다면 쓴 만큼만 빼고 환불(위약금 없음)</span></td><td data-th="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
+          <tr><td><b>전체 이용권</b><br/><span class="note">1년 · 29,000원</span></td><td data-th="결제 후 7일 이내">책자를 열람·다운로드하지 않았으면 <b>전액 환불</b><br/><span class="note">받았다면 받은 책자 값만 빼고 환불</span></td><td data-th="그 이후">쓴 만큼 빼고 <b>남은 금액의 90%</b> 환불</td></tr>
+          <tr><td><b>PDF 책자</b><br/><span class="note">권별 구매</span></td><td data-th="결제 후 7일 이내">열람·다운로드 전이면 <b>전액 환불</b></td><td data-th="그 이후">열람·다운로드 후에는 <b>환불 불가</b><br/><span class="note">파일 불량·잘못 청구는 언제든 전액 환불</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -184,14 +184,14 @@
       <table class="tbl stack">
         <thead><tr><th style="min-width:10rem">경우</th><th style="min-width:14rem">계산</th><th>환불 금액</th></tr></thead>
         <tbody>
-          <tr><td>인증 과정·이용권<br/><span class="note">5일째 · 아무 기능도 안 씀</span></td><td data-l="계산">청약철회</td><td data-l="환불 금액" class="num"><b>전액</b></td></tr>
-          <tr><td>3급 119,000원<br/><span class="note">3일째 · 교재 1권(12,900원) 받음</span></td><td data-l="계산">청약철회: 기간분 978원 + 교재 12,900원 = 이용 금액 13,878원<br/>위약금 없음</td><td data-l="환불 금액" class="num"><b>105,122원</b></td></tr>
-          <tr><td>5급 정가 39,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-l="계산">기간분 6,410원 → 남은 금액 32,590원 × 90%</td><td data-l="환불 금액" class="num"><b>29,331원</b></td></tr>
-          <tr><td>5급 얼리버드 29,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-l="계산">기간분 4,767원 → 남은 금액 24,233원 × 90%</td><td data-l="환불 금액" class="num"><b>21,809원</b></td></tr>
-          <tr><td>5급 39,000원<br/><span class="note">60일째 · 5급 수료증 받음</span></td><td data-l="계산">수료분 39,000원(기간분보다 큼) → 남은 금액 0원</td><td data-l="환불 금액" class="num"><b>0원</b></td></tr>
-          <tr><td>3급 119,000원<br/><span class="note">60일째 · 교재 1권(12,900원) 받음</span></td><td data-l="계산">기간분 19,561원 + 교재 12,900원 → 남은 금액 86,539원 × 90%</td><td data-l="환불 금액" class="num"><b>77,885원</b></td></tr>
-          <tr><td>1급 229,000원<br/><span class="note">200일째 · 4급까지 수료</span></td><td data-l="계산">기간분 125,479원 &gt; 수료분 79,000원 → 남은 금액 103,521원 × 90%</td><td data-l="환불 금액" class="num"><b>93,168원</b></td></tr>
-          <tr><td>전체 이용권 29,000원<br/><span class="note">60일째 · 책자 2권(4,900원·7,900원) 받음</span></td><td data-l="계산">책자 12,800원 &gt; 기간분 4,767원 → 남은 금액 16,200원 × 90%</td><td data-l="환불 금액" class="num"><b>14,580원</b></td></tr>
+          <tr><td>인증 과정·이용권<br/><span class="note">5일째 · 아무 기능도 안 씀</span></td><td data-th="계산">청약철회</td><td data-th="환불 금액" class="num"><b>전액</b></td></tr>
+          <tr><td>3급 119,000원<br/><span class="note">3일째 · 교재 1권(12,900원) 받음</span></td><td data-th="계산">청약철회: 기간분 978원 + 교재 12,900원 = 이용 금액 13,878원<br/>위약금 없음</td><td data-th="환불 금액" class="num"><b>105,122원</b></td></tr>
+          <tr><td>5급 정가 39,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-th="계산">기간분 6,410원 → 남은 금액 32,590원 × 90%</td><td data-th="환불 금액" class="num"><b>29,331원</b></td></tr>
+          <tr><td>5급 얼리버드 29,000원<br/><span class="note">60일째 · 시험 1번 응시</span></td><td data-th="계산">기간분 4,767원 → 남은 금액 24,233원 × 90%</td><td data-th="환불 금액" class="num"><b>21,809원</b></td></tr>
+          <tr><td>5급 39,000원<br/><span class="note">60일째 · 5급 수료증 받음</span></td><td data-th="계산">수료분 39,000원(기간분보다 큼) → 남은 금액 0원</td><td data-th="환불 금액" class="num"><b>0원</b></td></tr>
+          <tr><td>3급 119,000원<br/><span class="note">60일째 · 교재 1권(12,900원) 받음</span></td><td data-th="계산">기간분 19,561원 + 교재 12,900원 → 남은 금액 86,539원 × 90%</td><td data-th="환불 금액" class="num"><b>77,885원</b></td></tr>
+          <tr><td>1급 229,000원<br/><span class="note">200일째 · 4급까지 수료</span></td><td data-th="계산">기간분 125,479원 &gt; 수료분 79,000원 → 남은 금액 103,521원 × 90%</td><td data-th="환불 금액" class="num"><b>93,168원</b></td></tr>
+          <tr><td>전체 이용권 29,000원<br/><span class="note">60일째 · 책자 2권(4,900원·7,900원) 받음</span></td><td data-th="계산">책자 12,800원 &gt; 기간분 4,767원 → 남은 금액 16,200원 × 90%</td><td data-th="환불 금액" class="num"><b>14,580원</b></td></tr>
         </tbody>
       </table>
       </div>
