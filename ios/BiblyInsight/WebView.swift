@@ -33,6 +33,9 @@ struct WebView: UIViewRepresentable {
         let css = "#appTabs,#appBar{display:none!important}:root:root body{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}"
         let js = "(function(){var s=document.createElement('style');s.textContent='\(css)';(document.head||document.documentElement).appendChild(s);})();"
         config.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        // 카카오·Apple 로그인 다리 — 홈페이지 app-mode.js 가 이 표시를 보고 ios-login.js 를 불러온다(1.0 에는 없음)
+        config.userContentController.addUserScript(WKUserScript(source: "window.BIBLY_NATIVE_LOGIN=1;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController.add(context.coordinator.login, name: "biblyLogin")
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator
@@ -50,6 +53,7 @@ struct WebView: UIViewRepresentable {
         web.scrollView.refreshControl = refresh
 
         context.coordinator.observe(web)
+        context.coordinator.login.webView = web
         model.webView = web
         web.load(URLRequest(url: model.startURL))
         return web
@@ -61,6 +65,7 @@ struct WebView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
         let model: WebModel
+        let login = NativeLogin()
         private var progressObs: NSKeyValueObservation?
         private var downloads: [WKDownload: URL] = [:]
 

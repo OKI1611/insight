@@ -64,7 +64,12 @@
     try{ var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); }catch(e){}
     var LINK = 'a[href*="academy"],a[href*="support"],a[href*="booklet"],a[href*="p=store"],a[href*="orders"]';
     var PRICE = /\d[\d,]*\s*원|후원|무료체험|얼리버드|결제|수강료|인증과정|급수 과정/;
-    var SOCIAL = /(카카오|구글|kakao|google)\s*(계정)?\s*(으로|로)?\s*(로그인|시작|계속|가입)/i;
+    // 앱 1.0.1 이상은 카카오·Apple 로그인을 앱의 기본 로그인 창으로 연결한다(ios-login.js) → 구글만 숨긴다.
+    // 1.0 은 그 다리가 없으므로 카카오도 숨긴다(지침 4.8: 외부 로그인에는 Apple 로그인을 함께 둔다).
+    var NATIVE = !!(window.BIBLY_NATIVE_LOGIN && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.biblyLogin);
+    var SOCIAL = NATIVE ? /(구글|google)\s*(계정)?\s*(으로|로)?\s*(로그인|시작|계속|가입)/i
+                        : /(카카오|구글|kakao|google)\s*(계정)?\s*(으로|로)?\s*(로그인|시작|계속|가입)/i;
+    var SOCIAL_OC = NATIVE ? /['"]google['"]/ : /['"](kakao|google)['"]/;
     function hide(el){ if(el && el !== document.body && !el.hasAttribute('data-ios-hide')) el.setAttribute('data-ios-hide', ''); }
     function sweep(){
       try{
@@ -80,7 +85,7 @@
         document.querySelectorAll('button,a').forEach(function(b){
           var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
           var oc = (b.getAttribute('onclick') || '') + ' ' + (b.getAttribute('data-provider') || '');
-          if((t.length < 40 && SOCIAL.test(t)) || /['"](kakao|google)['"]/.test(oc)) hide(b);
+          if((t.length < 40 && SOCIAL.test(t)) || SOCIAL_OC.test(oc)) hide(b);
         });
       }catch(e){}
     }
@@ -90,6 +95,10 @@
       sweep();
       try{ new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true }); }catch(e){}
     }
+    /* 카카오·Apple 로그인 다리 — Supabase 라이브러리보다 먼저 읽어야 하므로 파싱 중이면 동기 로드 */
+    if(NATIVE){ try{ var IL = '/ios-login.js?v=20261225a';
+      if(document.readyState === 'loading') document.write('<script src="' + IL + '"><\/script>');
+      else { var il = document.createElement('script'); il.src = IL; document.head.appendChild(il); } }catch(e){} }
     /* 회원 글·댓글 「신고·차단」(앱스토어 지침 1.2) — 아이폰 앱에서만 */
     try{ var UG = '/ugc-guard.js?v=20261207c';   /* 페이지가 글을 불러오기 전에 fetch 를 감싸야 하므로 파싱 중이면 동기 로드 */
       if(document.readyState === 'loading') document.write('<script src="' + UG + '"><\/script>');

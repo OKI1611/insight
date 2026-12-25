@@ -142,6 +142,12 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD_NO" \
             CODE_SIGNING_ALLOWED=NO archive | tail -n 60
 
+          # 서명 없이 보관하면 권한(entitlements)이 실행 파일에 안 들어간다 → 임시 서명으로 「Apple로 로그인」 권한을 심어 두면
+          # 내보내기가 배포용으로 다시 서명할 때 그 권한을 그대로 옮긴다.
+          APP="$RUNNER_TEMP/Bibly.xcarchive/Products/Applications/BiblyInsight.app"
+          for x in "$APP"/PlugIns/*.appex "$APP"/Frameworks/*; do [ -e "$x" ] && codesign --force --sign - "$x"; done
+          codesign --force --sign - --entitlements BiblyInsight/BiblyInsight.entitlements "$APP"
+
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -153,6 +159,17 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
+
+          # ① 먼저 파일로 내보내 권한이 제대로 들어갔는지 확인 → ② 확인되면 같은 설정으로 업로드
+          sed 's#<string>upload</string>#<string>export</string>#' "$RUNNER_TEMP/export.plist" > "$RUNNER_TEMP/export-local.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Bibly.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export-local.plist" -exportPath "$RUNNER_TEMP/local" \
+            $AUTH | tail -n 30
+          ( cd "$RUNNER_TEMP/local" && rm -rf chk && mkdir chk && cd chk && unzip -q ../*.ipa )
+          ENT=$(codesign -d --entitlements - "$RUNNER_TEMP/local/chk/Payload/BiblyInsight.app" 2>/dev/null || true)
+          echo "$ENT" | grep -q "com.apple.developer.applesignin" \
+            || { echo "::error::배포 서명에 「Apple로 로그인」 권한이 없습니다"; echo "$ENT"; exit 1; }
+          echo "::notice::배포 서명에 「Apple로 로그인」 권한 확인"
 
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Bibly.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \

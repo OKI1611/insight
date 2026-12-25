@@ -127,8 +127,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 enum AppConfig {
     static let startURL = URL(string: "https://www.biblynote.com/?source=ios")!
     static let homeURL = URL(string: "https://www.biblynote.com/app?source=ios")!
-    static let userAgentSuffix = "BiblyIOS/1.0"
+    static let userAgentSuffix = "BiblyIOS/1.0.1"
     static let site = "https://www.biblynote.com"
+    /// 카카오·Apple 로그인(NativeLogin.swift). Supabase 주소는 공개 값이다.
+    static let supabaseURL = "https://bmxkndkwefdgsomlznoo.supabase.co"
+    static let authScheme = "com.biblynote.app"
+    static let authCallback = "com.biblynote.app://auth-callback"   // Supabase 「Redirect URLs」 허용 목록에 등록
 
     /// 앱 안에서 여는 주소. 그 밖의 사이트는 앱 안의 사파리 화면으로 연다.
     static let appHosts: Set<String> = ["biblynote.com", "www.biblynote.com"]
