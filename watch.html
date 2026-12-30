@@ -759,7 +759,8 @@
       const lc = document.getElementById('listCount'); if(lc) lc.textContent = `${lv.lessons.length}강`;
     }
 
-    function loadLesson(i){
+    // keepVideo: 같은 강의에서 로그인 상태만 바뀐 경우 — 재생 중인 영상은 그대로 두고 나머지만 다시 그린다
+    function loadLesson(i, keepVideo){
       if(i < 0 || i >= lessons.length) return;
       cur = i;
       const l = lessons[i];
@@ -791,12 +792,8 @@
 
       const player = document.getElementById('player');
       const id = ytId(l.youtube);
-      if(!LUSER && !window.BIBLY_IOS){   // 아이폰 앱은 로그인 없이 시청(App Store 지침 5.1.1(v)), 학습 기록·질문만 로그인
-        player.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center text-paper gap-1.5 sm:gap-3 text-center px-5">
-          <p class="font-bold text-base sm:text-lg">로그인하고 강의를 시청하세요</p>
-          <p class="text-paper/65 text-[0.8rem] sm:text-sm">무료 회원가입만 하면 모든 강의를 무료로 보실 수 있어요.</p>
-          <button onclick="openLogin()" class="mt-1 sm:mt-2 bg-gold text-white font-semibold px-6 py-2 sm:py-2.5 rounded-full text-sm hover:opacity-90 transition whitespace-nowrap">무료로 로그인 · 회원가입</button>
-        </div>`;
+      // 영상은 누구나 로그인 없이 재생한다(2026-12-30). 시험·노트·질문·학습 기록만 로그인.
+      if(keepVideo){ /* 보던 영상을 끊지 않는다 */
       } else if(l.free && id){
         mountPlayer(id, l.title);
       } else {
@@ -1000,8 +997,8 @@
     async function lAuth(session){
       const wasLogged = !!LUSER;
       LUSER = (session && session.user) || null;
-      // 로그인 상태가 바뀌면(로그인/로그아웃) 현재 강의 플레이어를 다시 그려 게이트 적용/해제
-      if(wasLogged !== !!LUSER && typeof cur === 'number' && cur >= 0 && typeof lessons !== 'undefined' && lessons.length){ loadLesson(cur); }
+      // 로그인 상태가 바뀌면(로그인/로그아웃) 학습 도구를 다시 그린다 — 보던 영상은 끊지 않는다
+      if(wasLogged !== !!LUSER && typeof cur === 'number' && cur >= 0 && typeof lessons !== 'undefined' && lessons.length){ loadLesson(cur, true); }
       ENROLLED = new Set(); DONE = new Set(); TABLES_READY = true;
       QNAME = '회원';   // ⚠이메일을 표시 이름으로 쓰지 않는다(질의응답은 공개된다)
       // ① UI를 먼저 그린다 — 데이터 로딩이 지연돼도 화면이 멈추지 않게
