@@ -352,8 +352,10 @@
         renderList();
         const firstFree = lessons.findIndex(l => l.free);
         const sp = new URLSearchParams(location.search);
-        const vid = (sp.get('v') || sp.get('id') || '').trim();   // 유튜브 영상ID로 바로 열기(안정 링크)
+        let vid = (sp.get('v') || sp.get('id') || '').trim();   // 유튜브 영상ID로 바로 열기(안정 링크)
         const qp = parseInt(sp.get('l'), 10);
+        const back = takeLoginReturn();   // 카카오·구글 로그인에서 돌아온 경우 — 보던 강의
+        if(!vid && isNaN(qp)) vid = back;
         let start = firstFree >= 0 ? firstFree : 0;
         if(vid){ const vi = lessons.findIndex(l => ytId(l.youtube) === vid); if(vi >= 0) start = vi; }
         else if(!isNaN(qp) && qp >= 0 && qp < lessons.length){ start = qp; }
@@ -1076,8 +1078,17 @@
     function openLogin(){ const m = document.getElementById('loginModal'); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow='hidden'; }
     window.biblyHeaderLogin = openLogin;   // 공통 헤더의 '로그인' 버튼 → 이 페이지 모달
     function closeLogin(){ const m = document.getElementById('loginModal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; const mm=document.getElementById('wLoginMsg'); if(mm) mm.textContent=''; }
-    async function googleLoginW(){ await lsb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + location.pathname } }); }
-    async function kakaoLoginW(){ await lsb.auth.signInWithOAuth({ provider:'kakao', options:{ redirectTo: location.origin + location.pathname } }); }
+    // 소셜 로그인은 주소의 ?v= 없이 돌아온다 → 보던 영상을 이 탭에 잠깐(30분) 기억해 두었다가 다시 연다
+    function rememberLoginReturn(){ try { const id = lessons[cur] && ytId(lessons[cur].youtube); if(id) sessionStorage.setItem('watchLoginReturn', JSON.stringify({ v:id, t:Date.now() })); } catch(e){} }
+    function takeLoginReturn(){
+      try {
+        const r = JSON.parse(sessionStorage.getItem('watchLoginReturn') || 'null');
+        sessionStorage.removeItem('watchLoginReturn');
+        return (r && r.v && Date.now() - r.t < 1800000) ? r.v : '';
+      } catch(e){ return ''; }
+    }
+    async function googleLoginW(){ rememberLoginReturn(); await lsb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + location.pathname } }); }
+    async function kakaoLoginW(){ rememberLoginReturn(); await lsb.auth.signInWithOAuth({ provider:'kakao', options:{ redirectTo: location.origin + location.pathname } }); }
     async function emailLoginW(){
       const email = (document.getElementById('wEmail').value || '').trim(); const pw = document.getElementById('wPw').value || '';
       const msg = document.getElementById('wLoginMsg');
