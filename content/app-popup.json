@@ -1,0 +1,34 @@
+{
+  "_설명": "아이폰 앱 첫 화면 팝업(ios/BiblyInsight/PopupCard.swift 가 읽음). 앱 심사 없이 이 파일만 바꿔 push 하면 바뀐다. id 를 새로 주면 「오늘 하루 보지 않기」를 누른 사람에게도 다시 뜬다. active 를 false 로 두거나 until 이 지나면 뜨지 않는다. 결제·후원 안내는 넣지 말 것(App Store 심사 지침).",
+  "id": "ny2027",
+  "active": true,
+  "from": "2026-12-31T00:00:00+09:00",
+  "until": "2027-01-16T00:00:00+09:00",
+  "title": "새해 복 많이 받으세요",
+  "cards": [
+    {
+      "title": "주님과 함께 걷는 새해",
+      "alt": "주님과 함께 걷는 새해. 여호와는 나의 목자시니, 내게 모자람이 없도다. 시편 23:1",
+      "view": "images/newyear/2027-shepherd-view.jpg",
+      "thumb": "images/newyear/2027-shepherd-thumb.jpg",
+      "card": "images/newyear/2027-shepherd-card.jpg",
+      "wallpaper": "images/newyear/2027-shepherd-wallpaper.jpg"
+    },
+    {
+      "title": "새 길로 나서는 새해",
+      "alt": "새 길로 나서는 새해. 보라, 내가 새 일을 행하리니 이제 나타날 것이라. 이사야 43:19",
+      "view": "images/newyear/2027-newpath-view.jpg",
+      "thumb": "images/newyear/2027-newpath-thumb.jpg",
+      "card": "images/newyear/2027-newpath-card.jpg",
+      "wallpaper": "images/newyear/2027-newpath-wallpaper.jpg"
+    },
+    {
+      "title": "아침마다 새로운 은혜",
+      "alt": "아침마다 새로운 은혜. 그 인자와 긍휼이 아침마다 새로우니, 주의 신실하심이 크시도다. 예레미야애가 3:23",
+      "view": "images/newyear/2027-morning-view.jpg",
+      "thumb": "images/newyear/2027-morning-thumb.jpg",
+      "card": "images/newyear/2027-morning-card.jpg",
+      "wallpaper": "images/newyear/2027-morning-wallpaper.jpg"
+    }
+  ]
+}

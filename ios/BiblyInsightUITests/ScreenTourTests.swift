@@ -12,11 +12,33 @@ final class ScreenTourTests: XCTestCase {
         dir = URL(fileURLWithPath: path, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         if name.contains("Widget") { app.launchArguments += ["-shotWidget", "YES"] }
+        if !name.contains("Popup") { app.launchArguments += ["-noPopup", "YES"] }   // 팝업이 다른 화면 사진을 가리지 않게
         app.launch()
     }
 
     func testWidgetPreview() {
         shot("15-widget", wait: 3)
+    }
+
+    /// 첫 화면 팝업(content/app-popup.json) — 기간이 지나 안 뜨면 그냥 넘어간다
+    func testPopup() {
+        let close = app.buttons["popupClose"]
+        guard close.waitForExistence(timeout: 20) else { shot("16-popup-none"); return }
+        shot("16-popup", wait: 2)
+        app.buttons["아침마다 새로운 은혜"].tap()
+        shot("17-popup-third", wait: 2)
+        app.buttons["휴대폰 배경 저장"].tap()
+        let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let alert = board.alerts.firstMatch
+        if alert.waitForExistence(timeout: 8) {
+            shot("18-popup-permission", wait: 1)
+            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+        }
+        shot("19-popup-saved", wait: 4)
+        XCTAssertTrue(app.staticTexts["휴대폰 배경을 사진 앱에 저장했습니다."].exists)
+        close.tap()
+        shot("20-popup-closed", wait: 1)
+        XCTAssertFalse(close.exists)
     }
 
     private func shot(_ name: String, wait: Double = 1.5) {

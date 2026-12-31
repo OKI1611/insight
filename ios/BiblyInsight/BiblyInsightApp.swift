@@ -88,6 +88,8 @@ struct RootView: View {
             WidgetPreviewScreen()
         }
         .onChange(of: router.tab) { _ in Haptics.tap() }
+        .overlay { PopupOverlay() }
+        .onAppear { PopupStore.shared.start() }
         // 위젯을 누르면 biblyinsight://bible?b=John&c=3&v=16 으로 들어와 그 구절을 연다
         .onOpenURL { url in
             guard url.scheme == "biblyinsight" else { return }
