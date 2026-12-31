@@ -34,6 +34,7 @@ final class PopupStore: ObservableObject {
     @Published var message = ""
     @Published private(set) var saving = false
     private var started = false
+    private var saveNo = 0
 
     private init() {}
 
@@ -72,6 +73,14 @@ final class PopupStore: ObservableObject {
         guard !saving else { return }
         saving = true
         message = "저장하고 있습니다."
+        saveNo += 1
+        let no = saveNo
+        // 사진 앱이 오래 대답하지 않아도 단추가 잠긴 채 남지 않게(끝나면 결과 문구가 다시 덮어쓴다)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 40) {
+            guard self.saving, self.saveNo == no else { return }
+            self.saving = false
+            self.message = "시간이 걸리고 있습니다. 잠시 뒤 사진 앱을 확인해 주세요."
+        }
         data(path) { d in
             guard let d = d, UIImage(data: d) != nil else { return self.finish("그림을 받지 못했습니다. 인터넷 연결을 확인해 주세요.") }
             PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
